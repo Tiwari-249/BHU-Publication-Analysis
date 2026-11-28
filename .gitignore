@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+ENV/
+
+# OS and IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Ephemeral and backup files
+*.bak
+*.tmp
+tunnel_url.txt
+
+# Executables
+*.exe
+cloudflared.exe
+
+# Large dataset files (>100MB exceeds GitHub push limits)
+BHU 1903-2012.csv
+BHU 2013-2022.csv
+BHU 2023-2027.csv
+data/processed/BHU_Scopus_Master_48677.csv
+data/processed/bhu_analytics.db

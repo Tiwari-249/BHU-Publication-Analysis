@@ -1,0 +1,3953 @@
+{
+  "summary": {
+    "total_domains": 8,
+    "top_domain": "Biological, Agricultural & Life Sciences",
+    "top_domain_pubs": 13598
+  },
+  "domains": [
+    {
+      "domain": "Biological, Agricultural & Life Sciences",
+      "publications": 13598,
+      "citations": 352135,
+      "average_citations": 25.9,
+      "percentage_contribution": 27.94,
+      "publications_p1": 4782,
+      "publications_p2": 5601,
+      "publications_p3": 3215,
+      "annual_velocity_p2": 560.1,
+      "annual_velocity_p3": 803.75,
+      "growth_rate": 43.5,
+      "status": "Emerging",
+      "top_keywords": [
+        {
+          "keyword": "animal",
+          "count": 2037
+        },
+        {
+          "keyword": "metabolism",
+          "count": 1875
+        },
+        {
+          "keyword": "animal experiment",
+          "count": 1418
+        },
+        {
+          "keyword": "adult",
+          "count": 1222
+        },
+        {
+          "keyword": "oxidative stress",
+          "count": 1214
+        },
+        {
+          "keyword": "genetics",
+          "count": 1057
+        },
+        {
+          "keyword": "unclassified drug",
+          "count": 1011
+        },
+        {
+          "keyword": "apoptosis",
+          "count": 981
+        },
+        {
+          "keyword": "animal tissue",
+          "count": 855
+        },
+        {
+          "keyword": "mouse",
+          "count": 837
+        },
+        {
+          "keyword": "physiology",
+          "count": 781
+        },
+        {
+          "keyword": "chemistry",
+          "count": 769
+        },
+        {
+          "keyword": "drug effect",
+          "count": 747
+        },
+        {
+          "keyword": "enzyme activity",
+          "count": 711
+        },
+        {
+          "keyword": "protein expression",
+          "count": 677
+        },
+        {
+          "keyword": "antioxidant",
+          "count": 667
+        },
+        {
+          "keyword": "mice",
+          "count": 659
+        },
+        {
+          "keyword": "animal model",
+          "count": 624
+        },
+        {
+          "keyword": "cyanobacteria",
+          "count": 613
+        },
+        {
+          "keyword": "signal transduction",
+          "count": 602
+        },
+        {
+          "keyword": "animal cell",
+          "count": 595
+        },
+        {
+          "keyword": "antioxidants",
+          "count": 571
+        }
+      ],
+      "top_departments": [
+        {
+          "department": "Department of Botany",
+          "count": 4591
+        },
+        {
+          "department": "Department of Zoology",
+          "count": 3740
+        },
+        {
+          "department": "Department of Biochemistry",
+          "count": 1451
+        },
+        {
+          "department": "Banaras Hindu University (Central / General)",
+          "count": 1122
+        },
+        {
+          "department": "Department of Pathology",
+          "count": 639
+        },
+        {
+          "department": "Department of Agronomy",
+          "count": 614
+        },
+        {
+          "department": "Department of Genetics and Plant Breeding",
+          "count": 602
+        },
+        {
+          "department": "Institute of Agricultural Sciences (General)",
+          "count": 592
+        },
+        {
+          "department": "Department of Chemistry",
+          "count": 518
+        },
+        {
+          "department": "Department of Anatomy",
+          "count": 372
+        }
+      ],
+      "top_institutes": [
+        {
+          "institute": "Institute of Science",
+          "count": 10059
+        },
+        {
+          "institute": "Institute of Agricultural Sciences",
+          "count": 2477
+        },
+        {
+          "institute": "Institute of Medical Sciences",
+          "count": 1828
+        },
+        {
+          "institute": "University Central",
+          "count": 1122
+        },
+        {
+          "institute": "IIT (BHU) / Engineering & Technology",
+          "count": 518
+        }
+      ],
+      "annual_trend": [
+        {
+          "year": 1950,
+          "publications": 1
+        },
+        {
+          "year": 1951,
+          "publications": 2
+        },
+        {
+          "year": 1957,
+          "publications": 1
+        },
+        {
+          "year": 1958,
+          "publications": 1
+        },
+        {
+          "year": 1959,
+          "publications": 3
+        },
+        {
+          "year": 1960,
+          "publications": 2
+        },
+        {
+          "year": 1961,
+          "publications": 5
+        },
+        {
+          "year": 1962,
+          "publications": 15
+        },
+        {
+          "year": 1963,
+          "publications": 6
+        },
+        {
+          "year": 1964,
+          "publications": 10
+        },
+        {
+          "year": 1965,
+          "publications": 13
+        },
+        {
+          "year": 1966,
+          "publications": 8
+        },
+        {
+          "year": 1967,
+          "publications": 18
+        },
+        {
+          "year": 1968,
+          "publications": 18
+        },
+        {
+          "year": 1969,
+          "publications": 29
+        },
+        {
+          "year": 1970,
+          "publications": 24
+        },
+        {
+          "year": 1971,
+          "publications": 31
+        },
+        {
+          "year": 1972,
+          "publications": 26
+        },
+        {
+          "year": 1973,
+          "publications": 44
+        },
+        {
+          "year": 1974,
+          "publications": 44
+        },
+        {
+          "year": 1975,
+          "publications": 51
+        },
+        {
+          "year": 1976,
+          "publications": 47
+        },
+        {
+          "year": 1977,
+          "publications": 59
+        },
+        {
+          "year": 1978,
+          "publications": 58
+        },
+        {
+          "year": 1979,
+          "publications": 80
+        },
+        {
+          "year": 1980,
+          "publications": 90
+        },
+        {
+          "year": 1981,
+          "publications": 106
+        },
+        {
+          "year": 1982,
+          "publications": 94
+        },
+        {
+          "year": 1983,
+          "publications": 64
+        },
+        {
+          "year": 1984,
+          "publications": 73
+        },
+        {
+          "year": 1985,
+          "publications": 82
+        },
+        {
+          "year": 1986,
+          "publications": 85
+        },
+        {
+          "year": 1987,
+          "publications": 86
+        },
+        {
+          "year": 1988,
+          "publications": 93
+        },
+        {
+          "year": 1989,
+          "publications": 109
+        },
+        {
+          "year": 1990,
+          "publications": 106
+        },
+        {
+          "year": 1991,
+          "publications": 117
+        },
+        {
+          "year": 1992,
+          "publications": 125
+        },
+        {
+          "year": 1993,
+          "publications": 71
+        },
+        {
+          "year": 1994,
+          "publications": 85
+        },
+        {
+          "year": 1995,
+          "publications": 87
+        },
+        {
+          "year": 1996,
+          "publications": 120
+        },
+        {
+          "year": 1997,
+          "publications": 108
+        },
+        {
+          "year": 1998,
+          "publications": 107
+        },
+        {
+          "year": 1999,
+          "publications": 111
+        },
+        {
+          "year": 2000,
+          "publications": 93
+        },
+        {
+          "year": 2001,
+          "publications": 94
+        },
+        {
+          "year": 2002,
+          "publications": 74
+        },
+        {
+          "year": 2003,
+          "publications": 94
+        },
+        {
+          "year": 2004,
+          "publications": 107
+        },
+        {
+          "year": 2005,
+          "publications": 117
+        },
+        {
+          "year": 2006,
+          "publications": 138
+        },
+        {
+          "year": 2007,
+          "publications": 164
+        },
+        {
+          "year": 2008,
+          "publications": 226
+        },
+        {
+          "year": 2009,
+          "publications": 248
+        },
+        {
+          "year": 2010,
+          "publications": 264
+        },
+        {
+          "year": 2011,
+          "publications": 289
+        },
+        {
+          "year": 2012,
+          "publications": 303
+        },
+        {
+          "year": 2013,
+          "publications": 369
+        },
+        {
+          "year": 2014,
+          "publications": 461
+        },
+        {
+          "year": 2015,
+          "publications": 501
+        },
+        {
+          "year": 2016,
+          "publications": 455
+        },
+        {
+          "year": 2017,
+          "publications": 547
+        },
+        {
+          "year": 2018,
+          "publications": 498
+        },
+        {
+          "year": 2019,
+          "publications": 569
+        },
+        {
+          "year": 2020,
+          "publications": 660
+        },
+        {
+          "year": 2021,
+          "publications": 664
+        },
+        {
+          "year": 2022,
+          "publications": 877
+        },
+        {
+          "year": 2023,
+          "publications": 749
+        },
+        {
+          "year": 2024,
+          "publications": 869
+        },
+        {
+          "year": 2025,
+          "publications": 854
+        },
+        {
+          "year": 2026,
+          "publications": 733
+        },
+        {
+          "year": 2027,
+          "publications": 10
+        }
+      ]
+    },
+    {
+      "domain": "Physical Sciences & Materials",
+      "publications": 13169,
+      "citations": 257699,
+      "average_citations": 19.57,
+      "percentage_contribution": 27.05,
+      "publications_p1": 5353,
+      "publications_p2": 4675,
+      "publications_p3": 3141,
+      "annual_velocity_p2": 467.5,
+      "annual_velocity_p3": 785.25,
+      "growth_rate": 67.97,
+      "status": "Emerging",
+      "top_keywords": [
+        {
+          "keyword": "chemistry",
+          "count": 457
+        },
+        {
+          "keyword": "glass",
+          "count": 409
+        },
+        {
+          "keyword": "scanning electron microscopy",
+          "count": 378
+        },
+        {
+          "keyword": "temperature",
+          "count": 377
+        },
+        {
+          "keyword": "x ray diffraction",
+          "count": 369
+        },
+        {
+          "keyword": "fourier transform infrared spectroscopy",
+          "count": 318
+        },
+        {
+          "keyword": "metabolism",
+          "count": 313
+        },
+        {
+          "keyword": "nanoparticles",
+          "count": 289
+        },
+        {
+          "keyword": "transmission electron microscopy",
+          "count": 270
+        },
+        {
+          "keyword": "optical properties",
+          "count": 243
+        },
+        {
+          "keyword": "graphene",
+          "count": 233
+        },
+        {
+          "keyword": "synthesis (chemical)",
+          "count": 231
+        },
+        {
+          "keyword": "energy transfer",
+          "count": 224
+        },
+        {
+          "keyword": "animal",
+          "count": 221
+        },
+        {
+          "keyword": "unclassified drug",
+          "count": 220
+        },
+        {
+          "keyword": "fluorescence",
+          "count": 214
+        },
+        {
+          "keyword": "ions",
+          "count": 212
+        },
+        {
+          "keyword": "carbon",
+          "count": 210
+        },
+        {
+          "keyword": "particle size",
+          "count": 209
+        },
+        {
+          "keyword": "density functional theory",
+          "count": 209
+        },
+        {
+          "keyword": "activation energy",
+          "count": 208
+        },
+        {
+          "keyword": "mouse",
+          "count": 197
+        }
+      ],
+      "top_departments": [
+        {
+          "department": "Department of Physics",
+          "count": 6543
+        },
+        {
+          "department": "Department of Mathematics",
+          "count": 2061
+        },
+        {
+          "department": "Banaras Hindu University (Central / General)",
+          "count": 989
+        },
+        {
+          "department": "School of Biotechnology",
+          "count": 725
+        },
+        {
+          "department": "Department of Statistics",
+          "count": 659
+        },
+        {
+          "department": "Department of Geophysics",
+          "count": 628
+        },
+        {
+          "department": "Department of Metallurgical Engineering",
+          "count": 614
+        },
+        {
+          "department": "Department of Mycology and Plant Pathology",
+          "count": 460
+        },
+        {
+          "department": "School of Materials Science and Technology",
+          "count": 425
+        },
+        {
+          "department": "Department of Dairy Science and Food Technology",
+          "count": 399
+        }
+      ],
+      "top_institutes": [
+        {
+          "institute": "Institute of Science",
+          "count": 10725
+        },
+        {
+          "institute": "IIT (BHU) / Engineering & Technology",
+          "count": 1404
+        },
+        {
+          "institute": "Institute of Agricultural Sciences",
+          "count": 1062
+        },
+        {
+          "institute": "University Central",
+          "count": 989
+        },
+        {
+          "institute": "Institute of Medical Sciences",
+          "count": 200
+        }
+      ],
+      "annual_trend": [
+        {
+          "year": 1950,
+          "publications": 3
+        },
+        {
+          "year": 1951,
+          "publications": 2
+        },
+        {
+          "year": 1952,
+          "publications": 7
+        },
+        {
+          "year": 1953,
+          "publications": 2
+        },
+        {
+          "year": 1954,
+          "publications": 6
+        },
+        {
+          "year": 1955,
+          "publications": 3
+        },
+        {
+          "year": 1956,
+          "publications": 5
+        },
+        {
+          "year": 1957,
+          "publications": 2
+        },
+        {
+          "year": 1958,
+          "publications": 6
+        },
+        {
+          "year": 1959,
+          "publications": 2
+        },
+        {
+          "year": 1960,
+          "publications": 4
+        },
+        {
+          "year": 1961,
+          "publications": 8
+        },
+        {
+          "year": 1962,
+          "publications": 19
+        },
+        {
+          "year": 1963,
+          "publications": 14
+        },
+        {
+          "year": 1964,
+          "publications": 7
+        },
+        {
+          "year": 1965,
+          "publications": 16
+        },
+        {
+          "year": 1966,
+          "publications": 17
+        },
+        {
+          "year": 1967,
+          "publications": 19
+        },
+        {
+          "year": 1968,
+          "publications": 16
+        },
+        {
+          "year": 1969,
+          "publications": 36
+        },
+        {
+          "year": 1970,
+          "publications": 62
+        },
+        {
+          "year": 1971,
+          "publications": 71
+        },
+        {
+          "year": 1972,
+          "publications": 107
+        },
+        {
+          "year": 1973,
+          "publications": 88
+        },
+        {
+          "year": 1974,
+          "publications": 73
+        },
+        {
+          "year": 1975,
+          "publications": 73
+        },
+        {
+          "year": 1976,
+          "publications": 69
+        },
+        {
+          "year": 1977,
+          "publications": 57
+        },
+        {
+          "year": 1978,
+          "publications": 71
+        },
+        {
+          "year": 1979,
+          "publications": 74
+        },
+        {
+          "year": 1980,
+          "publications": 87
+        },
+        {
+          "year": 1981,
+          "publications": 77
+        },
+        {
+          "year": 1982,
+          "publications": 72
+        },
+        {
+          "year": 1983,
+          "publications": 77
+        },
+        {
+          "year": 1984,
+          "publications": 116
+        },
+        {
+          "year": 1985,
+          "publications": 87
+        },
+        {
+          "year": 1986,
+          "publications": 108
+        },
+        {
+          "year": 1987,
+          "publications": 103
+        },
+        {
+          "year": 1988,
+          "publications": 105
+        },
+        {
+          "year": 1989,
+          "publications": 99
+        },
+        {
+          "year": 1990,
+          "publications": 86
+        },
+        {
+          "year": 1991,
+          "publications": 97
+        },
+        {
+          "year": 1992,
+          "publications": 119
+        },
+        {
+          "year": 1993,
+          "publications": 76
+        },
+        {
+          "year": 1994,
+          "publications": 89
+        },
+        {
+          "year": 1995,
+          "publications": 109
+        },
+        {
+          "year": 1996,
+          "publications": 129
+        },
+        {
+          "year": 1997,
+          "publications": 109
+        },
+        {
+          "year": 1998,
+          "publications": 121
+        },
+        {
+          "year": 1999,
+          "publications": 95
+        },
+        {
+          "year": 2000,
+          "publications": 95
+        },
+        {
+          "year": 2001,
+          "publications": 101
+        },
+        {
+          "year": 2002,
+          "publications": 111
+        },
+        {
+          "year": 2003,
+          "publications": 115
+        },
+        {
+          "year": 2004,
+          "publications": 114
+        },
+        {
+          "year": 2005,
+          "publications": 118
+        },
+        {
+          "year": 2006,
+          "publications": 150
+        },
+        {
+          "year": 2007,
+          "publications": 193
+        },
+        {
+          "year": 2008,
+          "publications": 190
+        },
+        {
+          "year": 2009,
+          "publications": 221
+        },
+        {
+          "year": 2010,
+          "publications": 276
+        },
+        {
+          "year": 2011,
+          "publications": 354
+        },
+        {
+          "year": 2012,
+          "publications": 347
+        },
+        {
+          "year": 2013,
+          "publications": 388
+        },
+        {
+          "year": 2014,
+          "publications": 372
+        },
+        {
+          "year": 2015,
+          "publications": 378
+        },
+        {
+          "year": 2016,
+          "publications": 386
+        },
+        {
+          "year": 2017,
+          "publications": 377
+        },
+        {
+          "year": 2018,
+          "publications": 453
+        },
+        {
+          "year": 2019,
+          "publications": 458
+        },
+        {
+          "year": 2020,
+          "publications": 489
+        },
+        {
+          "year": 2021,
+          "publications": 598
+        },
+        {
+          "year": 2022,
+          "publications": 776
+        },
+        {
+          "year": 2023,
+          "publications": 714
+        },
+        {
+          "year": 2024,
+          "publications": 775
+        },
+        {
+          "year": 2025,
+          "publications": 888
+        },
+        {
+          "year": 2026,
+          "publications": 747
+        },
+        {
+          "year": 2027,
+          "publications": 17
+        }
+      ]
+    },
+    {
+      "domain": "Medical & Health Sciences",
+      "publications": 11578,
+      "citations": 374746,
+      "average_citations": 32.37,
+      "percentage_contribution": 23.79,
+      "publications_p1": 4571,
+      "publications_p2": 4205,
+      "publications_p3": 2802,
+      "annual_velocity_p2": 420.5,
+      "annual_velocity_p3": 700.5,
+      "growth_rate": 66.59,
+      "status": "Emerging",
+      "top_keywords": [
+        {
+          "keyword": "adult",
+          "count": 3920
+        },
+        {
+          "keyword": "middle aged",
+          "count": 1642
+        },
+        {
+          "keyword": "child",
+          "count": 1560
+        },
+        {
+          "keyword": "major clinical study",
+          "count": 1503
+        },
+        {
+          "keyword": "adolescent",
+          "count": 1451
+        },
+        {
+          "keyword": "case report",
+          "count": 1273
+        },
+        {
+          "keyword": "animal",
+          "count": 1235
+        },
+        {
+          "keyword": "aged",
+          "count": 1213
+        },
+        {
+          "keyword": "unclassified drug",
+          "count": 1115
+        },
+        {
+          "keyword": "animal experiment",
+          "count": 1068
+        },
+        {
+          "keyword": "clinical article",
+          "count": 1063
+        },
+        {
+          "keyword": "metabolism",
+          "count": 992
+        },
+        {
+          "keyword": "rat",
+          "count": 889
+        },
+        {
+          "keyword": "review",
+          "count": 880
+        },
+        {
+          "keyword": "treatment outcome",
+          "count": 747
+        },
+        {
+          "keyword": "oxidative stress",
+          "count": 744
+        },
+        {
+          "keyword": "infant",
+          "count": 727
+        },
+        {
+          "keyword": "young adult",
+          "count": 707
+        },
+        {
+          "keyword": "genetics",
+          "count": 672
+        },
+        {
+          "keyword": "visceral leishmaniasis",
+          "count": 665
+        },
+        {
+          "keyword": "animal model",
+          "count": 655
+        },
+        {
+          "keyword": "leishmania donovani",
+          "count": 650
+        }
+      ],
+      "top_departments": [
+        {
+          "department": "Institute of Medical Sciences (General)",
+          "count": 2371
+        },
+        {
+          "department": "Department of Medicine",
+          "count": 1877
+        },
+        {
+          "department": "Banaras Hindu University (Central / General)",
+          "count": 1472
+        },
+        {
+          "department": "Department of Biochemistry",
+          "count": 1451
+        },
+        {
+          "department": "Department of General Surgery",
+          "count": 1167
+        },
+        {
+          "department": "Department of Pediatrics",
+          "count": 853
+        },
+        {
+          "department": "Department of Microbiology",
+          "count": 851
+        },
+        {
+          "department": "Department of Pharmacology",
+          "count": 685
+        },
+        {
+          "department": "Department of Pathology",
+          "count": 639
+        },
+        {
+          "department": "Department of Pharmaceutical Engineering and Technology",
+          "count": 438
+        }
+      ],
+      "top_institutes": [
+        {
+          "institute": "Institute of Medical Sciences",
+          "count": 9129
+        },
+        {
+          "institute": "Institute of Science",
+          "count": 2577
+        },
+        {
+          "institute": "University Central",
+          "count": 1472
+        },
+        {
+          "institute": "IIT (BHU) / Engineering & Technology",
+          "count": 851
+        },
+        {
+          "institute": "Faculty of Ayurveda",
+          "count": 165
+        }
+      ],
+      "annual_trend": [
+        {
+          "year": 1956,
+          "publications": 1
+        },
+        {
+          "year": 1962,
+          "publications": 1
+        },
+        {
+          "year": 1963,
+          "publications": 4
+        },
+        {
+          "year": 1964,
+          "publications": 5
+        },
+        {
+          "year": 1965,
+          "publications": 9
+        },
+        {
+          "year": 1966,
+          "publications": 7
+        },
+        {
+          "year": 1967,
+          "publications": 4
+        },
+        {
+          "year": 1968,
+          "publications": 9
+        },
+        {
+          "year": 1969,
+          "publications": 10
+        },
+        {
+          "year": 1970,
+          "publications": 9
+        },
+        {
+          "year": 1971,
+          "publications": 15
+        },
+        {
+          "year": 1972,
+          "publications": 24
+        },
+        {
+          "year": 1973,
+          "publications": 53
+        },
+        {
+          "year": 1974,
+          "publications": 56
+        },
+        {
+          "year": 1975,
+          "publications": 71
+        },
+        {
+          "year": 1976,
+          "publications": 76
+        },
+        {
+          "year": 1977,
+          "publications": 78
+        },
+        {
+          "year": 1978,
+          "publications": 91
+        },
+        {
+          "year": 1979,
+          "publications": 110
+        },
+        {
+          "year": 1980,
+          "publications": 91
+        },
+        {
+          "year": 1981,
+          "publications": 89
+        },
+        {
+          "year": 1982,
+          "publications": 84
+        },
+        {
+          "year": 1983,
+          "publications": 68
+        },
+        {
+          "year": 1984,
+          "publications": 66
+        },
+        {
+          "year": 1985,
+          "publications": 56
+        },
+        {
+          "year": 1986,
+          "publications": 45
+        },
+        {
+          "year": 1987,
+          "publications": 41
+        },
+        {
+          "year": 1988,
+          "publications": 56
+        },
+        {
+          "year": 1989,
+          "publications": 61
+        },
+        {
+          "year": 1990,
+          "publications": 79
+        },
+        {
+          "year": 1991,
+          "publications": 71
+        },
+        {
+          "year": 1992,
+          "publications": 90
+        },
+        {
+          "year": 1993,
+          "publications": 81
+        },
+        {
+          "year": 1994,
+          "publications": 63
+        },
+        {
+          "year": 1995,
+          "publications": 86
+        },
+        {
+          "year": 1996,
+          "publications": 107
+        },
+        {
+          "year": 1997,
+          "publications": 106
+        },
+        {
+          "year": 1998,
+          "publications": 117
+        },
+        {
+          "year": 1999,
+          "publications": 121
+        },
+        {
+          "year": 2000,
+          "publications": 98
+        },
+        {
+          "year": 2001,
+          "publications": 78
+        },
+        {
+          "year": 2002,
+          "publications": 85
+        },
+        {
+          "year": 2003,
+          "publications": 109
+        },
+        {
+          "year": 2004,
+          "publications": 108
+        },
+        {
+          "year": 2005,
+          "publications": 125
+        },
+        {
+          "year": 2006,
+          "publications": 182
+        },
+        {
+          "year": 2007,
+          "publications": 187
+        },
+        {
+          "year": 2008,
+          "publications": 222
+        },
+        {
+          "year": 2009,
+          "publications": 282
+        },
+        {
+          "year": 2010,
+          "publications": 257
+        },
+        {
+          "year": 2011,
+          "publications": 297
+        },
+        {
+          "year": 2012,
+          "publications": 330
+        },
+        {
+          "year": 2013,
+          "publications": 357
+        },
+        {
+          "year": 2014,
+          "publications": 374
+        },
+        {
+          "year": 2015,
+          "publications": 340
+        },
+        {
+          "year": 2016,
+          "publications": 378
+        },
+        {
+          "year": 2017,
+          "publications": 306
+        },
+        {
+          "year": 2018,
+          "publications": 341
+        },
+        {
+          "year": 2019,
+          "publications": 402
+        },
+        {
+          "year": 2020,
+          "publications": 462
+        },
+        {
+          "year": 2021,
+          "publications": 532
+        },
+        {
+          "year": 2022,
+          "publications": 713
+        },
+        {
+          "year": 2023,
+          "publications": 667
+        },
+        {
+          "year": 2024,
+          "publications": 724
+        },
+        {
+          "year": 2025,
+          "publications": 716
+        },
+        {
+          "year": 2026,
+          "publications": 688
+        },
+        {
+          "year": 2027,
+          "publications": 7
+        }
+      ]
+    },
+    {
+      "domain": "Chemical Sciences & Molecular Engineering",
+      "publications": 9291,
+      "citations": 201640,
+      "average_citations": 21.7,
+      "percentage_contribution": 19.09,
+      "publications_p1": 3456,
+      "publications_p2": 3239,
+      "publications_p3": 2596,
+      "annual_velocity_p2": 323.9,
+      "annual_velocity_p3": 649.0,
+      "growth_rate": 100.37,
+      "status": "Emerging",
+      "top_keywords": [
+        {
+          "keyword": "unclassified drug",
+          "count": 885
+        },
+        {
+          "keyword": "chemistry",
+          "count": 744
+        },
+        {
+          "keyword": "synthesis",
+          "count": 579
+        },
+        {
+          "keyword": "metabolism",
+          "count": 535
+        },
+        {
+          "keyword": "synthesis (chemical)",
+          "count": 484
+        },
+        {
+          "keyword": "catalysis",
+          "count": 414
+        },
+        {
+          "keyword": "x ray diffraction",
+          "count": 358
+        },
+        {
+          "keyword": "animal",
+          "count": 357
+        },
+        {
+          "keyword": "fluorescence",
+          "count": 351
+        },
+        {
+          "keyword": "chemical structure",
+          "count": 347
+        },
+        {
+          "keyword": "crystal structure",
+          "count": 344
+        },
+        {
+          "keyword": "scanning electron microscopy",
+          "count": 338
+        },
+        {
+          "keyword": "molecular docking",
+          "count": 333
+        },
+        {
+          "keyword": "apoptosis",
+          "count": 331
+        },
+        {
+          "keyword": "fourier transform infrared spectroscopy",
+          "count": 328
+        },
+        {
+          "keyword": "animal experiment",
+          "count": 308
+        },
+        {
+          "keyword": "mouse",
+          "count": 296
+        },
+        {
+          "keyword": "nanoparticles",
+          "count": 289
+        },
+        {
+          "keyword": "ligands",
+          "count": 280
+        },
+        {
+          "keyword": "copper",
+          "count": 275
+        },
+        {
+          "keyword": "review",
+          "count": 273
+        },
+        {
+          "keyword": "single crystals",
+          "count": 271
+        }
+      ],
+      "top_departments": [
+        {
+          "department": "Department of Chemistry",
+          "count": 6428
+        },
+        {
+          "department": "School of Biotechnology",
+          "count": 761
+        },
+        {
+          "department": "Department of Mycology and Plant Pathology",
+          "count": 508
+        },
+        {
+          "department": "Department of Chemical Engineering",
+          "count": 475
+        },
+        {
+          "department": "Banaras Hindu University (Central / General)",
+          "count": 437
+        },
+        {
+          "department": "School of Materials Science and Technology",
+          "count": 425
+        },
+        {
+          "department": "Department of Physics",
+          "count": 411
+        },
+        {
+          "department": "Department of Dairy Science and Food Technology",
+          "count": 406
+        },
+        {
+          "department": "Department of Zoology",
+          "count": 244
+        },
+        {
+          "department": "Department of Botany",
+          "count": 176
+        }
+      ],
+      "top_institutes": [
+        {
+          "institute": "Institute of Science",
+          "count": 7533
+        },
+        {
+          "institute": "IIT (BHU) / Engineering & Technology",
+          "count": 1177
+        },
+        {
+          "institute": "Institute of Agricultural Sciences",
+          "count": 1171
+        },
+        {
+          "institute": "Institute of Medical Sciences",
+          "count": 478
+        },
+        {
+          "institute": "University Central",
+          "count": 437
+        }
+      ],
+      "annual_trend": [
+        {
+          "year": 1950,
+          "publications": 2
+        },
+        {
+          "year": 1951,
+          "publications": 4
+        },
+        {
+          "year": 1952,
+          "publications": 8
+        },
+        {
+          "year": 1953,
+          "publications": 4
+        },
+        {
+          "year": 1954,
+          "publications": 8
+        },
+        {
+          "year": 1955,
+          "publications": 31
+        },
+        {
+          "year": 1956,
+          "publications": 15
+        },
+        {
+          "year": 1957,
+          "publications": 22
+        },
+        {
+          "year": 1958,
+          "publications": 13
+        },
+        {
+          "year": 1959,
+          "publications": 9
+        },
+        {
+          "year": 1960,
+          "publications": 6
+        },
+        {
+          "year": 1961,
+          "publications": 8
+        },
+        {
+          "year": 1962,
+          "publications": 11
+        },
+        {
+          "year": 1963,
+          "publications": 18
+        },
+        {
+          "year": 1964,
+          "publications": 11
+        },
+        {
+          "year": 1965,
+          "publications": 14
+        },
+        {
+          "year": 1966,
+          "publications": 10
+        },
+        {
+          "year": 1967,
+          "publications": 9
+        },
+        {
+          "year": 1968,
+          "publications": 17
+        },
+        {
+          "year": 1969,
+          "publications": 20
+        },
+        {
+          "year": 1970,
+          "publications": 31
+        },
+        {
+          "year": 1971,
+          "publications": 25
+        },
+        {
+          "year": 1972,
+          "publications": 22
+        },
+        {
+          "year": 1973,
+          "publications": 34
+        },
+        {
+          "year": 1974,
+          "publications": 25
+        },
+        {
+          "year": 1975,
+          "publications": 26
+        },
+        {
+          "year": 1976,
+          "publications": 21
+        },
+        {
+          "year": 1977,
+          "publications": 31
+        },
+        {
+          "year": 1978,
+          "publications": 44
+        },
+        {
+          "year": 1979,
+          "publications": 31
+        },
+        {
+          "year": 1980,
+          "publications": 43
+        },
+        {
+          "year": 1981,
+          "publications": 35
+        },
+        {
+          "year": 1982,
+          "publications": 37
+        },
+        {
+          "year": 1983,
+          "publications": 30
+        },
+        {
+          "year": 1984,
+          "publications": 53
+        },
+        {
+          "year": 1985,
+          "publications": 60
+        },
+        {
+          "year": 1986,
+          "publications": 52
+        },
+        {
+          "year": 1987,
+          "publications": 56
+        },
+        {
+          "year": 1988,
+          "publications": 63
+        },
+        {
+          "year": 1989,
+          "publications": 80
+        },
+        {
+          "year": 1990,
+          "publications": 65
+        },
+        {
+          "year": 1991,
+          "publications": 72
+        },
+        {
+          "year": 1992,
+          "publications": 72
+        },
+        {
+          "year": 1993,
+          "publications": 51
+        },
+        {
+          "year": 1994,
+          "publications": 66
+        },
+        {
+          "year": 1995,
+          "publications": 79
+        },
+        {
+          "year": 1996,
+          "publications": 103
+        },
+        {
+          "year": 1997,
+          "publications": 70
+        },
+        {
+          "year": 1998,
+          "publications": 99
+        },
+        {
+          "year": 1999,
+          "publications": 81
+        },
+        {
+          "year": 2000,
+          "publications": 91
+        },
+        {
+          "year": 2001,
+          "publications": 74
+        },
+        {
+          "year": 2002,
+          "publications": 81
+        },
+        {
+          "year": 2003,
+          "publications": 58
+        },
+        {
+          "year": 2004,
+          "publications": 69
+        },
+        {
+          "year": 2005,
+          "publications": 69
+        },
+        {
+          "year": 2006,
+          "publications": 68
+        },
+        {
+          "year": 2007,
+          "publications": 104
+        },
+        {
+          "year": 2008,
+          "publications": 138
+        },
+        {
+          "year": 2009,
+          "publications": 161
+        },
+        {
+          "year": 2010,
+          "publications": 195
+        },
+        {
+          "year": 2011,
+          "publications": 225
+        },
+        {
+          "year": 2012,
+          "publications": 280
+        },
+        {
+          "year": 2013,
+          "publications": 273
+        },
+        {
+          "year": 2014,
+          "publications": 277
+        },
+        {
+          "year": 2015,
+          "publications": 278
+        },
+        {
+          "year": 2016,
+          "publications": 296
+        },
+        {
+          "year": 2017,
+          "publications": 275
+        },
+        {
+          "year": 2018,
+          "publications": 280
+        },
+        {
+          "year": 2019,
+          "publications": 305
+        },
+        {
+          "year": 2020,
+          "publications": 310
+        },
+        {
+          "year": 2021,
+          "publications": 407
+        },
+        {
+          "year": 2022,
+          "publications": 538
+        },
+        {
+          "year": 2023,
+          "publications": 630
+        },
+        {
+          "year": 2024,
+          "publications": 692
+        },
+        {
+          "year": 2025,
+          "publications": 681
+        },
+        {
+          "year": 2026,
+          "publications": 578
+        },
+        {
+          "year": 2027,
+          "publications": 15
+        }
+      ]
+    },
+    {
+      "domain": "Environmental, Earth & Climate Sciences",
+      "publications": 4178,
+      "citations": 96022,
+      "average_citations": 22.98,
+      "percentage_contribution": 8.58,
+      "publications_p1": 733,
+      "publications_p2": 1896,
+      "publications_p3": 1549,
+      "annual_velocity_p2": 189.6,
+      "annual_velocity_p3": 387.25,
+      "growth_rate": 104.25,
+      "status": "Emerging",
+      "top_keywords": [
+        {
+          "keyword": "climate change",
+          "count": 386
+        },
+        {
+          "keyword": "remote sensing",
+          "count": 303
+        },
+        {
+          "keyword": "himalayas",
+          "count": 300
+        },
+        {
+          "keyword": "environmental monitoring",
+          "count": 267
+        },
+        {
+          "keyword": "geochemistry",
+          "count": 218
+        },
+        {
+          "keyword": "arsenic",
+          "count": 205
+        },
+        {
+          "keyword": "uttar pradesh",
+          "count": 190
+        },
+        {
+          "keyword": "groundwater",
+          "count": 186
+        },
+        {
+          "keyword": "particulate matter",
+          "count": 181
+        },
+        {
+          "keyword": "aerosol",
+          "count": 167
+        },
+        {
+          "keyword": "water quality",
+          "count": 161
+        },
+        {
+          "keyword": "monsoon",
+          "count": 158
+        },
+        {
+          "keyword": "biomass",
+          "count": 156
+        },
+        {
+          "keyword": "south asia",
+          "count": 154
+        },
+        {
+          "keyword": "agriculture",
+          "count": 153
+        },
+        {
+          "keyword": "machine learning",
+          "count": 152
+        },
+        {
+          "keyword": "soil",
+          "count": 144
+        },
+        {
+          "keyword": "sustainable development",
+          "count": 144
+        },
+        {
+          "keyword": "risk assessment",
+          "count": 140
+        },
+        {
+          "keyword": "soil moisture",
+          "count": 136
+        },
+        {
+          "keyword": "petrology",
+          "count": 133
+        },
+        {
+          "keyword": "proterozoic",
+          "count": 133
+        },
+        {
+          "keyword": "asia",
+          "count": 131
+        }
+      ],
+      "top_departments": [
+        {
+          "department": "Institute of Environment and Sustainable Development",
+          "count": 1485
+        },
+        {
+          "department": "Department of Geology",
+          "count": 1304
+        },
+        {
+          "department": "Department of Geophysics",
+          "count": 628
+        },
+        {
+          "department": "Department of Geography",
+          "count": 521
+        },
+        {
+          "department": "Banaras Hindu University (Central / General)",
+          "count": 403
+        },
+        {
+          "department": "Department of Botany",
+          "count": 211
+        },
+        {
+          "department": "Department of Civil Engineering",
+          "count": 120
+        },
+        {
+          "department": "Department of Physics",
+          "count": 99
+        },
+        {
+          "department": "Department of Mining Engineering",
+          "count": 89
+        },
+        {
+          "department": "Department of Chemistry",
+          "count": 72
+        }
+      ],
+      "top_institutes": [
+        {
+          "institute": "Institute of Science",
+          "count": 2273
+        },
+        {
+          "institute": "Institute of Environment and Sustainable Development",
+          "count": 1485
+        },
+        {
+          "institute": "Faculty of Arts",
+          "count": 524
+        },
+        {
+          "institute": "University Central",
+          "count": 403
+        },
+        {
+          "institute": "IIT (BHU) / Engineering & Technology",
+          "count": 290
+        }
+      ],
+      "annual_trend": [
+        {
+          "year": 1951,
+          "publications": 2
+        },
+        {
+          "year": 1953,
+          "publications": 1
+        },
+        {
+          "year": 1955,
+          "publications": 1
+        },
+        {
+          "year": 1963,
+          "publications": 1
+        },
+        {
+          "year": 1964,
+          "publications": 1
+        },
+        {
+          "year": 1968,
+          "publications": 1
+        },
+        {
+          "year": 1969,
+          "publications": 3
+        },
+        {
+          "year": 1970,
+          "publications": 14
+        },
+        {
+          "year": 1971,
+          "publications": 18
+        },
+        {
+          "year": 1972,
+          "publications": 12
+        },
+        {
+          "year": 1973,
+          "publications": 2
+        },
+        {
+          "year": 1974,
+          "publications": 6
+        },
+        {
+          "year": 1975,
+          "publications": 4
+        },
+        {
+          "year": 1976,
+          "publications": 2
+        },
+        {
+          "year": 1977,
+          "publications": 5
+        },
+        {
+          "year": 1978,
+          "publications": 3
+        },
+        {
+          "year": 1979,
+          "publications": 3
+        },
+        {
+          "year": 1980,
+          "publications": 4
+        },
+        {
+          "year": 1981,
+          "publications": 10
+        },
+        {
+          "year": 1982,
+          "publications": 11
+        },
+        {
+          "year": 1983,
+          "publications": 7
+        },
+        {
+          "year": 1984,
+          "publications": 14
+        },
+        {
+          "year": 1985,
+          "publications": 10
+        },
+        {
+          "year": 1986,
+          "publications": 5
+        },
+        {
+          "year": 1987,
+          "publications": 6
+        },
+        {
+          "year": 1988,
+          "publications": 7
+        },
+        {
+          "year": 1989,
+          "publications": 11
+        },
+        {
+          "year": 1990,
+          "publications": 4
+        },
+        {
+          "year": 1991,
+          "publications": 4
+        },
+        {
+          "year": 1992,
+          "publications": 11
+        },
+        {
+          "year": 1993,
+          "publications": 10
+        },
+        {
+          "year": 1994,
+          "publications": 12
+        },
+        {
+          "year": 1995,
+          "publications": 22
+        },
+        {
+          "year": 1996,
+          "publications": 24
+        },
+        {
+          "year": 1997,
+          "publications": 22
+        },
+        {
+          "year": 1998,
+          "publications": 18
+        },
+        {
+          "year": 1999,
+          "publications": 11
+        },
+        {
+          "year": 2000,
+          "publications": 13
+        },
+        {
+          "year": 2001,
+          "publications": 12
+        },
+        {
+          "year": 2002,
+          "publications": 13
+        },
+        {
+          "year": 2003,
+          "publications": 12
+        },
+        {
+          "year": 2004,
+          "publications": 17
+        },
+        {
+          "year": 2005,
+          "publications": 18
+        },
+        {
+          "year": 2006,
+          "publications": 33
+        },
+        {
+          "year": 2007,
+          "publications": 40
+        },
+        {
+          "year": 2008,
+          "publications": 31
+        },
+        {
+          "year": 2009,
+          "publications": 43
+        },
+        {
+          "year": 2010,
+          "publications": 45
+        },
+        {
+          "year": 2011,
+          "publications": 68
+        },
+        {
+          "year": 2012,
+          "publications": 67
+        },
+        {
+          "year": 2013,
+          "publications": 73
+        },
+        {
+          "year": 2014,
+          "publications": 97
+        },
+        {
+          "year": 2015,
+          "publications": 116
+        },
+        {
+          "year": 2016,
+          "publications": 142
+        },
+        {
+          "year": 2017,
+          "publications": 147
+        },
+        {
+          "year": 2018,
+          "publications": 145
+        },
+        {
+          "year": 2019,
+          "publications": 219
+        },
+        {
+          "year": 2020,
+          "publications": 276
+        },
+        {
+          "year": 2021,
+          "publications": 346
+        },
+        {
+          "year": 2022,
+          "publications": 335
+        },
+        {
+          "year": 2023,
+          "publications": 360
+        },
+        {
+          "year": 2024,
+          "publications": 385
+        },
+        {
+          "year": 2025,
+          "publications": 408
+        },
+        {
+          "year": 2026,
+          "publications": 387
+        },
+        {
+          "year": 2027,
+          "publications": 9
+        }
+      ]
+    },
+    {
+      "domain": "Engineering, Computing & Technology",
+      "publications": 3555,
+      "citations": 54796,
+      "average_citations": 15.41,
+      "percentage_contribution": 7.3,
+      "publications_p1": 1118,
+      "publications_p2": 1270,
+      "publications_p3": 1167,
+      "annual_velocity_p2": 127.0,
+      "annual_velocity_p3": 291.75,
+      "growth_rate": 129.72,
+      "status": "Emerging",
+      "top_keywords": [
+        {
+          "keyword": "deep learning",
+          "count": 187
+        },
+        {
+          "keyword": "machine learning",
+          "count": 140
+        },
+        {
+          "keyword": "scanning electron microscopy",
+          "count": 110
+        },
+        {
+          "keyword": "adult",
+          "count": 102
+        },
+        {
+          "keyword": "mean square error",
+          "count": 86
+        },
+        {
+          "keyword": "learning systems",
+          "count": 80
+        },
+        {
+          "keyword": "transmission electron microscopy",
+          "count": 76
+        },
+        {
+          "keyword": "chemistry",
+          "count": 75
+        },
+        {
+          "keyword": "microstructure",
+          "count": 74
+        },
+        {
+          "keyword": "maximum likelihood estimation",
+          "count": 73
+        },
+        {
+          "keyword": "biocompatibility",
+          "count": 71
+        },
+        {
+          "keyword": "internet of things",
+          "count": 71
+        },
+        {
+          "keyword": "cell proliferation",
+          "count": 68
+        },
+        {
+          "keyword": "artificial intelligence",
+          "count": 67
+        },
+        {
+          "keyword": "bias",
+          "count": 66
+        },
+        {
+          "keyword": "nanoparticles",
+          "count": 66
+        },
+        {
+          "keyword": "animal",
+          "count": 64
+        },
+        {
+          "keyword": "oxidative stress",
+          "count": 62
+        },
+        {
+          "keyword": "aluminum alloys",
+          "count": 62
+        },
+        {
+          "keyword": "diseases",
+          "count": 57
+        },
+        {
+          "keyword": "tensile strength",
+          "count": 57
+        },
+        {
+          "keyword": "x ray diffraction",
+          "count": 56
+        },
+        {
+          "keyword": "performance",
+          "count": 54
+        }
+      ],
+      "top_departments": [
+        {
+          "department": "Department of Statistics",
+          "count": 659
+        },
+        {
+          "department": "Department of Computer Science",
+          "count": 654
+        },
+        {
+          "department": "Department of Metallurgical Engineering",
+          "count": 614
+        },
+        {
+          "department": "Banaras Hindu University (Central / General)",
+          "count": 437
+        },
+        {
+          "department": "School of Biomedical Engineering",
+          "count": 219
+        },
+        {
+          "department": "Department of Physics",
+          "count": 205
+        },
+        {
+          "department": "Institute of Management Studies",
+          "count": 200
+        },
+        {
+          "department": "Department of Electronics Engineering",
+          "count": 197
+        },
+        {
+          "department": "Department of Ceramic Engineering",
+          "count": 191
+        },
+        {
+          "department": "Department of Mechanical Engineering",
+          "count": 157
+        }
+      ],
+      "top_institutes": [
+        {
+          "institute": "Institute of Science",
+          "count": 1742
+        },
+        {
+          "institute": "IIT (BHU) / Engineering & Technology",
+          "count": 1713
+        },
+        {
+          "institute": "University Central",
+          "count": 437
+        },
+        {
+          "institute": "Institute of Medical Sciences",
+          "count": 207
+        },
+        {
+          "institute": "Institute of Management Studies",
+          "count": 200
+        }
+      ],
+      "annual_trend": [
+        {
+          "year": 1950,
+          "publications": 1
+        },
+        {
+          "year": 1951,
+          "publications": 2
+        },
+        {
+          "year": 1952,
+          "publications": 2
+        },
+        {
+          "year": 1953,
+          "publications": 1
+        },
+        {
+          "year": 1954,
+          "publications": 4
+        },
+        {
+          "year": 1955,
+          "publications": 2
+        },
+        {
+          "year": 1961,
+          "publications": 1
+        },
+        {
+          "year": 1963,
+          "publications": 1
+        },
+        {
+          "year": 1964,
+          "publications": 1
+        },
+        {
+          "year": 1965,
+          "publications": 4
+        },
+        {
+          "year": 1966,
+          "publications": 2
+        },
+        {
+          "year": 1967,
+          "publications": 4
+        },
+        {
+          "year": 1968,
+          "publications": 4
+        },
+        {
+          "year": 1969,
+          "publications": 6
+        },
+        {
+          "year": 1970,
+          "publications": 7
+        },
+        {
+          "year": 1971,
+          "publications": 12
+        },
+        {
+          "year": 1972,
+          "publications": 8
+        },
+        {
+          "year": 1973,
+          "publications": 11
+        },
+        {
+          "year": 1974,
+          "publications": 9
+        },
+        {
+          "year": 1975,
+          "publications": 8
+        },
+        {
+          "year": 1976,
+          "publications": 11
+        },
+        {
+          "year": 1977,
+          "publications": 11
+        },
+        {
+          "year": 1978,
+          "publications": 8
+        },
+        {
+          "year": 1979,
+          "publications": 17
+        },
+        {
+          "year": 1980,
+          "publications": 16
+        },
+        {
+          "year": 1981,
+          "publications": 17
+        },
+        {
+          "year": 1982,
+          "publications": 11
+        },
+        {
+          "year": 1983,
+          "publications": 6
+        },
+        {
+          "year": 1984,
+          "publications": 27
+        },
+        {
+          "year": 1985,
+          "publications": 15
+        },
+        {
+          "year": 1986,
+          "publications": 39
+        },
+        {
+          "year": 1987,
+          "publications": 32
+        },
+        {
+          "year": 1988,
+          "publications": 26
+        },
+        {
+          "year": 1989,
+          "publications": 29
+        },
+        {
+          "year": 1990,
+          "publications": 20
+        },
+        {
+          "year": 1991,
+          "publications": 35
+        },
+        {
+          "year": 1992,
+          "publications": 32
+        },
+        {
+          "year": 1993,
+          "publications": 22
+        },
+        {
+          "year": 1994,
+          "publications": 27
+        },
+        {
+          "year": 1995,
+          "publications": 23
+        },
+        {
+          "year": 1996,
+          "publications": 40
+        },
+        {
+          "year": 1997,
+          "publications": 32
+        },
+        {
+          "year": 1998,
+          "publications": 20
+        },
+        {
+          "year": 1999,
+          "publications": 23
+        },
+        {
+          "year": 2000,
+          "publications": 26
+        },
+        {
+          "year": 2001,
+          "publications": 28
+        },
+        {
+          "year": 2002,
+          "publications": 20
+        },
+        {
+          "year": 2003,
+          "publications": 30
+        },
+        {
+          "year": 2004,
+          "publications": 24
+        },
+        {
+          "year": 2005,
+          "publications": 29
+        },
+        {
+          "year": 2006,
+          "publications": 34
+        },
+        {
+          "year": 2007,
+          "publications": 30
+        },
+        {
+          "year": 2008,
+          "publications": 28
+        },
+        {
+          "year": 2009,
+          "publications": 43
+        },
+        {
+          "year": 2010,
+          "publications": 47
+        },
+        {
+          "year": 2011,
+          "publications": 70
+        },
+        {
+          "year": 2012,
+          "publications": 44
+        },
+        {
+          "year": 2013,
+          "publications": 66
+        },
+        {
+          "year": 2014,
+          "publications": 68
+        },
+        {
+          "year": 2015,
+          "publications": 68
+        },
+        {
+          "year": 2016,
+          "publications": 69
+        },
+        {
+          "year": 2017,
+          "publications": 85
+        },
+        {
+          "year": 2018,
+          "publications": 104
+        },
+        {
+          "year": 2019,
+          "publications": 127
+        },
+        {
+          "year": 2020,
+          "publications": 177
+        },
+        {
+          "year": 2021,
+          "publications": 222
+        },
+        {
+          "year": 2022,
+          "publications": 284
+        },
+        {
+          "year": 2023,
+          "publications": 262
+        },
+        {
+          "year": 2024,
+          "publications": 292
+        },
+        {
+          "year": 2025,
+          "publications": 333
+        },
+        {
+          "year": 2026,
+          "publications": 266
+        },
+        {
+          "year": 2027,
+          "publications": 14
+        }
+      ]
+    },
+    {
+      "domain": "Multidisciplinary",
+      "publications": 2641,
+      "citations": 23255,
+      "average_citations": 8.81,
+      "percentage_contribution": 5.43,
+      "publications_p1": 1518,
+      "publications_p2": 531,
+      "publications_p3": 592,
+      "annual_velocity_p2": 53.1,
+      "annual_velocity_p3": 148.0,
+      "growth_rate": 178.72,
+      "status": "Emerging",
+      "top_keywords": [
+        {
+          "keyword": "adult",
+          "count": 206
+        },
+        {
+          "keyword": "animal",
+          "count": 198
+        },
+        {
+          "keyword": "diagnosis",
+          "count": 164
+        },
+        {
+          "keyword": "major clinical study",
+          "count": 160
+        },
+        {
+          "keyword": "animal experiment",
+          "count": 148
+        },
+        {
+          "keyword": "histology",
+          "count": 135
+        },
+        {
+          "keyword": "case report",
+          "count": 123
+        },
+        {
+          "keyword": "therapy",
+          "count": 111
+        },
+        {
+          "keyword": "theoretical study",
+          "count": 95
+        },
+        {
+          "keyword": "adolescent",
+          "count": 84
+        },
+        {
+          "keyword": "fish",
+          "count": 70
+        },
+        {
+          "keyword": "methodology",
+          "count": 64
+        },
+        {
+          "keyword": "child",
+          "count": 59
+        },
+        {
+          "keyword": "fishes",
+          "count": 59
+        },
+        {
+          "keyword": "unclassified drug",
+          "count": 58
+        },
+        {
+          "keyword": "clinical article",
+          "count": 55
+        },
+        {
+          "keyword": "endocrine system",
+          "count": 55
+        },
+        {
+          "keyword": "central nervous system",
+          "count": 53
+        },
+        {
+          "keyword": "metabolism",
+          "count": 52
+        },
+        {
+          "keyword": "rat",
+          "count": 50
+        },
+        {
+          "keyword": "pregnancy",
+          "count": 50
+        },
+        {
+          "keyword": "support, non-u.s. gov't",
+          "count": 50
+        }
+      ],
+      "top_departments": [
+        {
+          "department": "Banaras Hindu University (Central / General)",
+          "count": 2471
+        },
+        {
+          "department": "IIT (BHU) (General)",
+          "count": 84
+        },
+        {
+          "department": "Department of Pharmaceutical Engineering and Technology",
+          "count": 42
+        },
+        {
+          "department": "Mahila Mahavidyalaya (MMV)",
+          "count": 29
+        },
+        {
+          "department": "Department of Computer Science and Engineering",
+          "count": 20
+        },
+        {
+          "department": "Department of Rasa Shastra",
+          "count": 11
+        },
+        {
+          "department": "Department of Samhita and Siddhanta",
+          "count": 7
+        },
+        {
+          "department": "Faculty of SVDV",
+          "count": 3
+        }
+      ],
+      "top_institutes": [
+        {
+          "institute": "University Central",
+          "count": 2471
+        },
+        {
+          "institute": "IIT (BHU) / Engineering & Technology",
+          "count": 145
+        },
+        {
+          "institute": "Mahila Mahavidyalaya",
+          "count": 29
+        },
+        {
+          "institute": "Faculty of Ayurveda",
+          "count": 18
+        },
+        {
+          "institute": "Faculty of Sanskrit Vidya Dharma Vijnan",
+          "count": 3
+        }
+      ],
+      "annual_trend": [
+        {
+          "year": 1950,
+          "publications": 4
+        },
+        {
+          "year": 1951,
+          "publications": 8
+        },
+        {
+          "year": 1952,
+          "publications": 1
+        },
+        {
+          "year": 1953,
+          "publications": 4
+        },
+        {
+          "year": 1954,
+          "publications": 1
+        },
+        {
+          "year": 1955,
+          "publications": 3
+        },
+        {
+          "year": 1956,
+          "publications": 2
+        },
+        {
+          "year": 1958,
+          "publications": 2
+        },
+        {
+          "year": 1959,
+          "publications": 2
+        },
+        {
+          "year": 1961,
+          "publications": 1
+        },
+        {
+          "year": 1962,
+          "publications": 7
+        },
+        {
+          "year": 1963,
+          "publications": 8
+        },
+        {
+          "year": 1964,
+          "publications": 5
+        },
+        {
+          "year": 1965,
+          "publications": 11
+        },
+        {
+          "year": 1966,
+          "publications": 16
+        },
+        {
+          "year": 1967,
+          "publications": 11
+        },
+        {
+          "year": 1968,
+          "publications": 9
+        },
+        {
+          "year": 1969,
+          "publications": 11
+        },
+        {
+          "year": 1970,
+          "publications": 23
+        },
+        {
+          "year": 1971,
+          "publications": 23
+        },
+        {
+          "year": 1972,
+          "publications": 8
+        },
+        {
+          "year": 1973,
+          "publications": 34
+        },
+        {
+          "year": 1974,
+          "publications": 59
+        },
+        {
+          "year": 1975,
+          "publications": 63
+        },
+        {
+          "year": 1976,
+          "publications": 40
+        },
+        {
+          "year": 1977,
+          "publications": 47
+        },
+        {
+          "year": 1978,
+          "publications": 57
+        },
+        {
+          "year": 1979,
+          "publications": 69
+        },
+        {
+          "year": 1980,
+          "publications": 53
+        },
+        {
+          "year": 1981,
+          "publications": 52
+        },
+        {
+          "year": 1982,
+          "publications": 35
+        },
+        {
+          "year": 1983,
+          "publications": 26
+        },
+        {
+          "year": 1984,
+          "publications": 28
+        },
+        {
+          "year": 1985,
+          "publications": 61
+        },
+        {
+          "year": 1986,
+          "publications": 46
+        },
+        {
+          "year": 1987,
+          "publications": 55
+        },
+        {
+          "year": 1988,
+          "publications": 65
+        },
+        {
+          "year": 1989,
+          "publications": 48
+        },
+        {
+          "year": 1990,
+          "publications": 33
+        },
+        {
+          "year": 1991,
+          "publications": 29
+        },
+        {
+          "year": 1992,
+          "publications": 18
+        },
+        {
+          "year": 1993,
+          "publications": 18
+        },
+        {
+          "year": 1994,
+          "publications": 40
+        },
+        {
+          "year": 1995,
+          "publications": 27
+        },
+        {
+          "year": 1996,
+          "publications": 14
+        },
+        {
+          "year": 1997,
+          "publications": 18
+        },
+        {
+          "year": 1998,
+          "publications": 13
+        },
+        {
+          "year": 1999,
+          "publications": 14
+        },
+        {
+          "year": 2000,
+          "publications": 18
+        },
+        {
+          "year": 2001,
+          "publications": 5
+        },
+        {
+          "year": 2002,
+          "publications": 2
+        },
+        {
+          "year": 2003,
+          "publications": 10
+        },
+        {
+          "year": 2004,
+          "publications": 10
+        },
+        {
+          "year": 2005,
+          "publications": 6
+        },
+        {
+          "year": 2006,
+          "publications": 13
+        },
+        {
+          "year": 2007,
+          "publications": 13
+        },
+        {
+          "year": 2008,
+          "publications": 16
+        },
+        {
+          "year": 2009,
+          "publications": 25
+        },
+        {
+          "year": 2010,
+          "publications": 21
+        },
+        {
+          "year": 2011,
+          "publications": 28
+        },
+        {
+          "year": 2012,
+          "publications": 37
+        },
+        {
+          "year": 2013,
+          "publications": 32
+        },
+        {
+          "year": 2014,
+          "publications": 40
+        },
+        {
+          "year": 2015,
+          "publications": 36
+        },
+        {
+          "year": 2016,
+          "publications": 33
+        },
+        {
+          "year": 2017,
+          "publications": 29
+        },
+        {
+          "year": 2018,
+          "publications": 44
+        },
+        {
+          "year": 2019,
+          "publications": 52
+        },
+        {
+          "year": 2020,
+          "publications": 79
+        },
+        {
+          "year": 2021,
+          "publications": 77
+        },
+        {
+          "year": 2022,
+          "publications": 109
+        },
+        {
+          "year": 2023,
+          "publications": 116
+        },
+        {
+          "year": 2024,
+          "publications": 159
+        },
+        {
+          "year": 2025,
+          "publications": 166
+        },
+        {
+          "year": 2026,
+          "publications": 150
+        },
+        {
+          "year": 2027,
+          "publications": 1
+        }
+      ]
+    },
+    {
+      "domain": "Social Sciences, Humanities & Management",
+      "publications": 2297,
+      "citations": 81444,
+      "average_citations": 35.46,
+      "percentage_contribution": 4.72,
+      "publications_p1": 249,
+      "publications_p2": 862,
+      "publications_p3": 1186,
+      "annual_velocity_p2": 86.2,
+      "annual_velocity_p3": 296.5,
+      "growth_rate": 243.97,
+      "status": "Emerging",
+      "top_keywords": [
+        {
+          "keyword": "adult",
+          "count": 242
+        },
+        {
+          "keyword": "adolescent",
+          "count": 163
+        },
+        {
+          "keyword": "young adult",
+          "count": 111
+        },
+        {
+          "keyword": "climate change",
+          "count": 110
+        },
+        {
+          "keyword": "middle aged",
+          "count": 98
+        },
+        {
+          "keyword": "child",
+          "count": 96
+        },
+        {
+          "keyword": "remote sensing",
+          "count": 90
+        },
+        {
+          "keyword": "prevalence",
+          "count": 86
+        },
+        {
+          "keyword": "depression",
+          "count": 67
+        },
+        {
+          "keyword": "uttar pradesh",
+          "count": 66
+        },
+        {
+          "keyword": "sustainable development",
+          "count": 65
+        },
+        {
+          "keyword": "machine learning",
+          "count": 65
+        },
+        {
+          "keyword": "major clinical study",
+          "count": 61
+        },
+        {
+          "keyword": "aged",
+          "count": 60
+        },
+        {
+          "keyword": "risk factor",
+          "count": 59
+        },
+        {
+          "keyword": "covid-19",
+          "count": 59
+        },
+        {
+          "keyword": "global health",
+          "count": 53
+        },
+        {
+          "keyword": "mental health",
+          "count": 51
+        },
+        {
+          "keyword": "infant",
+          "count": 48
+        },
+        {
+          "keyword": "mortality",
+          "count": 47
+        },
+        {
+          "keyword": "risk assessment",
+          "count": 46
+        },
+        {
+          "keyword": "epidemiology",
+          "count": 44
+        }
+      ],
+      "top_departments": [
+        {
+          "department": "Department of Geography",
+          "count": 521
+        },
+        {
+          "department": "Department of Psychology",
+          "count": 315
+        },
+        {
+          "department": "Faculty of Education",
+          "count": 237
+        },
+        {
+          "department": "Institute of Management Studies",
+          "count": 200
+        },
+        {
+          "department": "Banaras Hindu University (Central / General)",
+          "count": 154
+        },
+        {
+          "department": "Department of Economics",
+          "count": 148
+        },
+        {
+          "department": "Department of Psychiatry",
+          "count": 128
+        },
+        {
+          "department": "Department of Agricultural Economics",
+          "count": 116
+        },
+        {
+          "department": "Department of English",
+          "count": 112
+        },
+        {
+          "department": "Department of Library and Information Science",
+          "count": 101
+        }
+      ],
+      "top_institutes": [
+        {
+          "institute": "Faculty of Arts",
+          "count": 851
+        },
+        {
+          "institute": "Faculty of Social Sciences",
+          "count": 588
+        },
+        {
+          "institute": "Faculty of Education",
+          "count": 237
+        },
+        {
+          "institute": "Institute of Science",
+          "count": 209
+        },
+        {
+          "institute": "Institute of Management Studies",
+          "count": 200
+        }
+      ],
+      "annual_trend": [
+        {
+          "year": 1951,
+          "publications": 1
+        },
+        {
+          "year": 1965,
+          "publications": 1
+        },
+        {
+          "year": 1967,
+          "publications": 1
+        },
+        {
+          "year": 1978,
+          "publications": 1
+        },
+        {
+          "year": 1979,
+          "publications": 1
+        },
+        {
+          "year": 1980,
+          "publications": 1
+        },
+        {
+          "year": 1981,
+          "publications": 2
+        },
+        {
+          "year": 1982,
+          "publications": 2
+        },
+        {
+          "year": 1984,
+          "publications": 1
+        },
+        {
+          "year": 1987,
+          "publications": 3
+        },
+        {
+          "year": 1988,
+          "publications": 1
+        },
+        {
+          "year": 1989,
+          "publications": 3
+        },
+        {
+          "year": 1990,
+          "publications": 10
+        },
+        {
+          "year": 1991,
+          "publications": 4
+        },
+        {
+          "year": 1992,
+          "publications": 8
+        },
+        {
+          "year": 1993,
+          "publications": 4
+        },
+        {
+          "year": 1994,
+          "publications": 3
+        },
+        {
+          "year": 1995,
+          "publications": 4
+        },
+        {
+          "year": 1996,
+          "publications": 10
+        },
+        {
+          "year": 1997,
+          "publications": 5
+        },
+        {
+          "year": 1998,
+          "publications": 7
+        },
+        {
+          "year": 1999,
+          "publications": 6
+        },
+        {
+          "year": 2000,
+          "publications": 7
+        },
+        {
+          "year": 2001,
+          "publications": 1
+        },
+        {
+          "year": 2002,
+          "publications": 4
+        },
+        {
+          "year": 2003,
+          "publications": 2
+        },
+        {
+          "year": 2004,
+          "publications": 2
+        },
+        {
+          "year": 2005,
+          "publications": 2
+        },
+        {
+          "year": 2006,
+          "publications": 10
+        },
+        {
+          "year": 2007,
+          "publications": 11
+        },
+        {
+          "year": 2008,
+          "publications": 13
+        },
+        {
+          "year": 2009,
+          "publications": 18
+        },
+        {
+          "year": 2010,
+          "publications": 36
+        },
+        {
+          "year": 2011,
+          "publications": 38
+        },
+        {
+          "year": 2012,
+          "publications": 26
+        },
+        {
+          "year": 2013,
+          "publications": 38
+        },
+        {
+          "year": 2014,
+          "publications": 39
+        },
+        {
+          "year": 2015,
+          "publications": 57
+        },
+        {
+          "year": 2016,
+          "publications": 63
+        },
+        {
+          "year": 2017,
+          "publications": 75
+        },
+        {
+          "year": 2018,
+          "publications": 77
+        },
+        {
+          "year": 2019,
+          "publications": 75
+        },
+        {
+          "year": 2020,
+          "publications": 102
+        },
+        {
+          "year": 2021,
+          "publications": 173
+        },
+        {
+          "year": 2022,
+          "publications": 163
+        },
+        {
+          "year": 2023,
+          "publications": 201
+        },
+        {
+          "year": 2024,
+          "publications": 238
+        },
+        {
+          "year": 2025,
+          "publications": 380
+        },
+        {
+          "year": 2026,
+          "publications": 366
+        },
+        {
+          "year": 2027,
+          "publications": 1
+        }
+      ]
+    }
+  ],
+  "emerging_themes": [
+    {
+      "theme": "Machine Learning",
+      "frequency_p2": 42,
+      "frequency_p3": 142,
+      "velocity_p2": 4.2,
+      "velocity_p3": 35.5,
+      "growth_pct": 745.2,
+      "status": "Emerging"
+    },
+    {
+      "theme": "Climate Change",
+      "frequency_p2": 156,
+      "frequency_p3": 133,
+      "velocity_p2": 15.6,
+      "velocity_p3": 33.2,
+      "growth_pct": 113.1,
+      "status": "Emerging"
+    },
+    {
+      "theme": "Molecular Docking",
+      "frequency_p2": 69,
+      "frequency_p3": 107,
+      "velocity_p2": 6.9,
+      "velocity_p3": 26.8,
+      "growth_pct": 287.7,
+      "status": "Emerging"
+    },
+    {
+      "theme": "Oxidative Stress",
+      "frequency_p2": 204,
+      "frequency_p3": 104,
+      "velocity_p2": 20.4,
+      "velocity_p3": 26.0,
+      "growth_pct": 27.5,
+      "status": "Emerging"
+    },
+    {
+      "theme": "Deep Learning",
+      "frequency_p2": 25,
+      "frequency_p3": 93,
+      "velocity_p2": 2.5,
+      "velocity_p3": 23.2,
+      "growth_pct": 830.0,
+      "status": "Emerging"
+    },
+    {
+      "theme": "Antioxidant",
+      "frequency_p2": 121,
+      "frequency_p3": 90,
+      "velocity_p2": 12.1,
+      "velocity_p3": 22.5,
+      "growth_pct": 86.0,
+      "status": "Emerging"
+    },
+    {
+      "theme": "Nanoparticles",
+      "frequency_p2": 98,
+      "frequency_p3": 89,
+      "velocity_p2": 9.8,
+      "velocity_p3": 22.2,
+      "growth_pct": 127.0,
+      "status": "Emerging"
+    },
+    {
+      "theme": "Covid-19",
+      "frequency_p2": 172,
+      "frequency_p3": 87,
+      "velocity_p2": 17.2,
+      "velocity_p3": 21.8,
+      "growth_pct": 26.5,
+      "status": "Emerging"
+    },
+    {
+      "theme": "Sustainability",
+      "frequency_p2": 69,
+      "frequency_p3": 87,
+      "velocity_p2": 6.9,
+      "velocity_p3": 21.8,
+      "growth_pct": 215.2,
+      "status": "Emerging"
+    },
+    {
+      "theme": "Cyanobacteria",
+      "frequency_p2": 151,
+      "frequency_p3": 85,
+      "velocity_p2": 15.1,
+      "velocity_p3": 21.2,
+      "growth_pct": 40.7,
+      "status": "Emerging"
+    },
+    {
+      "theme": "Artificial Intelligence",
+      "frequency_p2": 13,
+      "frequency_p3": 83,
+      "velocity_p2": 1.3,
+      "velocity_p3": 20.8,
+      "growth_pct": 1496.2,
+      "status": "Emerging"
+    },
+    {
+      "theme": "Nanotechnology",
+      "frequency_p2": 50,
+      "frequency_p3": 79,
+      "velocity_p2": 5.0,
+      "velocity_p3": 19.8,
+      "growth_pct": 295.0,
+      "status": "Emerging"
+    },
+    {
+      "theme": "Apoptosis",
+      "frequency_p2": 136,
+      "frequency_p3": 78,
+      "velocity_p2": 13.6,
+      "velocity_p3": 19.5,
+      "growth_pct": 43.4,
+      "status": "Emerging"
+    },
+    {
+      "theme": "Remote Sensing",
+      "frequency_p2": 59,
+      "frequency_p3": 75,
+      "velocity_p2": 5.9,
+      "velocity_p3": 18.8,
+      "growth_pct": 217.8,
+      "status": "Emerging"
+    }
+  ],
+  "declining_themes": [
+    {
+      "theme": "Spermatogenesis",
+      "frequency_p2": 37,
+      "frequency_p3": 9,
+      "velocity_p2": 3.7,
+      "velocity_p3": 2.2,
+      "growth_pct": -39.2,
+      "status": "Mature and Stabilizing"
+    },
+    {
+      "theme": "Nitric Oxide",
+      "frequency_p2": 48,
+      "frequency_p3": 12,
+      "velocity_p2": 4.8,
+      "velocity_p3": 3.0,
+      "growth_pct": -37.5,
+      "status": "Mature and Stabilizing"
+    },
+    {
+      "theme": "Nutrient Uptake",
+      "frequency_p2": 30,
+      "frequency_p3": 8,
+      "velocity_p2": 3.0,
+      "velocity_p3": 2.0,
+      "growth_pct": -33.3,
+      "status": "Mature and Stabilizing"
+    },
+    {
+      "theme": "Zinc",
+      "frequency_p2": 32,
+      "frequency_p3": 9,
+      "velocity_p2": 3.2,
+      "velocity_p3": 2.2,
+      "growth_pct": -29.7,
+      "status": "Mature and Stabilizing"
+    },
+    {
+      "theme": "Aflatoxin B1",
+      "frequency_p2": 47,
+      "frequency_p3": 14,
+      "velocity_p2": 4.7,
+      "velocity_p3": 3.5,
+      "growth_pct": -25.5,
+      "status": "Mature and Stabilizing"
+    },
+    {
+      "theme": "Melatonin",
+      "frequency_p2": 40,
+      "frequency_p3": 12,
+      "velocity_p2": 4.0,
+      "velocity_p3": 3.0,
+      "growth_pct": -25.0,
+      "status": "Mature and Stabilizing"
+    },
+    {
+      "theme": "Yield",
+      "frequency_p2": 138,
+      "frequency_p3": 42,
+      "velocity_p2": 13.8,
+      "velocity_p3": 10.5,
+      "growth_pct": -23.9,
+      "status": "Mature and Stabilizing"
+    },
+    {
+      "theme": "Plant Growth Promotion",
+      "frequency_p2": 36,
+      "frequency_p3": 11,
+      "velocity_p2": 3.6,
+      "velocity_p3": 2.8,
+      "growth_pct": -23.6,
+      "status": "Mature and Stabilizing"
+    },
+    {
+      "theme": "Soil",
+      "frequency_p2": 39,
+      "frequency_p3": 12,
+      "velocity_p2": 3.9,
+      "velocity_p3": 3.0,
+      "growth_pct": -23.1,
+      "status": "Mature and Stabilizing"
+    },
+    {
+      "theme": "Cadmium",
+      "frequency_p2": 38,
+      "frequency_p3": 12,
+      "velocity_p2": 3.8,
+      "velocity_p3": 3.0,
+      "growth_pct": -21.1,
+      "status": "Mature and Stabilizing"
+    },
+    {
+      "theme": "Antifungal",
+      "frequency_p2": 50,
+      "frequency_p3": 16,
+      "velocity_p2": 5.0,
+      "velocity_p3": 4.0,
+      "growth_pct": -20.0,
+      "status": "Mature and Stabilizing"
+    },
+    {
+      "theme": "Visceral Leishmaniasis",
+      "frequency_p2": 65,
+      "frequency_p3": 21,
+      "velocity_p2": 6.5,
+      "velocity_p3": 5.2,
+      "growth_pct": -19.2,
+      "status": "Mature and Stabilizing"
+    }
+  ],
+  "mature_stabilizing_themes": [
+    {
+      "theme": "Spermatogenesis",
+      "frequency_p2": 37,
+      "frequency_p3": 9,
+      "velocity_p2": 3.7,
+      "velocity_p3": 2.2,
+      "growth_pct": -39.2,
+      "status": "Mature and Stabilizing"
+    },
+    {
+      "theme": "Nitric Oxide",
+      "frequency_p2": 48,
+      "frequency_p3": 12,
+      "velocity_p2": 4.8,
+      "velocity_p3": 3.0,
+      "growth_pct": -37.5,
+      "status": "Mature and Stabilizing"
+    },
+    {
+      "theme": "Nutrient Uptake",
+      "frequency_p2": 30,
+      "frequency_p3": 8,
+      "velocity_p2": 3.0,
+      "velocity_p3": 2.0,
+      "growth_pct": -33.3,
+      "status": "Mature and Stabilizing"
+    },
+    {
+      "theme": "Zinc",
+      "frequency_p2": 32,
+      "frequency_p3": 9,
+      "velocity_p2": 3.2,
+      "velocity_p3": 2.2,
+      "growth_pct": -29.7,
+      "status": "Mature and Stabilizing"
+    },
+    {
+      "theme": "Aflatoxin B1",
+      "frequency_p2": 47,
+      "frequency_p3": 14,
+      "velocity_p2": 4.7,
+      "velocity_p3": 3.5,
+      "growth_pct": -25.5,
+      "status": "Mature and Stabilizing"
+    },
+    {
+      "theme": "Melatonin",
+      "frequency_p2": 40,
+      "frequency_p3": 12,
+      "velocity_p2": 4.0,
+      "velocity_p3": 3.0,
+      "growth_pct": -25.0,
+      "status": "Mature and Stabilizing"
+    },
+    {
+      "theme": "Yield",
+      "frequency_p2": 138,
+      "frequency_p3": 42,
+      "velocity_p2": 13.8,
+      "velocity_p3": 10.5,
+      "growth_pct": -23.9,
+      "status": "Mature and Stabilizing"
+    },
+    {
+      "theme": "Plant Growth Promotion",
+      "frequency_p2": 36,
+      "frequency_p3": 11,
+      "velocity_p2": 3.6,
+      "velocity_p3": 2.8,
+      "growth_pct": -23.6,
+      "status": "Mature and Stabilizing"
+    },
+    {
+      "theme": "Soil",
+      "frequency_p2": 39,
+      "frequency_p3": 12,
+      "velocity_p2": 3.9,
+      "velocity_p3": 3.0,
+      "growth_pct": -23.1,
+      "status": "Mature and Stabilizing"
+    },
+    {
+      "theme": "Cadmium",
+      "frequency_p2": 38,
+      "frequency_p3": 12,
+      "velocity_p2": 3.8,
+      "velocity_p3": 3.0,
+      "growth_pct": -21.1,
+      "status": "Mature and Stabilizing"
+    },
+    {
+      "theme": "Antifungal",
+      "frequency_p2": 50,
+      "frequency_p3": 16,
+      "velocity_p2": 5.0,
+      "velocity_p3": 4.0,
+      "growth_pct": -20.0,
+      "status": "Mature and Stabilizing"
+    },
+    {
+      "theme": "Visceral Leishmaniasis",
+      "frequency_p2": 65,
+      "frequency_p3": 21,
+      "velocity_p2": 6.5,
+      "velocity_p3": 5.2,
+      "growth_pct": -19.2,
+      "status": "Mature and Stabilizing"
+    }
+  ]
+}

@@ -1,0 +1,1115 @@
+{
+  "lotka_law": {
+    "exponent_n": 1.913,
+    "constant_c": 60602.9,
+    "r2": 0.9846,
+    "curve_data": [
+      {
+        "publications": 1,
+        "authors": 47411
+      },
+      {
+        "publications": 2,
+        "authors": 12541
+      },
+      {
+        "publications": 3,
+        "authors": 6075
+      },
+      {
+        "publications": 4,
+        "authors": 4271
+      },
+      {
+        "publications": 5,
+        "authors": 3328
+      },
+      {
+        "publications": 6,
+        "authors": 1962
+      },
+      {
+        "publications": 7,
+        "authors": 1399
+      },
+      {
+        "publications": 8,
+        "authors": 1175
+      },
+      {
+        "publications": 9,
+        "authors": 1271
+      },
+      {
+        "publications": 10,
+        "authors": 769
+      },
+      {
+        "publications": 11,
+        "authors": 593
+      },
+      {
+        "publications": 12,
+        "authors": 501
+      },
+      {
+        "publications": 13,
+        "authors": 407
+      },
+      {
+        "publications": 14,
+        "authors": 941
+      },
+      {
+        "publications": 15,
+        "authors": 425
+      },
+      {
+        "publications": 16,
+        "authors": 318
+      },
+      {
+        "publications": 17,
+        "authors": 272
+      },
+      {
+        "publications": 18,
+        "authors": 229
+      },
+      {
+        "publications": 19,
+        "authors": 210
+      },
+      {
+        "publications": 20,
+        "authors": 208
+      },
+      {
+        "publications": 21,
+        "authors": 210
+      },
+      {
+        "publications": 22,
+        "authors": 183
+      },
+      {
+        "publications": 23,
+        "authors": 140
+      },
+      {
+        "publications": 24,
+        "authors": 156
+      },
+      {
+        "publications": 25,
+        "authors": 166
+      },
+      {
+        "publications": 26,
+        "authors": 125
+      },
+      {
+        "publications": 27,
+        "authors": 97
+      },
+      {
+        "publications": 28,
+        "authors": 113
+      },
+      {
+        "publications": 29,
+        "authors": 78
+      },
+      {
+        "publications": 30,
+        "authors": 105
+      },
+      {
+        "publications": 31,
+        "authors": 82
+      },
+      {
+        "publications": 32,
+        "authors": 81
+      },
+      {
+        "publications": 33,
+        "authors": 69
+      },
+      {
+        "publications": 34,
+        "authors": 77
+      },
+      {
+        "publications": 35,
+        "authors": 54
+      },
+      {
+        "publications": 36,
+        "authors": 67
+      },
+      {
+        "publications": 37,
+        "authors": 67
+      },
+      {
+        "publications": 38,
+        "authors": 53
+      },
+      {
+        "publications": 39,
+        "authors": 37
+      },
+      {
+        "publications": 40,
+        "authors": 47
+      }
+    ]
+  },
+  "top_author_keywords": [
+    {
+      "keyword": "india",
+      "count": 515
+    },
+    {
+      "keyword": "oxidative stress",
+      "count": 352
+    },
+    {
+      "keyword": "cyanobacteria",
+      "count": 299
+    },
+    {
+      "keyword": "climate change",
+      "count": 296
+    },
+    {
+      "keyword": "apoptosis",
+      "count": 274
+    },
+    {
+      "keyword": "covid-19",
+      "count": 259
+    },
+    {
+      "keyword": "antioxidant",
+      "count": 254
+    },
+    {
+      "keyword": "yield",
+      "count": 244
+    },
+    {
+      "keyword": "rice",
+      "count": 233
+    },
+    {
+      "keyword": "antioxidants",
+      "count": 210
+    },
+    {
+      "keyword": "nanoparticles",
+      "count": 207
+    },
+    {
+      "keyword": "wheat",
+      "count": 201
+    },
+    {
+      "keyword": "heavy metals",
+      "count": 197
+    },
+    {
+      "keyword": "machine learning",
+      "count": 184
+    },
+    {
+      "keyword": "reactive oxygen species",
+      "count": 179
+    },
+    {
+      "keyword": "molecular docking",
+      "count": 178
+    },
+    {
+      "keyword": "cancer",
+      "count": 166
+    },
+    {
+      "keyword": "visceral leishmaniasis",
+      "count": 158
+    },
+    {
+      "keyword": "sustainability",
+      "count": 156
+    },
+    {
+      "keyword": "bioremediation",
+      "count": 140
+    },
+    {
+      "keyword": "agriculture",
+      "count": 138
+    },
+    {
+      "keyword": "remote sensing",
+      "count": 138
+    },
+    {
+      "keyword": "nanotechnology",
+      "count": 133
+    },
+    {
+      "keyword": "growth",
+      "count": 132
+    },
+    {
+      "keyword": "sustainable agriculture",
+      "count": 132
+    },
+    {
+      "keyword": "ayurveda",
+      "count": 131
+    },
+    {
+      "keyword": "dft",
+      "count": 129
+    },
+    {
+      "keyword": "abiotic stress",
+      "count": 127
+    },
+    {
+      "keyword": "inflammation",
+      "count": 125
+    },
+    {
+      "keyword": "stability",
+      "count": 120
+    },
+    {
+      "keyword": "toxicity",
+      "count": 119
+    },
+    {
+      "keyword": "aging",
+      "count": 119
+    },
+    {
+      "keyword": "deep learning",
+      "count": 118
+    },
+    {
+      "keyword": "biomass",
+      "count": 115
+    },
+    {
+      "keyword": "arsenic",
+      "count": 114
+    },
+    {
+      "keyword": "melatonin",
+      "count": 109
+    },
+    {
+      "keyword": "secondary metabolites",
+      "count": 109
+    },
+    {
+      "keyword": "mathematical model",
+      "count": 108
+    },
+    {
+      "keyword": "phytoremediation",
+      "count": 108
+    },
+    {
+      "keyword": "breast cancer",
+      "count": 108
+    },
+    {
+      "keyword": "chitosan",
+      "count": 106
+    },
+    {
+      "keyword": "nitric oxide",
+      "count": 104
+    },
+    {
+      "keyword": "fluorescence",
+      "count": 103
+    },
+    {
+      "keyword": "drosophila",
+      "count": 103
+    },
+    {
+      "keyword": "bioactive compounds",
+      "count": 103
+    },
+    {
+      "keyword": "sars-cov-2",
+      "count": 103
+    },
+    {
+      "keyword": "geochemistry",
+      "count": 102
+    },
+    {
+      "keyword": "artificial intelligence",
+      "count": 97
+    },
+    {
+      "keyword": "photoluminescence",
+      "count": 95
+    },
+    {
+      "keyword": "heavy metal",
+      "count": 93
+    }
+  ],
+  "top_index_keywords": [
+    {
+      "keyword": "article",
+      "count": 11159
+    },
+    {
+      "keyword": "human",
+      "count": 8737
+    },
+    {
+      "keyword": "male",
+      "count": 8126
+    },
+    {
+      "keyword": "female",
+      "count": 7928
+    },
+    {
+      "keyword": "nonhuman",
+      "count": 6014
+    },
+    {
+      "keyword": "india",
+      "count": 5656
+    },
+    {
+      "keyword": "controlled study",
+      "count": 5499
+    },
+    {
+      "keyword": "humans",
+      "count": 4946
+    },
+    {
+      "keyword": "adult",
+      "count": 4766
+    },
+    {
+      "keyword": "animal",
+      "count": 3311
+    },
+    {
+      "keyword": "priority journal",
+      "count": 3175
+    },
+    {
+      "keyword": "animals",
+      "count": 2934
+    },
+    {
+      "keyword": "metabolism",
+      "count": 2835
+    },
+    {
+      "keyword": "unclassified drug",
+      "count": 2542
+    },
+    {
+      "keyword": "animal experiment",
+      "count": 2537
+    },
+    {
+      "keyword": "chemistry",
+      "count": 1957
+    },
+    {
+      "keyword": "middle aged",
+      "count": 1817
+    },
+    {
+      "keyword": "major clinical study",
+      "count": 1781
+    },
+    {
+      "keyword": "child",
+      "count": 1712
+    },
+    {
+      "keyword": "adolescent",
+      "count": 1709
+    },
+    {
+      "keyword": "genetics",
+      "count": 1632
+    },
+    {
+      "keyword": "review",
+      "count": 1472
+    },
+    {
+      "keyword": "case report",
+      "count": 1416
+    },
+    {
+      "keyword": "rat",
+      "count": 1397
+    },
+    {
+      "keyword": "aged",
+      "count": 1352
+    },
+    {
+      "keyword": "drug effect",
+      "count": 1338
+    },
+    {
+      "keyword": "mouse",
+      "count": 1325
+    },
+    {
+      "keyword": "oxidative stress",
+      "count": 1318
+    },
+    {
+      "keyword": "animal tissue",
+      "count": 1224
+    },
+    {
+      "keyword": "clinical article",
+      "count": 1181
+    },
+    {
+      "keyword": "animal model",
+      "count": 1162
+    },
+    {
+      "keyword": "in vitro study",
+      "count": 1138
+    },
+    {
+      "keyword": "physiology",
+      "count": 1124
+    },
+    {
+      "keyword": "enzyme activity",
+      "count": 1094
+    },
+    {
+      "keyword": "apoptosis",
+      "count": 1072
+    },
+    {
+      "keyword": "animal cell",
+      "count": 1011
+    },
+    {
+      "keyword": "rats",
+      "count": 979
+    },
+    {
+      "keyword": "protein expression",
+      "count": 975
+    },
+    {
+      "keyword": "mice",
+      "count": 962
+    },
+    {
+      "keyword": "pathology",
+      "count": 924
+    },
+    {
+      "keyword": "signal transduction",
+      "count": 890
+    },
+    {
+      "keyword": "comparative study",
+      "count": 888
+    },
+    {
+      "keyword": "scanning electron microscopy",
+      "count": 879
+    },
+    {
+      "keyword": "procedures",
+      "count": 849
+    },
+    {
+      "keyword": "young adult",
+      "count": 845
+    },
+    {
+      "keyword": "temperature",
+      "count": 823
+    },
+    {
+      "keyword": "diagnosis",
+      "count": 819
+    },
+    {
+      "keyword": "pregnancy",
+      "count": 809
+    },
+    {
+      "keyword": "gene expression",
+      "count": 795
+    },
+    {
+      "keyword": "x ray diffraction",
+      "count": 788
+    }
+  ],
+  "period_keywords": {
+    "1903-2012": [
+      {
+        "keyword": "india",
+        "frequency": 92
+      },
+      {
+        "keyword": "aging",
+        "frequency": 73
+      },
+      {
+        "keyword": "visceral leishmaniasis",
+        "frequency": 72
+      },
+      {
+        "keyword": "yield",
+        "frequency": 64
+      },
+      {
+        "keyword": "cyanobacteria",
+        "frequency": 63
+      },
+      {
+        "keyword": "apoptosis",
+        "frequency": 60
+      },
+      {
+        "keyword": "melatonin",
+        "frequency": 57
+      },
+      {
+        "keyword": "catfish",
+        "frequency": 56
+      },
+      {
+        "keyword": "wheat",
+        "frequency": 54
+      },
+      {
+        "keyword": "heavy metals",
+        "frequency": 48
+      },
+      {
+        "keyword": "microstructure",
+        "frequency": 45
+      },
+      {
+        "keyword": "urease",
+        "frequency": 45
+      },
+      {
+        "keyword": "biomass",
+        "frequency": 44
+      },
+      {
+        "keyword": "oxidative stress",
+        "frequency": 44
+      },
+      {
+        "keyword": "nitric oxide",
+        "frequency": 44
+      },
+      {
+        "keyword": "antioxidant",
+        "frequency": 43
+      },
+      {
+        "keyword": "antioxidants",
+        "frequency": 41
+      },
+      {
+        "keyword": "rice",
+        "frequency": 40
+      },
+      {
+        "keyword": "growth",
+        "frequency": 38
+      },
+      {
+        "keyword": "cisplatin",
+        "frequency": 37
+      }
+    ],
+    "2013-2022": [
+      {
+        "keyword": "india",
+        "frequency": 220
+      },
+      {
+        "keyword": "oxidative stress",
+        "frequency": 204
+      },
+      {
+        "keyword": "covid-19",
+        "frequency": 172
+      },
+      {
+        "keyword": "climate change",
+        "frequency": 156
+      },
+      {
+        "keyword": "cyanobacteria",
+        "frequency": 151
+      },
+      {
+        "keyword": "rice",
+        "frequency": 139
+      },
+      {
+        "keyword": "yield",
+        "frequency": 138
+      },
+      {
+        "keyword": "apoptosis",
+        "frequency": 136
+      },
+      {
+        "keyword": "antioxidant",
+        "frequency": 121
+      },
+      {
+        "keyword": "antioxidants",
+        "frequency": 107
+      },
+      {
+        "keyword": "reactive oxygen species",
+        "frequency": 103
+      },
+      {
+        "keyword": "nanoparticles",
+        "frequency": 98
+      },
+      {
+        "keyword": "wheat",
+        "frequency": 92
+      },
+      {
+        "keyword": "agriculture",
+        "frequency": 83
+      },
+      {
+        "keyword": "heavy metals",
+        "frequency": 82
+      },
+      {
+        "keyword": "cancer",
+        "frequency": 80
+      },
+      {
+        "keyword": "arsenic",
+        "frequency": 78
+      },
+      {
+        "keyword": "abiotic stress",
+        "frequency": 75
+      },
+      {
+        "keyword": "bioremediation",
+        "frequency": 74
+      },
+      {
+        "keyword": "ayurveda",
+        "frequency": 70
+      }
+    ],
+    "2023-2027": [
+      {
+        "keyword": "india",
+        "frequency": 203
+      },
+      {
+        "keyword": "machine learning",
+        "frequency": 142
+      },
+      {
+        "keyword": "climate change",
+        "frequency": 133
+      },
+      {
+        "keyword": "molecular docking",
+        "frequency": 107
+      },
+      {
+        "keyword": "oxidative stress",
+        "frequency": 104
+      },
+      {
+        "keyword": "deep learning",
+        "frequency": 93
+      },
+      {
+        "keyword": "antioxidant",
+        "frequency": 90
+      },
+      {
+        "keyword": "nanoparticles",
+        "frequency": 89
+      },
+      {
+        "keyword": "covid-19",
+        "frequency": 87
+      },
+      {
+        "keyword": "sustainability",
+        "frequency": 87
+      },
+      {
+        "keyword": "cyanobacteria",
+        "frequency": 85
+      },
+      {
+        "keyword": "artificial intelligence",
+        "frequency": 83
+      },
+      {
+        "keyword": "nanotechnology",
+        "frequency": 79
+      },
+      {
+        "keyword": "apoptosis",
+        "frequency": 78
+      },
+      {
+        "keyword": "remote sensing",
+        "frequency": 75
+      },
+      {
+        "keyword": "heavy metals",
+        "frequency": 67
+      },
+      {
+        "keyword": "sustainable agriculture",
+        "frequency": 65
+      },
+      {
+        "keyword": "antioxidants",
+        "frequency": 62
+      },
+      {
+        "keyword": "bioactive compounds",
+        "frequency": 59
+      },
+      {
+        "keyword": "cancer",
+        "frequency": 58
+      }
+    ]
+  },
+  "topics": [
+    {
+      "topic_id": 0,
+      "label": "Clinical Medicine, Infectious Diseases & Hospital Studies",
+      "top_words": [
+        "cells",
+        "cell",
+        "induced",
+        "expression",
+        "protein",
+        "cancer",
+        "levels",
+        "stress",
+        "treatment",
+        "role",
+        "proteins",
+        "brain",
+        "anti",
+        "gene",
+        "mg"
+      ]
+    },
+    {
+      "topic_id": 1,
+      "label": "Nanomaterials, Thin Films & Material Synthesis",
+      "top_words": [
+        "complexes",
+        "ii",
+        "synthesis",
+        "acid",
+        "molecular",
+        "studies",
+        "detection",
+        "reaction",
+        "compounds",
+        "metal",
+        "complex",
+        "hydrogen",
+        "cu",
+        "structure",
+        "synthesized"
+      ]
+    },
+    {
+      "topic_id": 2,
+      "label": "Plant Physiology, Crop Genetics & Agricultural Sciences",
+      "top_words": [
+        "model",
+        "energy",
+        "field",
+        "theory",
+        "time",
+        "phase",
+        "function",
+        "non",
+        "proposed",
+        "parameters",
+        "order",
+        "presented",
+        "type",
+        "number",
+        "state"
+      ]
+    },
+    {
+      "topic_id": 3,
+      "label": "Biochemistry, Molecular Genetics & Cell Biology",
+      "top_words": [
+        "metal",
+        "mg",
+        "metals",
+        "heavy",
+        "cu",
+        "water",
+        "cd",
+        "fe",
+        "cr",
+        "ni",
+        "concentration",
+        "al",
+        "pb",
+        "ca",
+        "iron"
+      ]
+    },
+    {
+      "topic_id": 4,
+      "label": "Theoretical Physics, Quantum Mechanics & Spectroscopy",
+      "top_words": [
+        "health",
+        "research",
+        "disease",
+        "development",
+        "diseases",
+        "drug",
+        "review",
+        "social",
+        "covid",
+        "factors",
+        "indian",
+        "cancer",
+        "studies",
+        "human",
+        "global"
+      ]
+    },
+    {
+      "topic_id": 5,
+      "label": "Environmental Pollution, Ecology & River Ganga Studies",
+      "top_words": [
+        "model",
+        "region",
+        "water",
+        "index",
+        "area",
+        "indian",
+        "distribution",
+        "mean",
+        "climate",
+        "urban",
+        "land",
+        "population",
+        "forest",
+        "time",
+        "models"
+      ]
+    },
+    {
+      "topic_id": 6,
+      "label": "Pharmacology, Medicinal Chemistry & Drug Discovery",
+      "top_words": [
+        "plant",
+        "growth",
+        "yield",
+        "soil",
+        "stress",
+        "rice",
+        "species",
+        "plants",
+        "crop",
+        "wheat",
+        "ha",
+        "content",
+        "nitrogen",
+        "kg",
+        "seed"
+      ]
+    },
+    {
+      "topic_id": 7,
+      "label": "Applied Mathematics, Fluid Dynamics & Statistical Modeling",
+      "top_words": [
+        "food",
+        "soil",
+        "sustainable",
+        "plant",
+        "environmental",
+        "production",
+        "various",
+        "potential",
+        "management",
+        "agriculture",
+        "use",
+        "plants",
+        "applications",
+        "carbon",
+        "agricultural"
+      ]
+    },
+    {
+      "topic_id": 8,
+      "label": "Neurology, Surgical Oncology & Clinical Diagnostics",
+      "top_words": [
+        "patients",
+        "group",
+        "cases",
+        "clinical",
+        "treatment",
+        "age",
+        "case",
+        "years",
+        "disease",
+        "groups",
+        "compared",
+        "children",
+        "test",
+        "patient",
+        "risk"
+      ]
+    },
+    {
+      "topic_id": 9,
+      "label": "Earth Sciences, Geology & Atmospheric Geophysics",
+      "top_words": [
+        "properties",
+        "temperature",
+        "nanoparticles",
+        "nm",
+        "electron",
+        "energy",
+        "surface",
+        "phase",
+        "optical",
+        "materials",
+        "doped",
+        "polymer",
+        "ray",
+        "conductivity",
+        "spectroscopy"
+      ]
+    }
+  ],
+  "topic_trends": [
+    {
+      "topic_id": 0,
+      "label": "Clinical Medicine, Infectious Diseases & Hospital Studies",
+      "p1_1903_2012": 2880,
+      "p2_2013_2022": 2057,
+      "p3_2023_2027": 1108,
+      "total": 6045
+    },
+    {
+      "topic_id": 1,
+      "label": "Nanomaterials, Thin Films & Material Synthesis",
+      "p1_1903_2012": 2070,
+      "p2_2013_2022": 1607,
+      "p3_2023_2027": 978,
+      "total": 4655
+    },
+    {
+      "topic_id": 2,
+      "label": "Plant Physiology, Crop Genetics & Agricultural Sciences",
+      "p1_1903_2012": 3264,
+      "p2_2013_2022": 1807,
+      "p3_2023_2027": 1034,
+      "total": 6105
+    },
+    {
+      "topic_id": 3,
+      "label": "Biochemistry, Molecular Genetics & Cell Biology",
+      "p1_1903_2012": 944,
+      "p2_2013_2022": 582,
+      "p3_2023_2027": 357,
+      "total": 1883
+    },
+    {
+      "topic_id": 4,
+      "label": "Theoretical Physics, Quantum Mechanics & Spectroscopy",
+      "p1_1903_2012": 470,
+      "p2_2013_2022": 1806,
+      "p3_2023_2027": 2273,
+      "total": 4549
+    },
+    {
+      "topic_id": 5,
+      "label": "Environmental Pollution, Ecology & River Ganga Studies",
+      "p1_1903_2012": 713,
+      "p2_2013_2022": 1694,
+      "p3_2023_2027": 1452,
+      "total": 3859
+    },
+    {
+      "topic_id": 6,
+      "label": "Pharmacology, Medicinal Chemistry & Drug Discovery",
+      "p1_1903_2012": 1742,
+      "p2_2013_2022": 2250,
+      "p3_2023_2027": 1038,
+      "total": 5030
+    },
+    {
+      "topic_id": 7,
+      "label": "Applied Mathematics, Fluid Dynamics & Statistical Modeling",
+      "p1_1903_2012": 336,
+      "p2_2013_2022": 1835,
+      "p3_2023_2027": 1918,
+      "total": 4089
+    },
+    {
+      "topic_id": 8,
+      "label": "Neurology, Surgical Oncology & Clinical Diagnostics",
+      "p1_1903_2012": 2278,
+      "p2_2013_2022": 1685,
+      "p3_2023_2027": 1009,
+      "total": 4972
+    },
+    {
+      "topic_id": 9,
+      "label": "Earth Sciences, Geology & Atmospheric Geophysics",
+      "p1_1903_2012": 1501,
+      "p2_2013_2022": 1395,
+      "p3_2023_2027": 918,
+      "total": 3814
+    }
+  ]
+}

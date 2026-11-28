@@ -1,0 +1,494 @@
+{
+  "total_panes": 15,
+  "panes": [
+    {
+      "index": 1,
+      "id": "pane-overview",
+      "headings": [
+        "Annual Publication Productivity",
+        "Total Citation Accumulation",
+        "Top 10 Departments by Publications",
+        "Institute & Faculty Contributions"
+      ],
+      "chart_titles": [],
+      "canvases": [
+        "chart-annual-pubs",
+        "chart-annual-cits",
+        "chart-top-depts",
+        "chart-top-insts"
+      ],
+      "tables": [],
+      "inputs": [],
+      "buttons": [],
+      "dynamic_ids": [
+        "kpi-records",
+        "kpi-citations",
+        "kpi-hindex",
+        "kpi-depts",
+        "kpi-researchers",
+        "kpi-intl-pubs",
+        "kpi-intl-countries",
+        "kpi-intl-insts",
+        "kpi-intl-researchers"
+      ],
+      "kpi_count": 14,
+      "kpi_labels": [
+        "Total Publications",
+        "Total Citations",
+        "Institutional h-index",
+        "Active Academic Units",
+        "Faculty & Researchers",
+        "Open Access Publications",
+        "International Collaborative Pubs",
+        "Collaborating Countries",
+        "Collaborating Institutions",
+        "Collaborating Researchers"
+      ]
+    },
+    {
+      "index": 2,
+      "id": "pane-publications",
+      "headings": [
+        "Document Type Distribution",
+        "Open Access Publishing Evolution",
+        "Document Types Performance Table"
+      ],
+      "chart_titles": [],
+      "canvases": [
+        "chart-doc-types",
+        "chart-oa-evolution"
+      ],
+      "tables": [
+        "table-doc-types"
+      ],
+      "inputs": [],
+      "buttons": [],
+      "dynamic_ids": [],
+      "kpi_count": 3,
+      "kpi_labels": []
+    },
+    {
+      "index": 3,
+      "id": "pane-departments",
+      "headings": [
+        "Department-Wise Publications Ranking (Top 15 Departments)",
+        "Department Scientometric Rankings (All 111 Identified Departments)"
+      ],
+      "chart_titles": [],
+      "canvases": [
+        "chart-dept-pubs-ranking"
+      ],
+      "tables": [
+        "table-departments"
+      ],
+      "inputs": [
+        "select-dept-profile"
+      ],
+      "buttons": [],
+      "dynamic_ids": [
+        "dept-profile-box",
+        "dept-kpi-parts",
+        "dept-kpi-frac",
+        "dept-kpi-cits",
+        "dept-kpi-avg",
+        "dept-kpi-h",
+        "dept-kpi-collab",
+        "dept-kpi-intl"
+      ],
+      "kpi_count": 6,
+      "kpi_labels": [
+        "Publications",
+        "Total Citations",
+        "Department h-index",
+        "Collaborative Pubs"
+      ]
+    },
+    {
+      "index": 4,
+      "id": "pane-institutes",
+      "headings": [
+        "Institute Total Publications Ranking",
+        "Institute Total Citations Ranking",
+        "Institute Performance Scorecard"
+      ],
+      "chart_titles": [],
+      "canvases": [
+        "chart-inst-pubs",
+        "chart-inst-cits"
+      ],
+      "tables": [
+        "table-institutes"
+      ],
+      "inputs": [],
+      "buttons": [],
+      "dynamic_ids": [],
+      "kpi_count": 3,
+      "kpi_labels": []
+    },
+    {
+      "index": 5,
+      "id": "pane-researchers",
+      "headings": [
+        "Faculty and Researcher Publications"
+      ],
+      "chart_titles": [],
+      "canvases": [],
+      "tables": [
+        "table-researchers"
+      ],
+      "inputs": [
+        "res-search",
+        "res-dept-filter",
+        "res-sort"
+      ],
+      "buttons": [
+        "res-prev-btn",
+        "res-next-btn"
+      ],
+      "dynamic_ids": [
+        "res-pagination",
+        "res-page-info"
+      ],
+      "kpi_count": 1,
+      "kpi_labels": []
+    },
+    {
+      "index": 6,
+      "id": "pane-years",
+      "headings": [
+        "Year-by-Year Research Productivity & Growth (1903\u20132027)",
+        "Annual Research Productivity Matrix"
+      ],
+      "chart_titles": [],
+      "canvases": [
+        "chart-timeline-large"
+      ],
+      "tables": [
+        "table-annual"
+      ],
+      "inputs": [],
+      "buttons": [],
+      "dynamic_ids": [],
+      "kpi_count": 2,
+      "kpi_labels": []
+    },
+    {
+      "index": 7,
+      "id": "pane-year-wise-analysis",
+      "headings": [
+        "Annual Publication Trends by Academic Unit",
+        "Annual Total Citation Trends by Academic Unit",
+        "Academic Unit Output Ranking (Selected Period)",
+        "Publications vs Total Citations Dual-Axis Comparison",
+        "Academic Unit vs Year Research Output Matrix",
+        "Academic Unit vs Year Total Citation Impact Matrix",
+        "Year-Wise Disciplinary Performance Database"
+      ],
+      "chart_titles": [],
+      "canvases": [
+        "chart-yw-pubs-line",
+        "chart-yw-cits-line",
+        "chart-yw-ranking-bar",
+        "chart-yw-comp-chart"
+      ],
+      "tables": [
+        "table-year-wise"
+      ],
+      "inputs": [
+        "yw-level-select",
+        "yw-year-select",
+        "yw-start-year",
+        "yw-end-year",
+        "yw-unit-select",
+        "yw-metric-select",
+        "yw-table-search"
+      ],
+      "buttons": [
+        "btn-export-yw-csv",
+        "btn-tab-dept",
+        "btn-tab-fac",
+        "btn-tab-inst",
+        "yw-prev-btn",
+        "yw-next-btn"
+      ],
+      "dynamic_ids": [
+        "container-yw-pubs-heatmap",
+        "container-yw-cits-heatmap",
+        "yw-table-count",
+        "yw-page-info"
+      ],
+      "kpi_count": 11,
+      "kpi_labels": [
+        "Peak Annual Output",
+        "Peak Citation Year",
+        "Monitored Academic Units",
+        "5-Year Output Growth"
+      ]
+    },
+    {
+      "index": 8,
+      "id": "pane-citations",
+      "headings": [
+        "Citation Distribution Tiers",
+        "Zero-Citation vs Cited Research Analysis",
+        "Top 50 Most Cited Publications of Banaras Hindu University"
+      ],
+      "chart_titles": [],
+      "canvases": [
+        "chart-cit-tiers",
+        "chart-zero-cit"
+      ],
+      "tables": [
+        "table-top-cits"
+      ],
+      "inputs": [],
+      "buttons": [],
+      "dynamic_ids": [],
+      "kpi_count": 3,
+      "kpi_labels": []
+    },
+    {
+      "index": 9,
+      "id": "pane-international",
+      "headings": [
+        "Interactive Global Collaboration Network (BHU Core)",
+        "Continental & Regional Publication Distribution",
+        "Regional Research Impact (Citations & Avg Impact)",
+        "Top 15 International Partner Countries by Publications",
+        "Top 15 Countries by Global Citation Impact",
+        "Master Country-Wise Collaboration Intelligence Directory"
+      ],
+      "chart_titles": [],
+      "canvases": [
+        "chart-intl-regions-pubs",
+        "chart-intl-regions-cits",
+        "chart-intl-top-countries",
+        "chart-intl-top-citations"
+      ],
+      "tables": [
+        "table-intl-countries"
+      ],
+      "inputs": [
+        "intl-search",
+        "intl-region-filter",
+        "intl-sort"
+      ],
+      "buttons": [],
+      "dynamic_ids": [
+        "intl-total-countries",
+        "intl-total-pubs",
+        "intl-total-citations",
+        "intl-top-partner",
+        "intl-network-container"
+      ],
+      "kpi_count": 10,
+      "kpi_labels": [
+        "Collaborating Countries",
+        "International Pubs",
+        "Global Citations",
+        "Leading Global Partner"
+      ]
+    },
+    {
+      "index": 10,
+      "id": "pane-indian-universities",
+      "headings": [
+        "Interactive Indian Institutional Collaboration Network (BHU Hub)",
+        "Collaboration by Institutional Category / Sector",
+        "State-Wise Research Collaboration Volume (Top Indian States)",
+        "Top 20 Collaborating Indian Universities & National Institutions",
+        "Directory of Collaborating Indian Universities & Institutions"
+      ],
+      "chart_titles": [],
+      "canvases": [
+        "chart-ind-types",
+        "chart-ind-states",
+        "chart-ind-top-institutions"
+      ],
+      "tables": [
+        "table-ind-institutions"
+      ],
+      "inputs": [
+        "ind-search",
+        "ind-type-filter",
+        "ind-state-filter",
+        "ind-sort"
+      ],
+      "buttons": [
+        "ind-prev-btn",
+        "ind-next-btn"
+      ],
+      "dynamic_ids": [
+        "ind-total-inst",
+        "ind-total-pubs",
+        "indian-network-container",
+        "ind-pagination",
+        "ind-page-info"
+      ],
+      "kpi_count": 9,
+      "kpi_labels": [
+        "Collaborating Institutions",
+        "Domestic Joint Pubs",
+        "Top Partner University",
+        "Leading Research Hub"
+      ]
+    },
+    {
+      "index": 11,
+      "id": "pane-collaboration",
+      "headings": [
+        "Stabilized Interdepartmental Research Collaboration Network",
+        "Top 50 Collaborating Department Pairs"
+      ],
+      "chart_titles": [],
+      "canvases": [],
+      "tables": [
+        "table-collab-pairs"
+      ],
+      "inputs": [
+        "net-search-input",
+        "net-inst-filter",
+        "net-min-weight"
+      ],
+      "buttons": [],
+      "dynamic_ids": [
+        "net-nodes",
+        "net-edges",
+        "network-container",
+        "dept-profile-box"
+      ],
+      "kpi_count": 6,
+      "kpi_labels": [
+        "Collaborating Departments",
+        "Collaboration Pairs",
+        "Joint Publications",
+        "Network Modularity"
+      ]
+    },
+    {
+      "index": 12,
+      "id": "pane-subjects",
+      "headings": [
+        "Subject Area Output Ranking (Top 12)",
+        "Subject Area Citation Impact",
+        "Subject Area Growth Trends (1950\u20132027)",
+        "Subject Area vs Institute Distribution",
+        "Scopus Subject Areas Directory (25 Disciplines)"
+      ],
+      "chart_titles": [],
+      "canvases": [
+        "chart-subject-ranking",
+        "chart-subject-impact",
+        "chart-subject-trends",
+        "chart-subject-matrix"
+      ],
+      "tables": [
+        "table-subjects"
+      ],
+      "inputs": [
+        "subj-search",
+        "subj-domain-filter",
+        "subj-sort"
+      ],
+      "buttons": [],
+      "dynamic_ids": [
+        "kpi-subj-total",
+        "kpi-subj-top",
+        "kpi-subj-top-pubs",
+        "subj-table-count"
+      ],
+      "kpi_count": 9,
+      "kpi_labels": [
+        "Total Subject Areas",
+        "Top Subject by Output",
+        "Highest Impact Subject",
+        "Average Subject Citations"
+      ]
+    },
+    {
+      "index": 13,
+      "id": "pane-domains",
+      "headings": [
+        "Research Output Share by Core Domain",
+        "Domain Citation Impact Comparison",
+        "Fastest Emerging Research Themes (Growth Velocity)",
+        "Mature & Stabilizing Research Themes",
+        "Interactive Domain Keywords Explorer",
+        "Core Research Domains Directory"
+      ],
+      "chart_titles": [],
+      "canvases": [
+        "chart-domain-share",
+        "chart-domain-impact",
+        "chart-emerging-themes",
+        "chart-declining-themes"
+      ],
+      "tables": [
+        "table-domains"
+      ],
+      "inputs": [
+        "domain-keyword-select"
+      ],
+      "buttons": [],
+      "dynamic_ids": [
+        "kpi-dom-total",
+        "domain-keywords-container"
+      ],
+      "kpi_count": 10,
+      "kpi_labels": [
+        "Core Research Domains",
+        "Top Domain by Volume",
+        "Top Citations Domain",
+        "Fastest Emerging Theme"
+      ]
+    },
+    {
+      "index": 14,
+      "id": "pane-top-pubs",
+      "headings": [
+        "Super-Impact Research Repository (Citations &ge; 500)"
+      ],
+      "chart_titles": [],
+      "canvases": [],
+      "tables": [
+        "table-super-cits"
+      ],
+      "inputs": [],
+      "buttons": [],
+      "dynamic_ids": [],
+      "kpi_count": 1,
+      "kpi_labels": []
+    },
+    {
+      "index": 15,
+      "id": "pane-explorer",
+      "headings": [
+        "Master Publication Records Database"
+      ],
+      "chart_titles": [],
+      "canvases": [],
+      "tables": [
+        "table-explorer"
+      ],
+      "inputs": [
+        "exp-search",
+        "exp-dept",
+        "exp-inst",
+        "exp-doctype",
+        "exp-min-cit",
+        "exp-dup"
+      ],
+      "buttons": [
+        "exp-prev-btn",
+        "exp-next-btn"
+      ],
+      "dynamic_ids": [
+        "exp-result-count",
+        "exp-page-info"
+      ],
+      "kpi_count": 1,
+      "kpi_labels": []
+    }
+  ],
+  "modals": []
+}

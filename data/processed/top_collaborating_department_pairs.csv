@@ -1,0 +1,51 @@
+Department_1,Institute_1,Department_2,Institute_2,Joint_Publications,Joint_Citations,Cross_Institute_Collaboration
+Department of Medicine,Institute of Medical Sciences,Institute of Medical Sciences (General),Institute of Medical Sciences,347,134422,No
+Department of Chemistry,Institute of Science,Department of Physics,Institute of Science,262,5148,No
+Department of Chemistry,Institute of Science,Department of Zoology,Institute of Science,193,4479,No
+Department of Botany,Institute of Science,Institute of Environment and Sustainable Development,Institute of Environment and Sustainable Development,161,6135,Yes
+Department of Biochemistry,Institute of Science,Department of Medicine,Institute of Medical Sciences,161,16866,Yes
+Department of Medicine,Institute of Medical Sciences,Department of Pharmacology,Institute of Medical Sciences,151,62812,No
+Department of Medicine,Institute of Medical Sciences,Department of Microbiology,Institute of Medical Sciences,149,51519,No
+Department of Physics,Institute of Science,School of Materials Science and Technology,IIT (BHU) / Engineering & Technology,135,3577,Yes
+Department of General Surgery,Institute of Medical Sciences,Institute of Medical Sciences (General),Institute of Medical Sciences,130,1623,No
+Department of Pharmacology,Institute of Medical Sciences,Institute of Medical Sciences (General),Institute of Medical Sciences,125,60694,No
+Department of Biochemistry,Institute of Science,Department of Chemistry,Institute of Science,125,4546,No
+Department of General Surgery,Institute of Medical Sciences,Department of Medicine,Institute of Medical Sciences,122,2373,No
+Department of General Surgery,Institute of Medical Sciences,Department of Pathology,Institute of Medical Sciences,120,1686,No
+Department of Microbiology,Institute of Medical Sciences,Institute of Medical Sciences (General),Institute of Medical Sciences,115,49286,No
+Department of Botany,Institute of Science,Department of Mycology and Plant Pathology,Institute of Agricultural Sciences,112,4062,Yes
+Department of Metallurgical Engineering,IIT (BHU) / Engineering & Technology,Department of Physics,Institute of Science,109,5051,Yes
+Department of Medicine,Institute of Medical Sciences,Department of Pathology,Institute of Medical Sciences,107,8608,No
+Department of Botany,Institute of Science,Department of Chemistry,Institute of Science,106,5128,No
+Department of Genetics and Plant Breeding,Institute of Agricultural Sciences,Department of Mycology and Plant Pathology,Institute of Agricultural Sciences,102,2816,No
+Department of Physics,Institute of Science,Department of Zoology,Institute of Science,102,3833,No
+Department of Pediatrics,Institute of Medical Sciences,Institute of Medical Sciences (General),Institute of Medical Sciences,101,33699,No
+Department of Chemistry,Institute of Science,Department of Pharmaceutical Engineering and Technology,IIT (BHU) / Engineering & Technology,98,1632,Yes
+Department of Biochemistry,Institute of Science,Institute of Medical Sciences (General),Institute of Medical Sciences,97,11968,Yes
+Department of Biochemistry,Institute of Science,Department of Zoology,Institute of Science,92,5415,No
+Department of Botany,Institute of Science,School of Biotechnology,Institute of Science,92,4112,No
+Department of Pharmaceutical Engineering and Technology,IIT (BHU) / Engineering & Technology,Department of Zoology,Institute of Science,91,2476,Yes
+Department of Pathology,Institute of Medical Sciences,Institute of Medical Sciences (General),Institute of Medical Sciences,89,8454,No
+Department of Chemistry,Institute of Science,Department of Microbiology,Institute of Medical Sciences,86,2288,Yes
+Department of Chemistry,Institute of Science,Institute of Medical Sciences (General),Institute of Medical Sciences,81,1926,Yes
+Department of Pharmaceutical Engineering and Technology,IIT (BHU) / Engineering & Technology,Department of Pharmacology,Institute of Medical Sciences,78,9730,Yes
+Department of Anatomy,Institute of Medical Sciences,Institute of Medical Sciences (General),Institute of Medical Sciences,76,18984,No
+Department of Chemical Engineering,IIT (BHU) / Engineering & Technology,Department of Chemistry,Institute of Science,75,2570,Yes
+Department of Physics,Institute of Science,Institute of Environment and Sustainable Development,Institute of Environment and Sustainable Development,75,1367,Yes
+Department of Pharmaceutical Engineering and Technology,IIT (BHU) / Engineering & Technology,Institute of Medical Sciences (General),Institute of Medical Sciences,74,7975,Yes
+Department of Medicine,Institute of Medical Sciences,Department of Radiodiagnosis,Institute of Medical Sciences,74,15752,No
+Department of Mathematics,Institute of Science,Department of Physics,Institute of Science,74,517,No
+Department of Surgical Oncology,Institute of Medical Sciences,Institute of Medical Sciences (General),Institute of Medical Sciences,73,19971,No
+Department of Microbiology,Institute of Medical Sciences,Department of Pharmaceutical Engineering and Technology,IIT (BHU) / Engineering & Technology,72,8971,Yes
+Department of Botany,Institute of Science,Department of Pharmaceutical Engineering and Technology,IIT (BHU) / Engineering & Technology,72,983,Yes
+Department of Pediatrics,Institute of Medical Sciences,Department of Radiodiagnosis,Institute of Medical Sciences,71,12482,No
+Department of Botany,Institute of Science,Department of Chemical Engineering,IIT (BHU) / Engineering & Technology,71,3341,Yes
+Department of Pathology,Institute of Medical Sciences,Department of Surgical Oncology,Institute of Medical Sciences,68,7197,No
+Department of Chemistry,Institute of Science,School of Materials Science and Technology,IIT (BHU) / Engineering & Technology,68,1408,Yes
+Department of Biochemistry,Institute of Science,Department of General Surgery,Institute of Medical Sciences,68,1474,Yes
+Department of Geophysics,Institute of Science,Institute of Environment and Sustainable Development,Institute of Environment and Sustainable Development,68,1046,Yes
+Department of Medicine,Institute of Medical Sciences,Department of Pediatrics,Institute of Medical Sciences,67,33641,No
+Department of Biochemistry,Institute of Science,Department of Pediatrics,Institute of Medical Sciences,65,8162,Yes
+Department of Agronomy,Institute of Agricultural Sciences,Institute of Agricultural Sciences (General),Institute of Agricultural Sciences,64,624,No
+Department of Biochemistry,Institute of Science,Department of Microbiology,Institute of Medical Sciences,64,9801,Yes
+Department of Pathology,Institute of Medical Sciences,Department of Pediatrics,Institute of Medical Sciences,60,3709,No
