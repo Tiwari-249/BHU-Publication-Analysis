@@ -1,8 +1,10 @@
+import os
 import sqlite3
 import json
 from collections import defaultdict
 
-conn = sqlite3.connect('data/processed/bhu_analytics.db')
+DB_PATH = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'data', 'processed', 'bhu_analytics.db'))
+conn = sqlite3.connect(DB_PATH)
 c = conn.cursor()
 
 print("Calculating institutional yearly totals...")

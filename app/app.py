@@ -10,11 +10,20 @@ app = Flask(__name__, static_folder='static', template_folder='templates')
 app.config['TEMPLATES_AUTO_RELOAD'] = True
 app.config['SEND_FILE_MAX_AGE_DEFAULT'] = 0
 
-DB_PATH = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'data', 'processed', 'bhu_analytics.db'))
-PROCESSED_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'data', 'processed'))
+BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
+if BASE_DIR not in sys.path:
+    sys.path.insert(0, BASE_DIR)
+
+from scripts.init_year_wise_db import init_year_wise_db
+
+DB_PATH = os.path.join(BASE_DIR, 'data', 'processed', 'bhu_analytics.db')
+PROCESSED_DIR = os.path.join(BASE_DIR, 'data', 'processed')
+
+# Ensure year-wise SQLite tables exist and are populated before serving requests
+init_year_wise_db(DB_PATH, os.path.join(PROCESSED_DIR, 'year_wise_tables.json'))
 
 def get_db():
-    conn = sqlite3.connect(DB_PATH)
+    conn = sqlite3.connect(DB_PATH, timeout=30.0)
     conn.row_factory = sqlite3.Row
     return conn
 
