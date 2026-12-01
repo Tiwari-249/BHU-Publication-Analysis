@@ -14,13 +14,13 @@ BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 if BASE_DIR not in sys.path:
     sys.path.insert(0, BASE_DIR)
 
-from scripts.init_year_wise_db import init_year_wise_db
+from scripts.init_db import init_db
 
 DB_PATH = os.path.join(BASE_DIR, 'data', 'processed', 'bhu_analytics.db')
 PROCESSED_DIR = os.path.join(BASE_DIR, 'data', 'processed')
 
-# Ensure year-wise SQLite tables exist and are populated before serving requests
-init_year_wise_db(DB_PATH, os.path.join(PROCESSED_DIR, 'year_wise_tables.json'))
+# Ensure all SQLite tables exist and are populated before serving requests
+init_db(DB_PATH)
 
 def get_db():
     conn = sqlite3.connect(DB_PATH, timeout=30.0)
@@ -55,6 +55,10 @@ with open(os.path.join(PROCESSED_DIR, 'year_wise_analytics.json'), 'r', encoding
 @app.route('/')
 def index():
     return render_template('index.html')
+
+@app.route('/favicon.ico')
+def favicon():
+    return send_file(os.path.join(app.static_folder, 'images', 'bhu_logo.png'), mimetype='image/png')
 
 @app.route('/api/kpis')
 def get_kpis():
