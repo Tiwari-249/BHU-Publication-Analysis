@@ -89,44 +89,9 @@ def export_seed_data(db_path=DB_PATH, seed_path=SEED_PATH):
 
 
 def init_year_wise_db(db_path=DB_PATH, seed_path=SEED_PATH):
-    """Ensure year-wise SQLite tables exist and are populated if empty."""
-    os.makedirs(os.path.dirname(db_path), exist_ok=True)
-    conn = sqlite3.connect(db_path, timeout=30.0, isolation_level=None)
-    try:
-        cursor = conn.cursor()
-        cursor.execute("PRAGMA busy_timeout = 30000;")
-        cursor.execute("BEGIN IMMEDIATE;")
-
-        for table, ddl in TABLE_SCHEMAS.items():
-            cursor.execute(ddl)
-
-        needs_seed = any(
-            cursor.execute(f"SELECT COUNT(*) FROM {table};").fetchone()[0] == 0
-            for table in TABLE_COLUMNS
-        )
-
-        if needs_seed and os.path.exists(seed_path):
-            with open(seed_path, 'r', encoding='utf-8') as f:
-                seed_data = json.load(f)
-
-            for table, cols in TABLE_COLUMNS.items():
-                count = cursor.execute(f"SELECT COUNT(*) FROM {table};").fetchone()[0]
-                if count == 0 and table in seed_data:
-                    placeholders = ', '.join(['?'] * len(cols))
-                    cursor.executemany(
-                        f"INSERT OR IGNORE INTO {table} ({', '.join(cols)}) VALUES ({placeholders});",
-                        seed_data[table]
-                    )
-
-        cursor.execute("COMMIT;")
-    except Exception:
-        try:
-            conn.execute("ROLLBACK;")
-        except sqlite3.Error:
-            pass
-        raise
-    finally:
-        conn.close()
+    """Ensure all required SQLite tables (including year-wise tables) exist and are populated."""
+    from scripts.init_db import init_db
+    return init_db(db_path=db_path, yw_seed_path=seed_path)
 
 
 if __name__ == '__main__':

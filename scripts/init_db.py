@@ -1,0 +1,492 @@
+import csv
+import gzip
+import json
+import os
+import sqlite3
+import sys
+
+BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
+PROCESSED_DIR = os.path.join(BASE_DIR, 'data', 'processed')
+DB_PATH = os.path.join(PROCESSED_DIR, 'bhu_analytics.db')
+YW_SEED_PATH = os.path.join(PROCESSED_DIR, 'year_wise_tables.json')
+CORE_SEED_PATH = os.path.join(PROCESSED_DIR, 'bhu_seed_tables.json.gz')
+RESEARCHERS_CSV_PATH = os.path.join(PROCESSED_DIR, 'researcher_profiles.csv')
+
+ALL_SCHEMAS = [
+    """
+    CREATE TABLE IF NOT EXISTS year_department_stats (
+        Year INTEGER,
+        Department TEXT,
+        Institute TEXT,
+        Faculty TEXT,
+        Total_Publications INTEGER,
+        Total_Citations INTEGER,
+        Avg_Citations REAL,
+        Publication_Contribution_Pct REAL,
+        Citation_Contribution_Pct REAL,
+        PRIMARY KEY (Year, Department)
+    );
+    """,
+    """
+    CREATE TABLE IF NOT EXISTS year_faculty_stats (
+        Year INTEGER,
+        Faculty TEXT,
+        Total_Publications INTEGER,
+        Total_Citations INTEGER,
+        Avg_Citations REAL,
+        Publication_Contribution_Pct REAL,
+        Citation_Contribution_Pct REAL,
+        PRIMARY KEY (Year, Faculty)
+    );
+    """,
+    """
+    CREATE TABLE IF NOT EXISTS year_institute_stats (
+        Year INTEGER,
+        Institute TEXT,
+        Total_Publications INTEGER,
+        Total_Citations INTEGER,
+        Avg_Citations REAL,
+        Publication_Contribution_Pct REAL,
+        Citation_Contribution_Pct REAL,
+        PRIMARY KEY (Year, Institute)
+    );
+    """,
+    """
+    CREATE TABLE IF NOT EXISTS researchers (
+        Author_ID TEXT PRIMARY KEY,
+        Author_Name TEXT,
+        Author_Full_Name TEXT,
+        Primary_Department TEXT,
+        Primary_Institute TEXT,
+        Total_Publications INTEGER,
+        Unique_Publications INTEGER,
+        Total_Citations INTEGER,
+        Average_Citations REAL,
+        Median_Citations REAL,
+        H_Index INTEGER,
+        G_Index INTEGER,
+        First_Publication_Year INTEGER,
+        Last_Publication_Year INTEGER,
+        Top_Cited_Publication TEXT,
+        Top_Publication_Citations INTEGER,
+        Top_Coauthors TEXT,
+        Formatted_Full_Name TEXT
+    );
+    """,
+    """
+    CREATE TABLE IF NOT EXISTS master_publications (
+        "Authors" TEXT,
+        "Author full names" TEXT,
+        "Author(s) ID" TEXT,
+        "Title" TEXT,
+        "Year" INTEGER,
+        "Source title" TEXT,
+        "Volume" TEXT,
+        "Issue" TEXT,
+        "Art. No." TEXT,
+        "Page start" TEXT,
+        "Page end" TEXT,
+        "Cited by" INTEGER,
+        "DOI" TEXT,
+        "Link" TEXT,
+        "Affiliations" TEXT,
+        "Authors with affiliations" TEXT,
+        "Abstract" TEXT,
+        "Author Keywords" TEXT,
+        "Index Keywords" TEXT,
+        "Molecular Sequence Numbers" TEXT,
+        "Chemicals/CAS" TEXT,
+        "Tradenames" TEXT,
+        "Manufacturers" TEXT,
+        "Funding Details" TEXT,
+        "Funding Texts" TEXT,
+        "References" TEXT,
+        "Correspondence Address" TEXT,
+        "Editors" TEXT,
+        "Publisher" TEXT,
+        "Sponsors" TEXT,
+        "Conference name" TEXT,
+        "Conference date" TEXT,
+        "Conference location" TEXT,
+        "Conference code" REAL,
+        "ISSN" TEXT,
+        "ISBN" TEXT,
+        "CODEN" TEXT,
+        "PubMed ID" REAL,
+        "Language of Original Document" TEXT,
+        "Abbreviated Source Title" TEXT,
+        "Document Type" TEXT,
+        "Publication Stage" TEXT,
+        "Open Access" TEXT,
+        "Source" TEXT,
+        "EID" TEXT,
+        "Dataset_Period" TEXT,
+        "Source_Dataset" TEXT,
+        "Original_Record_ID" TEXT,
+        "Publication_Year" INTEGER,
+        "Original_Publication_Title" TEXT,
+        "Standardised_Publication_Title" TEXT,
+        "Clean_DOI" TEXT,
+        "Clean_EID" TEXT,
+        "Duplicate_Group_ID" TEXT,
+        "Duplicate_Status" TEXT,
+        "Duplicate_Reason" TEXT,
+        "Metadata_Completeness_Status" TEXT,
+        "Cited_By_Num" INTEGER,
+        "Mapped_Departments" TEXT,
+        "Mapped_Institutes" TEXT,
+        "Department_Count" INTEGER,
+        "Institute_Count" INTEGER,
+        "Is_Interdepartmental" INTEGER,
+        "Is_International" INTEGER,
+        "Collaboration_Type" TEXT,
+        "Clean_Author_Full_Names" TEXT
+    );
+    """,
+    """
+    CREATE TABLE IF NOT EXISTS publication_departments (
+        Original_Record_ID TEXT,
+        Department TEXT,
+        Institute TEXT,
+        Fractional_Weight REAL
+    );
+    """,
+    """
+    CREATE TABLE IF NOT EXISTS publication_institutes (
+        Original_Record_ID TEXT,
+        Institute TEXT,
+        Fractional_Weight REAL
+    );
+    """,
+    """
+    CREATE TABLE IF NOT EXISTS publication_authors (
+        Original_Record_ID TEXT,
+        Author_ID TEXT,
+        Author_Name TEXT,
+        Author_Full_Name TEXT,
+        Department TEXT,
+        Author_Order INTEGER
+    );
+    """,
+    """
+    CREATE TABLE IF NOT EXISTS publication_subjects (
+        Original_Record_ID TEXT,
+        Subject_Area TEXT,
+        PRIMARY KEY (Original_Record_ID, Subject_Area)
+    );
+    """,
+    """
+    CREATE TABLE IF NOT EXISTS publication_domains (
+        Original_Record_ID TEXT,
+        Domain_Name TEXT,
+        PRIMARY KEY (Original_Record_ID, Domain_Name)
+    );
+    """,
+    """
+    CREATE TABLE IF NOT EXISTS publication_countries (
+        Original_Record_ID TEXT,
+        Country_Name TEXT,
+        Country_Code TEXT,
+        Geographical_Region TEXT,
+        Is_International INTEGER
+    );
+    """,
+    """
+    CREATE TABLE IF NOT EXISTS publication_indian_institutions (
+        Original_Record_ID TEXT,
+        Institution_Name TEXT,
+        Institution_Type TEXT,
+        City TEXT,
+        State TEXT,
+        Latitude REAL,
+        Longitude REAL
+    );
+    """,
+    """
+    CREATE TABLE IF NOT EXISTS indian_institution_stats (
+        Institution_Name TEXT PRIMARY KEY,
+        Institution_Type TEXT,
+        City TEXT,
+        State TEXT,
+        Collaborative_Publications INTEGER,
+        Total_Citations INTEGER,
+        Average_Citations REAL,
+        Percentage_Contribution REAL,
+        BHU_Departments_Count INTEGER,
+        BHU_Institutes_Count INTEGER,
+        First_Year INTEGER,
+        Latest_Year INTEGER,
+        Publications_P1 INTEGER,
+        Publications_P2 INTEGER,
+        Publications_P3 INTEGER,
+        Latitude REAL,
+        Longitude REAL
+    );
+    """,
+    """
+    CREATE TABLE IF NOT EXISTS indian_state_stats (
+        State TEXT PRIMARY KEY,
+        Collaborative_Publications INTEGER,
+        Total_Citations INTEGER,
+        Average_Citations REAL,
+        Institutions_Count INTEGER,
+        Latitude REAL,
+        Longitude REAL,
+        Publications_P1 INTEGER,
+        Publications_P2 INTEGER,
+        Publications_P3 INTEGER
+    );
+    """,
+    """
+    CREATE TABLE IF NOT EXISTS country_collaboration_stats (
+        Country_Name TEXT PRIMARY KEY,
+        Country_Code TEXT,
+        Geographical_Region TEXT,
+        Collaborative_Publications INTEGER,
+        Total_Citations INTEGER,
+        Average_Citations REAL,
+        Percentage_Contribution REAL,
+        Distinct_Institutions INTEGER,
+        First_Year INTEGER,
+        Latest_Year INTEGER,
+        Publications_P1 INTEGER,
+        Publications_P2 INTEGER,
+        Publications_P3 INTEGER,
+        Growth_Rate REAL,
+        Latitude REAL,
+        Longitude REAL
+    );
+    """,
+    """
+    CREATE TABLE IF NOT EXISTS department_collaboration_pairs (
+        Department_1 TEXT,
+        Institute_1 TEXT,
+        Department_2 TEXT,
+        Institute_2 TEXT,
+        Joint_Publications INTEGER,
+        Joint_Citations INTEGER,
+        Cross_Institute_Collaboration TEXT
+    );
+    """
+]
+
+INDEX_STATEMENTS = [
+    "CREATE INDEX IF NOT EXISTS idx_master_rec_id ON master_publications(Original_Record_ID);",
+    "CREATE INDEX IF NOT EXISTS idx_master_year ON master_publications(Publication_Year);",
+    "CREATE INDEX IF NOT EXISTS idx_pub_dept_id ON publication_departments(Original_Record_ID);",
+    "CREATE INDEX IF NOT EXISTS idx_pub_dept_dept ON publication_departments(Department);",
+    "CREATE INDEX IF NOT EXISTS idx_pub_inst_id ON publication_institutes(Original_Record_ID);",
+    "CREATE INDEX IF NOT EXISTS idx_pub_inst_inst ON publication_institutes(Institute);",
+    "CREATE INDEX IF NOT EXISTS idx_pub_auth_aid ON publication_authors(Author_ID);",
+    "CREATE INDEX IF NOT EXISTS idx_pub_auth_id ON publication_authors(Original_Record_ID);",
+    "CREATE INDEX IF NOT EXISTS idx_researchers_dept ON researchers(Primary_Department);",
+    "CREATE INDEX IF NOT EXISTS idx_researchers_pubs ON researchers(Total_Publications DESC);",
+]
+
+YW_TABLE_COLUMNS = {
+    'year_department_stats': [
+        'Year', 'Department', 'Institute', 'Faculty',
+        'Total_Publications', 'Total_Citations', 'Avg_Citations',
+        'Publication_Contribution_Pct', 'Citation_Contribution_Pct'
+    ],
+    'year_faculty_stats': [
+        'Year', 'Faculty',
+        'Total_Publications', 'Total_Citations', 'Avg_Citations',
+        'Publication_Contribution_Pct', 'Citation_Contribution_Pct'
+    ],
+    'year_institute_stats': [
+        'Year', 'Institute',
+        'Total_Publications', 'Total_Citations', 'Avg_Citations',
+        'Publication_Contribution_Pct', 'Citation_Contribution_Pct'
+    ]
+}
+
+CORE_TABLE_COLUMNS = {
+    'master_publications': [
+        'Original_Record_ID', 'Title', 'Year', 'Publication_Year', 'Source title',
+        'Volume', 'Issue', 'Art. No.', 'Page start', 'Page end',
+        'Cited by', 'Cited_By_Num', 'DOI', 'Clean_DOI', 'Link',
+        'Document Type', 'Open Access', 'Mapped_Departments', 'Mapped_Institutes',
+        'Department_Count', 'Institute_Count', 'Is_Interdepartmental',
+        'Is_International', 'Collaboration_Type', 'Authors', 'Clean_Author_Full_Names'
+    ],
+    'publication_departments': ['Original_Record_ID', 'Department', 'Institute', 'Fractional_Weight'],
+    'publication_institutes': ['Original_Record_ID', 'Institute', 'Fractional_Weight'],
+    'publication_authors': ['Original_Record_ID', 'Author_ID', 'Author_Name', 'Author_Full_Name', 'Department', 'Author_Order'],
+    'publication_subjects': ['Original_Record_ID', 'Subject_Area'],
+    'publication_domains': ['Original_Record_ID', 'Domain_Name'],
+    'publication_countries': ['Original_Record_ID', 'Country_Name', 'Country_Code', 'Geographical_Region', 'Is_International'],
+    'publication_indian_institutions': ['Original_Record_ID', 'Institution_Name', 'Institution_Type', 'City', 'State', 'Latitude', 'Longitude'],
+    'indian_institution_stats': [
+        'Institution_Name', 'Institution_Type', 'City', 'State',
+        'Collaborative_Publications', 'Total_Citations', 'Average_Citations',
+        'Percentage_Contribution', 'BHU_Departments_Count', 'BHU_Institutes_Count',
+        'First_Year', 'Latest_Year', 'Publications_P1', 'Publications_P2',
+        'Publications_P3', 'Latitude', 'Longitude'
+    ],
+    'indian_state_stats': [
+        'State', 'Collaborative_Publications', 'Total_Citations', 'Average_Citations',
+        'Institutions_Count', 'Latitude', 'Longitude', 'Publications_P1',
+        'Publications_P2', 'Publications_P3'
+    ],
+    'country_collaboration_stats': [
+        'Country_Name', 'Country_Code', 'Geographical_Region',
+        'Collaborative_Publications', 'Total_Citations', 'Average_Citations',
+        'Percentage_Contribution', 'Distinct_Institutions', 'First_Year',
+        'Latest_Year', 'Publications_P1', 'Publications_P2', 'Publications_P3',
+        'Growth_Rate', 'Latitude', 'Longitude'
+    ],
+    'department_collaboration_pairs': [
+        'Department_1', 'Institute_1', 'Department_2', 'Institute_2',
+        'Joint_Publications', 'Joint_Citations', 'Cross_Institute_Collaboration'
+    ]
+}
+
+
+def format_full_name(author_full_name, author_name):
+    raw = (author_full_name or author_name or '').strip()
+    if ',' in raw:
+        parts = [p.strip() for p in raw.split(',', 1)]
+        if parts[1]:
+            return f"{parts[1]} {parts[0]}"
+        return parts[0]
+    return raw
+
+
+def export_all_seeds(db_path=DB_PATH):
+    if not os.path.exists(db_path):
+        raise FileNotFoundError(f"Database not found at {db_path}")
+
+    conn = sqlite3.connect(db_path, timeout=30.0)
+    cursor = conn.cursor()
+
+    payload = {}
+    for table, cols in CORE_TABLE_COLUMNS.items():
+        quoted = ', '.join(f'"{c}"' for c in cols)
+        rows = cursor.execute(f"SELECT {quoted} FROM {table};").fetchall()
+        payload[table] = [list(r) for r in rows]
+        print(f"Exported {len(rows):,} rows from {table}")
+
+    conn.close()
+
+    os.makedirs(os.path.dirname(CORE_SEED_PATH), exist_ok=True)
+    raw = json.dumps(payload, ensure_ascii=False, separators=(',', ':')).encode('utf-8')
+    with gzip.open(CORE_SEED_PATH, 'wb', compresslevel=9) as f:
+        f.write(raw)
+    print(f"Saved compressed core seed to {CORE_SEED_PATH} ({os.path.getsize(CORE_SEED_PATH):,} bytes)")
+
+
+def _seed_researchers_from_csv(cursor, csv_path):
+    if not os.path.exists(csv_path):
+        return 0
+    rows = []
+    with open(csv_path, 'r', encoding='utf-8') as f:
+        reader = csv.DictReader(f)
+        for r in reader:
+            rows.append((
+                r.get('Author_ID'),
+                r.get('Author_Name'),
+                r.get('Author_Full_Name'),
+                r.get('Primary_Department'),
+                r.get('Primary_Institute'),
+                int(float(r['Total_Publications'])) if r.get('Total_Publications') else 0,
+                int(float(r['Unique_Publications'])) if r.get('Unique_Publications') else 0,
+                int(float(r['Total_Citations'])) if r.get('Total_Citations') else 0,
+                float(r['Average_Citations']) if r.get('Average_Citations') else 0.0,
+                float(r['Median_Citations']) if r.get('Median_Citations') else 0.0,
+                int(float(r['H_Index'])) if r.get('H_Index') else 0,
+                int(float(r['G_Index'])) if r.get('G_Index') else 0,
+                int(float(r['First_Publication_Year'])) if r.get('First_Publication_Year') else None,
+                int(float(r['Last_Publication_Year'])) if r.get('Last_Publication_Year') else None,
+                r.get('Top_Cited_Publication'),
+                int(float(r['Top_Publication_Citations'])) if r.get('Top_Publication_Citations') else 0,
+                r.get('Top_Coauthors'),
+                format_full_name(r.get('Author_Full_Name'), r.get('Author_Name')),
+            ))
+    cursor.executemany(
+        """
+        INSERT OR IGNORE INTO researchers (
+            Author_ID, Author_Name, Author_Full_Name, Primary_Department,
+            Primary_Institute, Total_Publications, Unique_Publications,
+            Total_Citations, Average_Citations, Median_Citations, H_Index,
+            G_Index, First_Publication_Year, Last_Publication_Year,
+            Top_Cited_Publication, Top_Publication_Citations, Top_Coauthors,
+            Formatted_Full_Name
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+        """,
+        rows,
+    )
+    return len(rows)
+
+
+def init_db(db_path=DB_PATH, yw_seed_path=YW_SEED_PATH, core_seed_path=CORE_SEED_PATH, researchers_csv_path=RESEARCHERS_CSV_PATH):
+    """Ensure all required SQLite tables exist and are populated if empty."""
+    os.makedirs(os.path.dirname(db_path), exist_ok=True)
+    conn = sqlite3.connect(db_path, timeout=60.0, isolation_level=None)
+    try:
+        cursor = conn.cursor()
+        cursor.execute("PRAGMA busy_timeout = 60000;")
+        cursor.execute("BEGIN IMMEDIATE;")
+
+        for ddl in ALL_SCHEMAS:
+            cursor.execute(ddl)
+
+        # 1. Seed Year-Wise tables
+        if os.path.exists(yw_seed_path):
+            needs_yw = any(
+                cursor.execute(f"SELECT COUNT(*) FROM {t};").fetchone()[0] == 0
+                for t in YW_TABLE_COLUMNS
+            )
+            if needs_yw:
+                with open(yw_seed_path, 'r', encoding='utf-8') as f:
+                    yw_data = json.load(f)
+                for table, cols in YW_TABLE_COLUMNS.items():
+                    if cursor.execute(f"SELECT COUNT(*) FROM {table};").fetchone()[0] == 0 and table in yw_data:
+                        placeholders = ', '.join(['?'] * len(cols))
+                        cursor.executemany(
+                            f"INSERT OR IGNORE INTO {table} ({', '.join(cols)}) VALUES ({placeholders});",
+                            yw_data[table]
+                        )
+
+        # 2. Seed Researchers table from researcher_profiles.csv
+        if cursor.execute("SELECT COUNT(*) FROM researchers;").fetchone()[0] == 0:
+            _seed_researchers_from_csv(cursor, researchers_csv_path)
+
+        # 3. Seed Core tables from bhu_seed_tables.json.gz
+        if os.path.exists(core_seed_path):
+            needs_core = any(
+                cursor.execute(f"SELECT COUNT(*) FROM {t};").fetchone()[0] == 0
+                for t in CORE_TABLE_COLUMNS
+            )
+            if needs_core:
+                with gzip.open(core_seed_path, 'rb') as f:
+                    core_data = json.loads(f.read().decode('utf-8'))
+                for table, cols in CORE_TABLE_COLUMNS.items():
+                    if cursor.execute(f"SELECT COUNT(*) FROM {table};").fetchone()[0] == 0 and table in core_data:
+                        quoted_cols = ', '.join(f'"{c}"' for c in cols)
+                        placeholders = ', '.join(['?'] * len(cols))
+                        cursor.executemany(
+                            f"INSERT OR IGNORE INTO {table} ({quoted_cols}) VALUES ({placeholders});",
+                            core_data[table]
+                        )
+
+        for idx_sql in INDEX_STATEMENTS:
+            cursor.execute(idx_sql)
+
+        cursor.execute("COMMIT;")
+    except Exception:
+        try:
+            conn.execute("ROLLBACK;")
+        except sqlite3.Error:
+            pass
+        raise
+    finally:
+        conn.close()
+
+
+if __name__ == '__main__':
+    if '--export' in sys.argv:
+        export_all_seeds()
+    else:
+        init_db()
+        print(f"Initialized all SQLite tables in {DB_PATH}")
