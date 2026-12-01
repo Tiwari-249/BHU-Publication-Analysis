@@ -97,6 +97,8 @@
 html,
 body {
   height: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
 }
 
 body {
@@ -374,10 +376,71 @@ body {
 /* --- Main Layout Wrapper --- */
 .main-wrapper {
   flex: 1;
+  min-width: 0;
+  width: 100%;
   display: flex;
   flex-direction: column;
   overflow: hidden;
   position: relative;
+}
+
+/* --- Mobile Header Bar (hidden on desktop) --- */
+.mobile-top-bar {
+  display: none;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  background-color: #0F1C33;
+  color: #FFFFFF;
+  border-bottom: 1px solid #263F68;
+  z-index: 26;
+  flex-shrink: 0;
+}
+
+.mobile-top-bar .sidebar-toggle-btn {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: #FFFFFF;
+}
+
+.mobile-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.mobile-brand-logo {
+  width: 34px;
+  height: 34px;
+  border-radius: 7px;
+  background: #FFFFFF;
+  padding: 2px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.mobile-brand-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.mobile-brand-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #FFFFFF;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mobile-brand-sub {
+  font-size: 10.5px;
+  color: #D97732;
+  font-weight: 500;
 }
 
 /* --- Top Institutional Header --- */
@@ -1041,18 +1104,66 @@ body {
 
 /* --- Responsive Media Queries --- */
 @media (max-width: 1024px) {
-  .chart-grid-2 {
-    grid-template-columns: 1fr;
+  .mobile-top-bar {
+    display: flex;
   }
 
-  .sidebar-toggle-btn {
-    display: inline-flex;
+  .chart-grid-2 {
+    grid-template-columns: 1fr;
+    gap: 16px;
   }
 
   .sidebar {
-    position: relative;
-    margin-left: 0 !important;
-    transform: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 280px;
+    max-width: 85vw;
+    transform: translateX(-100%);
+    z-index: 40;
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  .sidebar.collapsed {
+    width: 280px;
+  }
+
+  .sidebar.collapsed .sidebar-header {
+    padding: 18px 18px;
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 12px;
+  }
+
+  .sidebar.collapsed .sidebar-header-text,
+  .sidebar.collapsed .nav-category,
+  .sidebar.collapsed .nav-item > span:not(.nav-icon) {
+    display: flex;
+  }
+
+  .sidebar.collapsed .nav-item {
+    justify-content: flex-start;
+    padding: 9px 12px;
+    gap: 10px;
+  }
+
+  .sidebar.collapsed .sidebar-collapse-btn {
+    margin-left: auto;
+  }
+
+  .content-area {
+    padding: 18px 16px;
+    overflow-x: hidden;
+  }
+
+  #network-container,
+  #intl-network-container,
+  #indian-network-container {
+    height: 420px;
   }
 }
 
@@ -1062,7 +1173,7 @@ body {
   }
 
   .top-bar {
-    padding: 10px 16px;
+    padding: 10px 14px;
     flex-direction: row;
     align-items: center;
     justify-content: flex-start;
@@ -1073,13 +1184,205 @@ body {
   .top-bar-badges {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
     flex-wrap: wrap;
     margin: 0;
   }
 
   .content-area {
+    padding: 14px 12px;
+  }
+
+  .research-hero {
+    padding: 18px 16px;
+    margin-bottom: 16px;
+  }
+
+  .research-hero-title {
+    font-size: 18px;
+  }
+
+  .research-hero-subtitle {
+    font-size: 12px;
+    margin-bottom: 14px;
+  }
+
+  .research-hero-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .research-hero-stat-num {
+    font-size: 17px;
+  }
+
+  .kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .kpi-card {
+    padding: 14px 14px 12px;
+  }
+
+  .kpi-label {
+    font-size: 10.5px;
+  }
+
+  .kpi-value {
+    font-size: 21px;
+    word-break: break-word;
+  }
+
+  .chart-card {
+    padding: 14px 12px;
+  }
+
+  .chart-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .chart-header h3 {
+    font-size: 14px;
+  }
+
+  .chart-header > div:last-child {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    width: 100%;
+  }
+
+  .chart-container {
+    height: 300px !important;
+    min-height: 260px !important;
+  }
+
+  .filter-bar {
+    padding: 12px;
+    gap: 10px;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filter-group {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+  }
+
+  .filter-select,
+  .filter-input,
+  #yw-table-search,
+  #select-dept-profile {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100%;
+    min-height: 40px;
+  }
+
+  .yw-entity-combobox {
+    width: 100%;
+  }
+
+  .yw-entity-trigger {
+    width: 100%;
+    min-width: 0 !important;
+    min-height: 40px;
+  }
+
+  .yw-entity-menu {
+    width: 100%;
+    min-width: 0 !important;
+    max-width: 100%;
+  }
+
+  .yw-filter-panel {
+    padding: 12px;
+  }
+
+  .yw-filter-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .yw-filter-row .filter-group {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .yw-year-range {
+    width: 100%;
+  }
+
+  .yw-year-range .filter-input {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .yw-action-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .yw-action-left,
+  .yw-action-right {
+    width: 100%;
+  }
+
+  .btn {
+    min-height: 38px;
+    justify-content: center;
+  }
+
+  .table-responsive {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .pagination {
+    flex-direction: column;
+    gap: 10px;
+    align-items: stretch;
+    text-align: center;
+  }
+
+  .pagination > div {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .modal-content {
+    width: 95% !important;
+    max-width: 95% !important;
     padding: 16px;
+    max-height: 90vh;
+  }
+
+  #network-container,
+  #intl-network-container,
+  #indian-network-container {
+    height: 340px;
+  }
+}
+
+@media (max-width: 480px) {
+  .mobile-top-bar {
+    padding: 8px 12px;
+  }
+
+  .content-area {
+    padding: 10px;
   }
 
   .kpi-grid {
@@ -1087,7 +1390,12 @@ body {
   }
 
   .research-hero-stats {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .chart-container {
+    height: 260px !important;
+    min-height: 240px !important;
   }
 }
 

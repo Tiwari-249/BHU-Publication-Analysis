@@ -66,11 +66,12 @@ function initNavigation() {
   const panes = document.querySelectorAll('.tab-pane');
   const toggleBtn = document.getElementById('sidebar-toggle');
   const toggleIcon = document.getElementById('sidebar-toggle-icon');
+  const mobileMenuBtn = document.getElementById('mobile-menu-btn');
   const sidebar = document.getElementById('sidebar');
   const backdrop = document.getElementById('sidebar-backdrop');
 
   function syncSidebarTooltips() {
-    const isCollapsed = sidebar && sidebar.classList.contains('collapsed');
+    const isCollapsed = sidebar && sidebar.classList.contains('collapsed') && window.innerWidth > 1024;
     navItems.forEach(item => {
       if (isCollapsed) {
         const labelSpan = item.querySelector('span:not(.nav-icon)');
@@ -81,20 +82,44 @@ function initNavigation() {
     });
   }
 
+  function closeMobileSidebar() {
+    if (sidebar) sidebar.classList.remove('open');
+    if (backdrop) backdrop.classList.remove('active');
+    if (mobileMenuBtn) mobileMenuBtn.setAttribute('aria-expanded', 'false');
+  }
+
   function updateToggleIcon() {
-    const isCollapsed = sidebar && sidebar.classList.contains('collapsed');
+    const isMobile = window.innerWidth <= 1024;
+    const isCollapsed = !isMobile && sidebar && sidebar.classList.contains('collapsed');
     if (toggleBtn) {
-      toggleBtn.setAttribute('aria-expanded', isCollapsed ? 'false' : 'true');
-      toggleBtn.setAttribute('title', isCollapsed ? 'Expand Sidebar' : 'Collapse Sidebar');
+      toggleBtn.setAttribute('aria-expanded', isMobile ? (sidebar && sidebar.classList.contains('open') ? 'true' : 'false') : (isCollapsed ? 'false' : 'true'));
+      toggleBtn.setAttribute('title', isMobile ? 'Close Menu' : (isCollapsed ? 'Expand Sidebar' : 'Collapse Sidebar'));
     }
     if (toggleIcon) {
-      toggleIcon.className = isCollapsed ? 'bi bi-chevron-right' : 'bi bi-list';
+      toggleIcon.className = isMobile ? 'bi bi-x-lg' : (isCollapsed ? 'bi bi-chevron-right' : 'bi bi-list');
+    }
+    if (!isMobile) {
+      closeMobileSidebar();
     }
     syncSidebarTooltips();
   }
 
+  if (mobileMenuBtn && sidebar) {
+    mobileMenuBtn.addEventListener('click', () => {
+      const willOpen = !sidebar.classList.contains('open');
+      sidebar.classList.toggle('open', willOpen);
+      if (backdrop) backdrop.classList.toggle('active', willOpen);
+      mobileMenuBtn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+    });
+  }
+
   if (toggleBtn && sidebar) {
     toggleBtn.addEventListener('click', () => {
+      if (window.innerWidth <= 1024) {
+        closeMobileSidebar();
+        updateToggleIcon();
+        return;
+      }
       sidebar.classList.toggle('collapsed');
       updateToggleIcon();
 
@@ -107,11 +132,12 @@ function initNavigation() {
 
   if (backdrop && sidebar) {
     backdrop.addEventListener('click', () => {
-      sidebar.classList.remove('open');
-      backdrop.classList.remove('active');
+      closeMobileSidebar();
       updateToggleIcon();
     });
   }
+
+  updateToggleIcon();
 
   let resizeTimer;
   window.addEventListener('resize', () => {
@@ -2448,7 +2474,7 @@ function renderIndianTypesChart(types) {
       responsive: true,
       maintainAspectRatio: false,
       plugins: {
-        legend: { position: 'right' },
+        legend: { position: window.innerWidth <= 640 ? 'bottom' : 'right' },
         tooltip: {
           callbacks: {
             label: (ctx) => ` ${ctx.label}: ${Number(ctx.raw).toLocaleString()} publications`
