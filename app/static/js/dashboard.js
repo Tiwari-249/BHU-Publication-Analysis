@@ -51,6 +51,53 @@ document.addEventListener('DOMContentLoaded', () => {
     Chart.defaults.plugins.tooltip.cornerRadius = 8;
     Chart.defaults.plugins.tooltip.borderColor = '#263F68';
     Chart.defaults.plugins.tooltip.borderWidth = 1;
+
+    // Safe, native Chart.js animations (respecting reduced-motion)
+    const motionQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+    const applyChartAnimations = (reduced) => {
+      if (reduced) {
+        Chart.defaults.animation = false;
+        return;
+      }
+      if (!Chart.defaults.animation || typeof Chart.defaults.animation !== 'object') {
+        Chart.defaults.animation = {};
+      }
+      Chart.defaults.animation.duration = 1100;
+      Chart.defaults.animation.easing = 'easeOutCubic';
+
+      // Vertical bar charts: grow from bottom baseline with subtle stagger
+      if (Chart.overrides.bar) {
+        Chart.overrides.bar.animations = {
+          y: {
+            duration: 1100,
+            easing: 'easeOutCubic',
+            from(ctx) {
+              if (ctx.type !== 'data' || ctx.mode !== 'default') return undefined;
+              if (ctx.chart && ctx.chart.options && ctx.chart.options.indexAxis === 'y') return undefined;
+              const yScale = ctx.chart && ctx.chart.scales && ctx.chart.scales[(ctx.dataset && ctx.dataset.yAxisID) || 'y'];
+              return yScale ? yScale.getPixelForValue(0) : undefined;
+            },
+            delay(ctx) {
+              if (ctx.type !== 'data' || ctx.mode !== 'default') return 0;
+              if (ctx.chart && ctx.chart.options && ctx.chart.options.indexAxis === 'y') return 0;
+              return Math.min((ctx.dataIndex || 0) * 30 + (ctx.datasetIndex || 0) * 60, 400);
+            }
+          }
+        };
+      }
+
+      if (Chart.overrides.pie && Chart.overrides.pie.animation) {
+        Chart.overrides.pie.animation.animateRotate = true;
+      }
+      if (Chart.overrides.doughnut && Chart.overrides.doughnut.animation) {
+        Chart.overrides.doughnut.animation.animateRotate = true;
+      }
+    };
+
+    applyChartAnimations(Boolean(motionQuery && motionQuery.matches));
+    if (motionQuery && typeof motionQuery.addEventListener === 'function') {
+      motionQuery.addEventListener('change', (e) => applyChartAnimations(e.matches));
+    }
   }
 
   initNavigation();
@@ -96,7 +143,7 @@ function initNavigation() {
       toggleBtn.setAttribute('title', isMobile ? 'Close Menu' : (isCollapsed ? 'Expand Sidebar' : 'Collapse Sidebar'));
     }
     if (toggleIcon) {
-      toggleIcon.className = isMobile ? 'bi bi-x-lg' : (isCollapsed ? 'bi bi-chevron-right' : 'bi bi-list');
+      toggleIcon.className = isMobile ? 'bi bi-x-lg' : (isCollapsed ? 'bi bi-chevron-right' : 'bi bi-chevron-left');
     }
     if (!isMobile) {
       closeMobileSidebar();
@@ -526,6 +573,11 @@ function renderAnnualCharts(trends) {
   }
 }
 
+function formatAvgCits(val) {
+  const num = Number(val);
+  return Number.isFinite(num) ? num.toFixed(3) : (val ?? '0.000');
+}
+
 function renderAnnualTable(trends) {
   const tbody = document.querySelector('#table-annual tbody');
   if (!tbody) return;
@@ -538,7 +590,7 @@ function renderAnnualTable(trends) {
       <td>${t.total_pubs.toLocaleString()}</td>
       <td>${t.unique_pubs.toLocaleString()}</td>
       <td>${t.total_cits.toLocaleString()}</td>
-      <td>${t.avg_cits}</td>
+      <td>${formatAvgCits(t.avg_cits)}</td>
       <td>${t.intl_collab.toLocaleString()}</td>
       <td>${t.interdept_collab.toLocaleString()}</td>
     `;
@@ -657,7 +709,7 @@ function renderDepartmentTable(depts) {
       <td>${d.publication_participations.toLocaleString()}</td>
       <td>${d.fractional_publications.toLocaleString()}</td>
       <td>${d.total_citations.toLocaleString()}</td>
-      <td>${d.avg_citations}</td>
+      <td>${formatAvgCits(d.avg_citations)}</td>
       <td><span class="badge badge-maroon">${d.h_index}</span></td>
       <td>${d.percentage_of_bhu_pubs}%</td>
       <td>${d.percentage_of_bhu_cits}%</td>
@@ -705,7 +757,7 @@ async function loadDepartmentProfile() {
     document.getElementById('dept-kpi-parts').textContent = s.publication_participations.toLocaleString();
     document.getElementById('dept-kpi-frac').textContent = `Fractional: ${s.fractional_publications.toLocaleString()} pubs`;
     document.getElementById('dept-kpi-cits').textContent = s.total_citations.toLocaleString();
-    document.getElementById('dept-kpi-avg').textContent = `Avg: ${s.avg_citations} cits/pub`;
+    document.getElementById('dept-kpi-avg').textContent = `Avg: ${formatAvgCits(s.avg_citations)} cits/pub`;
     document.getElementById('dept-kpi-h').textContent = s.h_index;
     document.getElementById('dept-kpi-collab').textContent = s.interdepartmental_pubs.toLocaleString();
     document.getElementById('dept-kpi-intl').textContent = `Intl: ${s.international_pubs.toLocaleString()} pubs`;
@@ -726,7 +778,7 @@ function renderDocumentTypes(docs) {
         <td>${d.total_pubs.toLocaleString()}</td>
         <td>${d.percentage}%</td>
         <td>${d.total_cits.toLocaleString()}</td>
-        <td>${d.avg_cits}</td>
+        <td>${formatAvgCits(d.avg_cits)}</td>
       `;
       tbody.appendChild(tr);
     });
@@ -3628,7 +3680,7 @@ async function loadYearWiseTable(page = 1) {
           <td><strong>${r.Faculty}</strong></td>
           <td><strong>${r.Total_Publications.toLocaleString()}</strong></td>
           <td><strong style="color: #D97732;">${r.Total_Citations.toLocaleString()}</strong></td>
-          <td>${r.Avg_Citations}</td>
+          <td>${formatAvgCits(r.Avg_Citations)}</td>
           <td><span class="badge badge-blue">${r.Publication_Contribution_Pct}%</span></td>
           <td><span class="badge badge-gold">${r.Citation_Contribution_Pct}%</span></td>
         `;
@@ -3638,7 +3690,7 @@ async function loadYearWiseTable(page = 1) {
           <td><strong>${r.Institute}</strong></td>
           <td><strong>${r.Total_Publications.toLocaleString()}</strong></td>
           <td><strong style="color: #D97732;">${r.Total_Citations.toLocaleString()}</strong></td>
-          <td>${r.Avg_Citations}</td>
+          <td>${formatAvgCits(r.Avg_Citations)}</td>
           <td><span class="badge badge-blue">${r.Publication_Contribution_Pct}%</span></td>
           <td><span class="badge badge-gold">${r.Citation_Contribution_Pct}%</span></td>
         `;
@@ -3650,7 +3702,7 @@ async function loadYearWiseTable(page = 1) {
           <td><small>${r.Faculty}</small></td>
           <td><strong>${r.Total_Publications.toLocaleString()}</strong></td>
           <td><strong style="color: #D97732;">${r.Total_Citations.toLocaleString()}</strong></td>
-          <td>${r.Avg_Citations}</td>
+          <td>${formatAvgCits(r.Avg_Citations)}</td>
           <td><span class="badge badge-blue">${r.Publication_Contribution_Pct}%</span></td>
           <td><span class="badge badge-gold">${r.Citation_Contribution_Pct}%</span></td>
         `;
