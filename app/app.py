@@ -2,6 +2,7 @@ import os
 import sys
 import json
 import sqlite3
+from pathlib import Path
 from flask import Flask, render_template, jsonify, request, Response, send_file
 import pandas as pd
 import io
@@ -10,20 +11,17 @@ app = Flask(__name__, static_folder='static', template_folder='templates')
 app.config['TEMPLATES_AUTO_RELOAD'] = True
 app.config['SEND_FILE_MAX_AGE_DEFAULT'] = 0
 
-BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
-if BASE_DIR not in sys.path:
-    sys.path.insert(0, BASE_DIR)
-
-from scripts.init_db import init_db
-
-DB_PATH = os.path.join(BASE_DIR, 'data', 'processed', 'bhu_analytics.db')
-PROCESSED_DIR = os.path.join(BASE_DIR, 'data', 'processed')
-
-# Ensure all SQLite tables exist and are populated before serving requests
-init_db(DB_PATH)
+BASE_DIR = Path(__file__).resolve().parent.parent
+PROCESSED_DIR = BASE_DIR / 'data' / 'processed'
+DB_PATH = PROCESSED_DIR / 'bhu_analytics.db'
 
 def get_db():
-    conn = sqlite3.connect(DB_PATH, timeout=30.0)
+    if not DB_PATH.exists():
+        raise FileNotFoundError(
+            f"SQLite database not found at {DB_PATH}. "
+            "Ensure data/processed/bhu_analytics.db is included in the deployment bundle."
+        )
+    conn = sqlite3.connect(f"file:{DB_PATH.as_posix()}?mode=ro", uri=True, timeout=30.0)
     conn.row_factory = sqlite3.Row
     return conn
 
