@@ -371,6 +371,16 @@
               <tbody></tbody>
             </table>
           </div>
+          <div class="pagination" id="dept-pagination">
+            <span id="dept-page-info">Showing 1–10 records</span>
+            <div class="pagination-controls">
+              <button type="button" class="btn btn-outline" id="dept-prev-btn"
+                onclick="goToDepartmentPage(currentDepartmentPage - 1)">Previous</button>
+              <div id="dept-page-numbers" class="pagination-numbers"></div>
+              <button type="button" class="btn btn-outline" id="dept-next-btn"
+                onclick="goToDepartmentPage(currentDepartmentPage + 1)">Next</button>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -496,10 +506,11 @@
             </table>
           </div>
           <div class="pagination" id="res-pagination">
-            <span id="res-page-info">Showing page 1</span>
-            <div>
-              <button class="btn btn-outline" id="res-prev-btn" onclick="prevResearcherPage()">Previous</button>
-              <button class="btn btn-outline" id="res-next-btn" onclick="nextResearcherPage()">Next</button>
+            <span id="res-page-info">Showing 1–10 records</span>
+            <div class="pagination-controls">
+              <button type="button" class="btn btn-outline" id="res-prev-btn" onclick="prevResearcherPage()">Previous</button>
+              <div id="res-page-numbers" class="pagination-numbers"></div>
+              <button type="button" class="btn btn-outline" id="res-next-btn" onclick="nextResearcherPage()">Next</button>
             </div>
           </div>
         </div>
@@ -519,8 +530,8 @@
               <p>Detailed yearly records, unique publications, citations, and collaboration counts</p>
             </div>
           </div>
-          <div class="table-responsive">
-            <table class="data-table" id="table-annual">
+          <div class="table-responsive standard-table-wrap">
+            <table class="data-table standard-data-table" id="table-annual">
               <thead>
                 <tr>
                   <th>Year</th>
@@ -534,6 +545,26 @@
               </thead>
               <tbody></tbody>
             </table>
+          </div>
+          <div class="pagination standard-pagination" id="annual-pagination">
+            <div class="pagination-meta">
+              <span id="annual-page-info">Showing 1–10 records</span>
+              <label class="rows-per-page-label" for="annual-page-size">Rows per page:
+                <select id="annual-page-size" class="filter-select rows-per-page-select" onchange="onAnnualPageSizeChange()">
+                  <option value="10" selected>10</option>
+                  <option value="25">25</option>
+                  <option value="50">50</option>
+                  <option value="100">100</option>
+                </select>
+              </label>
+            </div>
+            <div class="pagination-controls">
+              <button type="button" class="btn btn-outline" id="annual-prev-btn"
+                onclick="goToAnnualPage(currentAnnualPage - 1)">Previous</button>
+              <div id="annual-page-numbers" class="pagination-numbers"></div>
+              <button type="button" class="btn btn-outline" id="annual-next-btn"
+                onclick="goToAnnualPage(currentAnnualPage + 1)">Next</button>
+            </div>
           </div>
         </div>
       </section>
@@ -673,8 +704,8 @@
             </div>
           </div>
 
-          <div class="filter-bar"
-            style="border: none; padding: 0 0 12px 0; background: transparent; display: flex; flex-wrap: wrap; align-items: center; gap: 10px;">
+          <div class="filter-bar yw-table-toolbar"
+            style="border: none; padding: 0 0 16px 0; margin-bottom: 2px; background: transparent; display: flex; flex-wrap: wrap; align-items: center; gap: 10px;">
             <input type="text" id="yw-table-search" class="filter-input" placeholder="Search table..."
               style="width: 220px;" oninput="onYearWiseTableSearch()">
             <!-- Entity Selector Combobox -->
@@ -702,8 +733,8 @@
           </div>
 
           <!-- Table Container -->
-          <div class="table-responsive" style="max-height: 520px; overflow-y: auto;">
-            <table class="data-table" id="table-year-wise">
+          <div class="table-responsive standard-table-wrap">
+            <table class="data-table standard-data-table" id="table-year-wise">
               <thead id="thead-year-wise">
                 <!-- Dynamically populated based on active tab -->
               </thead>
@@ -711,11 +742,22 @@
             </table>
           </div>
 
-          <div class="pagination">
-            <span id="yw-page-info">Showing page 1</span>
-            <div>
-              <button class="btn btn-outline" id="yw-prev-btn" onclick="prevYearWisePage()">Previous</button>
-              <button class="btn btn-outline" id="yw-next-btn" onclick="nextYearWisePage()">Next</button>
+          <div class="pagination standard-pagination" id="yw-pagination">
+            <div class="pagination-meta">
+              <span id="yw-page-info">Showing 1–10 records</span>
+              <label class="rows-per-page-label" for="yw-page-size">Rows per page:
+                <select id="yw-page-size" class="filter-select rows-per-page-select" onchange="onYearWisePageSizeChange()">
+                  <option value="10" selected>10</option>
+                  <option value="25">25</option>
+                  <option value="50">50</option>
+                  <option value="100">100</option>
+                </select>
+              </label>
+            </div>
+            <div class="pagination-controls">
+              <button type="button" class="btn btn-outline" id="yw-prev-btn" onclick="prevYearWisePage()">Previous</button>
+              <div id="yw-page-numbers" class="pagination-numbers"></div>
+              <button type="button" class="btn btn-outline" id="yw-next-btn" onclick="nextYearWisePage()">Next</button>
             </div>
           </div>
         </div>
@@ -860,8 +902,8 @@
             </div>
             <button class="btn btn-primary" onclick="resetCountryFilters()">Reset Filters</button>
           </div>
-          <div class="table-responsive">
-            <table class="data-table" id="table-intl-countries">
+          <div class="table-responsive collab-directory-wrap">
+            <table class="data-table collab-directory-table collab-countries-table" id="table-intl-countries">
               <thead>
                 <tr>
                   <th>Country Name</th>
@@ -879,6 +921,16 @@
               </thead>
               <tbody></tbody>
             </table>
+          </div>
+          <div class="pagination" id="intl-pagination">
+            <span id="intl-page-info">Showing 1–10 records</span>
+            <div class="pagination-controls">
+              <button type="button" class="btn btn-outline" id="intl-prev-btn"
+                onclick="goToCountryPage(currentCountryPage - 1)">Previous</button>
+              <div id="intl-page-numbers" class="pagination-numbers"></div>
+              <button type="button" class="btn btn-outline" id="intl-next-btn"
+                onclick="goToCountryPage(currentCountryPage + 1)">Next</button>
+            </div>
           </div>
         </div>
       </section>
@@ -1029,8 +1081,8 @@
             </div>
             <button class="btn btn-primary" onclick="resetIndianFilters()">Reset Filters</button>
           </div>
-          <div class="table-responsive">
-            <table class="data-table" id="table-ind-institutions">
+          <div class="table-responsive collab-directory-wrap">
+            <table class="data-table collab-directory-table collab-institutions-table" id="table-ind-institutions">
               <thead>
                 <tr>
                   <th>Institution Name</th>
@@ -1049,10 +1101,11 @@
             </table>
           </div>
           <div class="pagination" id="ind-pagination">
-            <span id="ind-page-info">Showing page 1</span>
-            <div>
-              <button class="btn btn-outline" id="ind-prev-btn" onclick="prevIndianPage()">Previous</button>
-              <button class="btn btn-outline" id="ind-next-btn" onclick="nextIndianPage()">Next</button>
+            <span id="ind-page-info">Showing 1–10 records</span>
+            <div class="pagination-controls">
+              <button type="button" class="btn btn-outline" id="ind-prev-btn" onclick="prevIndianPage()">Previous</button>
+              <div id="ind-page-numbers" class="pagination-numbers"></div>
+              <button type="button" class="btn btn-outline" id="ind-next-btn" onclick="nextIndianPage()">Next</button>
             </div>
           </div>
         </div>
