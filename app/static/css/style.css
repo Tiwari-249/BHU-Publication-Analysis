@@ -916,9 +916,11 @@ body {
   max-width: 100% !important;
 }
 
-/* --- Academic Data Tables --- */
+/* --- Unified Academic Data Table System --- */
 .table-responsive {
-  overflow-x: auto;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
   border-radius: 10px;
   border: 1px solid var(--bhu-border);
   background-color: #FFFFFF;
@@ -927,6 +929,7 @@ body {
 
 .data-table {
   width: 100%;
+  table-layout: fixed;
   border-collapse: collapse;
   font-size: 13px;
   text-align: center;
@@ -938,22 +941,86 @@ body {
   font-weight: 600;
   font-size: 12px;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
-  padding: 12px 16px;
+  letter-spacing: 0.4px;
+  padding: 10px 8px;
   border-bottom: 2px solid var(--bhu-border);
   border-right: 1px solid var(--bhu-border);
   text-align: center;
   vertical-align: middle;
-  white-space: nowrap;
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+.data-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 12;
+  background-color: #F5F6F8;
+  box-shadow: inset 0 -2px 0 var(--bhu-border), 0 2px 6px rgba(0, 0, 0, 0.05);
 }
 
 .data-table td {
-  padding: 11px 16px;
+  padding: 10px 8px;
   border-bottom: 1px solid var(--bhu-border);
   border-right: 1px solid var(--bhu-border);
   color: var(--bhu-text);
   text-align: center;
   vertical-align: middle;
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+.data-table td .btn {
+  max-width: 100%;
+  padding: 4px 8px;
+  font-size: 11px;
+  white-space: normal;
+  line-height: 1.2;
+}
+
+/* Preserve horizontal scrolling and auto layout for 28-year matrix heatmaps */
+#container-yw-pubs-heatmap,
+#container-yw-cits-heatmap {
+  overflow-x: auto;
+}
+
+#container-yw-pubs-heatmap .data-table,
+#container-yw-cits-heatmap .data-table {
+  table-layout: auto;
+}
+
+/* Proportional column widths for #table-doc-types (5 cols) & #table-researchers (8 cols) */
+#table-doc-types th:nth-child(1), #table-doc-types td:nth-child(1) { width: 28%; }
+#table-doc-types th:nth-child(2), #table-doc-types td:nth-child(2) { width: 18%; }
+#table-doc-types th:nth-child(3), #table-doc-types td:nth-child(3) { width: 18%; }
+#table-doc-types th:nth-child(4), #table-doc-types td:nth-child(4) { width: 18%; }
+#table-doc-types th:nth-child(5), #table-doc-types td:nth-child(5) { width: 18%; }
+
+#table-researchers th:nth-child(1), #table-researchers td:nth-child(1) { width: 20%; }
+#table-researchers th:nth-child(2), #table-researchers td:nth-child(2) { width: 11%; }
+#table-researchers th:nth-child(3), #table-researchers td:nth-child(3) { width: 16%; }
+#table-researchers th:nth-child(4), #table-researchers td:nth-child(4) { width: 15%; }
+#table-researchers th:nth-child(5), #table-researchers td:nth-child(5) { width: 10%; }
+#table-researchers th:nth-child(6), #table-researchers td:nth-child(6) { width: 10%; }
+#table-researchers th:nth-child(7), #table-researchers td:nth-child(7) { width: 8%; }
+#table-researchers th:nth-child(8), #table-researchers td:nth-child(8) { width: 10%; }
+
+.pagination-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.pagination-numbers {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+  justify-content: center;
 }
 
 .data-table th:last-child,
@@ -1575,21 +1642,17 @@ div.vis-tooltip b {
    NO-SCROLL RESPONSIVE TABLES:
    Faculty & Researcher Publications + Annual Research Productivity Matrix
    ========================================== */
-#pane-researchers .table-responsive,
-#pane-years .table-responsive {
-  overflow-x: hidden;
+#pane-researchers .table-responsive {
+  overflow-x: clip;
 }
 
-#table-researchers,
-#table-annual {
+#table-researchers {
   width: 100%;
   table-layout: fixed;
 }
 
 #table-researchers th,
-#table-researchers td,
-#table-annual th,
-#table-annual td {
+#table-researchers td {
   white-space: normal;
   word-break: break-word;
   overflow-wrap: anywhere;
@@ -1597,40 +1660,723 @@ div.vis-tooltip b {
 }
 
 @media (max-width: 768px) {
-
-  #table-researchers,
-  #table-annual {
+  #table-researchers {
     font-size: 11px;
   }
 
-  #table-researchers th,
-  #table-annual th {
+  #table-researchers th {
     font-size: 10px;
     letter-spacing: 0.2px;
     padding: 8px 4px;
   }
 
-  #table-researchers td,
-  #table-annual td {
+  #table-researchers td {
     padding: 8px 4px;
   }
 }
 
 @media (max-width: 480px) {
-
-  #table-researchers,
-  #table-annual {
+  #table-researchers {
     font-size: 10px;
   }
 
-  #table-researchers th,
-  #table-annual th {
+  #table-researchers th {
     font-size: 9px;
     padding: 6px 3px;
   }
 
-  #table-researchers td,
-  #table-annual td {
+  #table-researchers td {
     padding: 6px 3px;
+  }
+}
+
+
+/* ==========================================
+   DEPARTMENT SCIENTOMETRIC RANKINGS TABLE:
+   No-Scroll Proportional Column Layout
+   ========================================== */
+#pane-departments .table-responsive {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+#table-departments {
+  width: 100%;
+  table-layout: fixed;
+}
+
+#table-departments th,
+#table-departments td {
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: break-word;
+  padding: 10px 6px;
+}
+
+#table-departments th:nth-child(1),
+#table-departments td:nth-child(1) {
+  width: 20%;
+}
+
+#table-departments th:nth-child(2),
+#table-departments td:nth-child(2) {
+  width: 18%;
+}
+
+#table-departments th:nth-child(3),
+#table-departments td:nth-child(3) {
+  width: 10%;
+}
+
+#table-departments th:nth-child(4),
+#table-departments td:nth-child(4) {
+  width: 10%;
+}
+
+#table-departments th:nth-child(5),
+#table-departments td:nth-child(5) {
+  width: 10%;
+}
+
+#table-departments th:nth-child(6),
+#table-departments td:nth-child(6) {
+  width: 9%;
+}
+
+#table-departments th:nth-child(7),
+#table-departments td:nth-child(7) {
+  width: 7%;
+}
+
+#table-departments th:nth-child(8),
+#table-departments td:nth-child(8) {
+  width: 8%;
+}
+
+#table-departments th:nth-child(9),
+#table-departments td:nth-child(9) {
+  width: 8%;
+}
+
+@media (max-width: 1024px) {
+  #table-departments {
+    font-size: 11.5px;
+  }
+
+  #table-departments th {
+    font-size: 10.5px;
+    padding: 8px 4px;
+  }
+
+  #table-departments td {
+    padding: 8px 4px;
+  }
+}
+
+@media (max-width: 768px) {
+  #table-departments {
+    font-size: 10px;
+  }
+
+  #table-departments th {
+    font-size: 9px;
+    letter-spacing: 0.1px;
+    padding: 6px 3px;
+  }
+
+  #table-departments td {
+    padding: 6px 3px;
+  }
+
+  #table-departments .badge {
+    padding: 2px 6px;
+    font-size: 9.5px;
+  }
+}
+
+@media (max-width: 480px) {
+  #table-departments {
+    font-size: 9px;
+  }
+
+  #table-departments th {
+    font-size: 8px;
+    letter-spacing: 0;
+    padding: 5px 2px;
+    overflow-wrap: anywhere;
+  }
+
+  #table-departments td {
+    padding: 5px 2px;
+    overflow-wrap: anywhere;
+  }
+
+  #table-departments .badge {
+    padding: 2px 4px;
+    font-size: 8.5px;
+  }
+}
+
+
+/* ==========================================
+   INSTITUTE PERFORMANCE SCORECARD:
+   No-Scroll Responsive Table Layout
+   ========================================== */
+#pane-institutes .table-responsive {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+#table-institutes {
+  width: 100%;
+  table-layout: fixed;
+}
+
+#table-institutes th,
+#table-institutes td {
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: break-word;
+  padding: 10px 6px;
+}
+
+#table-institutes th {
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: normal;
+  text-align: center;
+  vertical-align: middle;
+}
+
+#table-institutes th:nth-child(1),
+#table-institutes td:nth-child(1) { width: 20%; }
+
+#table-institutes th:nth-child(2),
+#table-institutes td:nth-child(2) { width: 12%; }
+
+#table-institutes th:nth-child(3),
+#table-institutes td:nth-child(3) { width: 10.5%; }
+
+#table-institutes th:nth-child(4),
+#table-institutes td:nth-child(4) { width: 10%; }
+
+#table-institutes th:nth-child(5),
+#table-institutes td:nth-child(5) { width: 12.5%; }
+
+#table-institutes th:nth-child(6),
+#table-institutes td:nth-child(6) { width: 14%; }
+
+#table-institutes th:nth-child(7),
+#table-institutes td:nth-child(7) { width: 9%; }
+
+#table-institutes th:nth-child(8),
+#table-institutes td:nth-child(8) { width: 9%; }
+
+#table-institutes th:nth-child(9),
+#table-institutes td:nth-child(9) {
+  width: 82px;
+  padding-left: 2px;
+  padding-right: 2px;
+}
+
+#table-institutes td .btn {
+  max-width: 100%;
+  padding: 4px 8px;
+  font-size: 11px;
+  white-space: nowrap;
+  line-height: 1.2;
+}
+
+@media (max-width: 1024px) {
+  #table-institutes {
+    font-size: 11.5px;
+  }
+
+  #table-institutes th {
+    font-size: 10.5px;
+    padding: 8px 4px;
+  }
+
+  #table-institutes td {
+    padding: 8px 4px;
+  }
+}
+
+@media (max-width: 768px) {
+  #table-institutes {
+    font-size: 10px;
+  }
+
+  #table-institutes th {
+    font-size: 9px;
+    letter-spacing: 0.1px;
+    padding: 6px 3px;
+  }
+
+  #table-institutes td {
+    padding: 6px 3px;
+  }
+
+  #table-institutes th:nth-child(9),
+  #table-institutes td:nth-child(9) {
+    width: 64px;
+  }
+
+  #table-institutes td .btn {
+    padding: 4px 5px;
+    font-size: 9.5px;
+  }
+}
+
+@media (max-width: 480px) {
+  #table-institutes {
+    font-size: 9px;
+  }
+
+  #table-institutes th {
+    font-size: 8px;
+    letter-spacing: 0;
+    padding: 5px 2px;
+    word-break: normal;
+    overflow-wrap: normal;
+  }
+
+  #table-institutes td {
+    padding: 5px 2px;
+    overflow-wrap: anywhere;
+  }
+
+  #table-institutes th:nth-child(9),
+  #table-institutes td:nth-child(9) {
+    width: 54px;
+  }
+
+  #table-institutes td .btn {
+    padding: 3px 4px;
+    font-size: 8.5px;
+    min-height: 28px;
+  }
+}
+
+
+/* ==========================================
+   SCOPED NO-SCROLL COLLABORATION DIRECTORIES:
+   Country-Wise & Indian Institutions Directories
+   ========================================== */
+.collab-directory-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  overflow-y: visible;
+}
+
+.collab-directory-table {
+  width: 100%;
+  table-layout: fixed;
+}
+
+.collab-directory-table th,
+.collab-directory-table td {
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: break-word;
+  padding: 9px 5px;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.collab-directory-table th:last-child,
+.collab-directory-table td:last-child {
+  padding-left: 2px;
+  padding-right: 2px;
+}
+
+.collab-directory-table td .btn {
+  max-width: 100%;
+  padding: 3px 5px !important;
+  font-size: 10.5px !important;
+  white-space: normal;
+  line-height: 1.15;
+}
+
+/* 11 columns: Master Country-Wise Collaboration Intelligence Directory */
+.collab-countries-table th:nth-child(1),
+.collab-countries-table td:nth-child(1) {
+  width: 18%;
+}
+
+.collab-countries-table th:nth-child(2),
+.collab-countries-table td:nth-child(2) {
+  width: 5.5%;
+}
+
+.collab-countries-table th:nth-child(3),
+.collab-countries-table td:nth-child(3) {
+  width: 8.5%;
+}
+
+.collab-countries-table th:nth-child(4),
+.collab-countries-table td:nth-child(4) {
+  width: 11%;
+}
+
+.collab-countries-table th:nth-child(5),
+.collab-countries-table td:nth-child(5) {
+  width: 7%;
+}
+
+.collab-countries-table th:nth-child(6),
+.collab-countries-table td:nth-child(6) {
+  width: 10%;
+}
+
+.collab-countries-table th:nth-child(7),
+.collab-countries-table td:nth-child(7) {
+  width: 8.5%;
+}
+
+.collab-countries-table th:nth-child(8),
+.collab-countries-table td:nth-child(8) {
+  width: 10%;
+}
+
+.collab-countries-table th:nth-child(9),
+.collab-countries-table td:nth-child(9) {
+  width: 7%;
+}
+
+.collab-countries-table th:nth-child(10),
+.collab-countries-table td:nth-child(10) {
+  width: 7%;
+}
+
+.collab-countries-table th:nth-child(11),
+.collab-countries-table td:nth-child(11) {
+  width: 7.5%;
+}
+
+/* 10 columns: Directory of Collaborating Indian Universities & Institutions */
+.collab-institutions-table th:nth-child(1),
+.collab-institutions-table td:nth-child(1) {
+  width: 23%;
+}
+
+.collab-institutions-table th:nth-child(2),
+.collab-institutions-table td:nth-child(2) {
+  width: 10.5%;
+}
+
+.collab-institutions-table th:nth-child(3),
+.collab-institutions-table td:nth-child(3) {
+  width: 9.5%;
+}
+
+.collab-institutions-table th:nth-child(4),
+.collab-institutions-table td:nth-child(4) {
+  width: 8.5%;
+}
+
+.collab-institutions-table th:nth-child(5),
+.collab-institutions-table td:nth-child(5) {
+  width: 11%;
+}
+
+.collab-institutions-table th:nth-child(6),
+.collab-institutions-table td:nth-child(6) {
+  width: 9.5%;
+}
+
+.collab-institutions-table th:nth-child(7),
+.collab-institutions-table td:nth-child(7) {
+  width: 8.5%;
+}
+
+.collab-institutions-table th:nth-child(8),
+.collab-institutions-table td:nth-child(8) {
+  width: 6.25%;
+}
+
+.collab-institutions-table th:nth-child(9),
+.collab-institutions-table td:nth-child(9) {
+  width: 6.25%;
+}
+
+.collab-institutions-table th:nth-child(10),
+.collab-institutions-table td:nth-child(10) {
+  width: 7%;
+}
+
+@media (max-width: 1366px) {
+  .collab-directory-table {
+    font-size: 12px;
+  }
+
+  .collab-directory-table th {
+    font-size: 10.5px;
+    padding: 8px 4px;
+  }
+
+  .collab-directory-table td {
+    padding: 8px 4px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .collab-directory-table {
+    font-size: 11px;
+  }
+
+  .collab-directory-table th {
+    font-size: 9.5px;
+    letter-spacing: 0.1px;
+    padding: 7px 3px;
+  }
+
+  .collab-directory-table td {
+    padding: 7px 3px;
+  }
+}
+
+@media (max-width: 768px) {
+  .collab-directory-table {
+    font-size: 9.5px;
+  }
+
+  .collab-directory-table th {
+    font-size: 8.5px;
+    letter-spacing: 0;
+    padding: 6px 2px;
+  }
+
+  .collab-directory-table td {
+    padding: 6px 2px;
+  }
+
+  .collab-directory-table td .btn {
+    padding: 3px 4px;
+    font-size: 8.5px;
+    min-height: 28px;
+  }
+
+  .collab-directory-table .badge {
+    padding: 2px 4px;
+    font-size: 8.5px;
+  }
+}
+
+@media (max-width: 480px) {
+  .collab-directory-table {
+    font-size: 8.5px;
+  }
+
+  .collab-directory-table th {
+    font-size: 7.5px;
+    padding: 4px 1.5px;
+    word-break: normal;
+    overflow-wrap: break-word;
+  }
+
+  .collab-directory-table td {
+    padding: 4px 1.5px;
+    word-break: normal;
+    overflow-wrap: break-word;
+  }
+
+  .collab-directory-table td .btn {
+    padding: 2px 3px !important;
+    font-size: 7.5px !important;
+    min-height: 24px;
+  }
+
+  .collab-directory-table .badge {
+    padding: 1px 3px;
+    font-size: 7.5px;
+  }
+}
+
+
+/* ==========================================
+   STANDARDIZED REUSABLE TABLE COMPONENT:
+   Annual Research Productivity Matrix &
+   Year-Wise Disciplinary Performance Database
+   ========================================== */
+.standard-table-wrap {
+  width: 100%;
+  max-width: 100%;
+  max-height: 760px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  border-radius: 10px;
+  border: 1px solid var(--bhu-border);
+  background-color: #FFFFFF;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+}
+
+.standard-data-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 13px;
+  text-align: center;
+}
+
+.standard-data-table th,
+.standard-data-table td {
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: break-word;
+  padding: 10px 8px;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.standard-data-table thead th {
+  position: sticky;
+  top: 0 !important;
+  z-index: 12;
+  background-color: #F5F6F8;
+  color: var(--bhu-primary);
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.4px;
+  box-shadow: inset 0 -2px 0 var(--bhu-border), 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.standard-data-table thead th:first-child {
+  border-top-left-radius: 9px;
+}
+
+.standard-data-table thead th:last-child {
+  border-top-right-radius: 9px;
+}
+
+/* Proportional widths tailored per schema: 7-col (#table-annual / Faculty / Institute) */
+.standard-data-table th:first-child:nth-last-child(7),
+.standard-data-table tr:has(th:first-child:nth-last-child(7)) td:first-child,
+#table-year-wise tbody tr:has(td:nth-child(7):last-child) td:nth-child(1) { width: 7%; }
+
+#table-annual th:nth-child(n+2),
+#table-annual td:nth-child(n+2) { width: 15.5%; }
+
+#table-year-wise tr:has(> *:nth-child(7):last-child) > *:nth-child(2) { width: 25%; }
+#table-year-wise tr:has(> *:nth-child(7):last-child) > *:nth-child(3) { width: 14%; }
+#table-year-wise tr:has(> *:nth-child(7):last-child) > *:nth-child(4) { width: 14%; }
+#table-year-wise tr:has(> *:nth-child(7):last-child) > *:nth-child(5) { width: 13%; }
+#table-year-wise tr:has(> *:nth-child(7):last-child) > *:nth-child(6) { width: 13.5%; }
+#table-year-wise tr:has(> *:nth-child(7):last-child) > *:nth-child(7) { width: 13.5%; }
+
+/* Proportional widths: 9-col Department view */
+#table-year-wise tr:has(> *:nth-child(9):last-child) > *:nth-child(1) { width: 6%; }
+#table-year-wise tr:has(> *:nth-child(9):last-child) > *:nth-child(2) { width: 19%; }
+#table-year-wise tr:has(> *:nth-child(9):last-child) > *:nth-child(3) { width: 16%; }
+#table-year-wise tr:has(> *:nth-child(9):last-child) > *:nth-child(4) { width: 14%; }
+#table-year-wise tr:has(> *:nth-child(9):last-child) > *:nth-child(5) { width: 9%; }
+#table-year-wise tr:has(> *:nth-child(9):last-child) > *:nth-child(6) { width: 9%; }
+#table-year-wise tr:has(> *:nth-child(9):last-child) > *:nth-child(7) { width: 9%; }
+#table-year-wise tr:has(> *:nth-child(9):last-child) > *:nth-child(8) { width: 9%; }
+#table-year-wise tr:has(> *:nth-child(9):last-child) > *:nth-child(9) { width: 9%; }
+
+.standard-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+  padding: 10px 4px;
+}
+
+.pagination-meta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.rows-per-page-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--bhu-text-muted);
+}
+
+.rows-per-page-select {
+  min-width: 68px !important;
+  width: auto !important;
+  padding: 4px 8px !important;
+  font-size: 12px !important;
+  min-height: 30px !important;
+}
+
+@media (max-width: 1024px) {
+  .standard-data-table {
+    font-size: 11.5px;
+  }
+
+  .standard-data-table th {
+    font-size: 10.5px;
+    padding: 8px 4px;
+  }
+
+  .standard-data-table td {
+    padding: 8px 4px;
+  }
+}
+
+@media (max-width: 768px) {
+  .standard-data-table {
+    font-size: 10px;
+  }
+
+  .standard-data-table th {
+    font-size: 9px;
+    letter-spacing: 0.1px;
+    padding: 6px 3px;
+    overflow-wrap: normal;
+  }
+
+  .standard-data-table td {
+    padding: 6px 3px;
+  }
+
+  .standard-data-table th:first-child,
+  .standard-data-table td:first-child {
+    width: 46px !important;
+  }
+
+  .standard-pagination {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .pagination-meta {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .standard-data-table {
+    font-size: 9px;
+  }
+
+  .standard-data-table th {
+    font-size: 8px;
+    letter-spacing: 0;
+    padding: 5px 2px;
+    word-break: normal;
+    overflow-wrap: normal;
+  }
+
+  .standard-data-table td {
+    padding: 5px 2px;
+  }
+
+  .standard-data-table th:first-child,
+  .standard-data-table td:first-child {
+    width: 40px !important;
   }
 }

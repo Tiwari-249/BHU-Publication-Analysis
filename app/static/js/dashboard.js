@@ -573,17 +573,102 @@ function renderAnnualCharts(trends) {
   }
 }
 
+let annualTableRows = [];
+let currentAnnualPage = 1;
+let annualPageSize = 10;
+
 function formatAvgCits(val) {
   const num = Number(val);
   return Number.isFinite(num) ? num.toFixed(3) : (val ?? '0.000');
 }
 
 function renderAnnualTable(trends) {
+  annualTableRows = [...(trends || [])].reverse();
+  currentAnnualPage = 1;
+  renderAnnualTablePage();
+}
+
+function onAnnualPageSizeChange() {
+  const sel = document.getElementById('annual-page-size');
+  annualPageSize = sel ? (parseInt(sel.value, 10) || 10) : 10;
+  currentAnnualPage = 1;
+  renderAnnualTablePage();
+}
+
+function goToAnnualPage(page) {
+  const totalPages = Math.max(1, Math.ceil(annualTableRows.length / annualPageSize));
+  const target = Math.min(Math.max(1, page), totalPages);
+  if (target === currentAnnualPage && document.querySelector('#table-annual tbody')?.children.length) return;
+  currentAnnualPage = target;
+  renderAnnualTablePage();
+}
+
+function renderTablePagination({ infoId, numbersId, prevBtnId, nextBtnId, page, total, limit, onPageChange }) {
+  const totalPages = Math.max(1, Math.ceil((total || 0) / limit));
+  const safePage = Math.min(Math.max(1, page || 1), totalPages);
+  const startIdx = total === 0 ? 0 : (safePage - 1) * limit + 1;
+  const endIdx = Math.min(safePage * limit, total || 0);
+
+  const infoEl = document.getElementById(infoId);
+  if (infoEl) {
+    infoEl.textContent = total === 0
+      ? 'Showing 0 of 0 records (Page 1 of 1)'
+      : `Showing ${startIdx.toLocaleString()}–${endIdx.toLocaleString()} of ${total.toLocaleString()} records (Page ${safePage.toLocaleString()} of ${totalPages.toLocaleString()})`;
+  }
+
+  const prevBtn = document.getElementById(prevBtnId);
+  const nextBtn = document.getElementById(nextBtnId);
+  if (prevBtn) prevBtn.disabled = safePage <= 1;
+  if (nextBtn) nextBtn.disabled = safePage >= totalPages;
+
+  const numbersEl = document.getElementById(numbersId);
+  if (numbersEl) {
+    numbersEl.innerHTML = '';
+    const pagesToShow = [];
+    for (let p = 1; p <= totalPages; p++) {
+      if (p === 1 || p === totalPages || Math.abs(p - safePage) <= 1) {
+        pagesToShow.push(p);
+      } else if (pagesToShow[pagesToShow.length - 1] !== '...') {
+        pagesToShow.push('...');
+      }
+    }
+
+    pagesToShow.forEach(p => {
+      if (p === '...') {
+        const span = document.createElement('span');
+        span.textContent = '…';
+        span.style.padding = '0 4px';
+        span.style.color = 'var(--bhu-text-muted)';
+        numbersEl.appendChild(span);
+      } else {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = p === safePage ? 'btn btn-primary' : 'btn btn-outline';
+        btn.textContent = String(p);
+        btn.style.padding = '5px 10px';
+        btn.style.minWidth = '34px';
+        btn.setAttribute('aria-current', p === safePage ? 'page' : 'false');
+        btn.onclick = () => onPageChange(p);
+        numbersEl.appendChild(btn);
+      }
+    });
+  }
+}
+
+function renderAnnualTablePage() {
   const tbody = document.querySelector('#table-annual tbody');
   if (!tbody) return;
   tbody.innerHTML = '';
-  // Show in descending order (latest year first)
-  [...trends].reverse().forEach(t => {
+
+  const total = annualTableRows.length;
+  const totalPages = Math.max(1, Math.ceil(total / annualPageSize));
+  if (currentAnnualPage > totalPages) currentAnnualPage = totalPages;
+
+  const startIdx = (currentAnnualPage - 1) * annualPageSize;
+  const endIdx = Math.min(startIdx + annualPageSize, total);
+  const pageRows = annualTableRows.slice(startIdx, endIdx);
+
+  pageRows.forEach(t => {
     const tr = document.createElement('tr');
     tr.innerHTML = `
       <td><strong>${t.year}</strong></td>
@@ -595,6 +680,17 @@ function renderAnnualTable(trends) {
       <td>${t.interdept_collab.toLocaleString()}</td>
     `;
     tbody.appendChild(tr);
+  });
+
+  renderTablePagination({
+    infoId: 'annual-page-info',
+    numbersId: 'annual-page-numbers',
+    prevBtnId: 'annual-prev-btn',
+    nextBtnId: 'annual-next-btn',
+    page: currentAnnualPage,
+    total,
+    limit: annualPageSize,
+    onPageChange: goToAnnualPage
   });
 }
 
@@ -697,11 +793,32 @@ function renderDepartmentRankingChart(topDepts) {
   });
 }
 
+let departmentTableRows = [];
+let currentDepartmentPage = 1;
+const DEPT_PAGE_SIZE = 10;
+
 function renderDepartmentTable(depts) {
+  departmentTableRows = depts || [];
+  currentDepartmentPage = 1;
+  renderDepartmentTablePage();
+}
+
+function goToDepartmentPage(page) {
+  const totalPages = Math.max(1, Math.ceil(departmentTableRows.length / DEPT_PAGE_SIZE));
+  currentDepartmentPage = Math.min(Math.max(1, page), totalPages);
+  renderDepartmentTablePage();
+}
+
+function renderDepartmentTablePage() {
   const tbody = document.querySelector('#table-departments tbody');
   if (!tbody) return;
   tbody.innerHTML = '';
-  depts.forEach(d => {
+
+  const total = departmentTableRows.length;
+  const startIdx = (currentDepartmentPage - 1) * DEPT_PAGE_SIZE;
+  const pageRows = departmentTableRows.slice(startIdx, startIdx + DEPT_PAGE_SIZE);
+
+  pageRows.forEach(d => {
     const tr = document.createElement('tr');
     tr.innerHTML = `
       <td><strong>${d.Department}</strong></td>
@@ -715,6 +832,17 @@ function renderDepartmentTable(depts) {
       <td>${d.percentage_of_bhu_cits}%</td>
     `;
     tbody.appendChild(tr);
+  });
+
+  renderTablePagination({
+    infoId: 'dept-page-info',
+    numbersId: 'dept-page-numbers',
+    prevBtnId: 'dept-prev-btn',
+    nextBtnId: 'dept-next-btn',
+    page: currentDepartmentPage,
+    total,
+    limit: DEPT_PAGE_SIZE,
+    onPageChange: goToDepartmentPage
   });
 }
 
@@ -2334,12 +2462,32 @@ function renderInternationalTopCharts(countries) {
   }
 }
 
+let countryTableRows = [];
+let currentCountryPage = 1;
+const COUNTRY_PAGE_SIZE = 10;
+
 function renderCountryTable(countries) {
+  countryTableRows = countries || [];
+  currentCountryPage = 1;
+  renderCountryTablePage();
+}
+
+function goToCountryPage(page) {
+  const totalPages = Math.max(1, Math.ceil(countryTableRows.length / COUNTRY_PAGE_SIZE));
+  currentCountryPage = Math.min(Math.max(1, page), totalPages);
+  renderCountryTablePage();
+}
+
+function renderCountryTablePage() {
   const tbody = document.querySelector('#table-intl-countries tbody');
   if (!tbody) return;
   tbody.innerHTML = '';
 
-  countries.forEach(c => {
+  const total = countryTableRows.length;
+  const startIdx = (currentCountryPage - 1) * COUNTRY_PAGE_SIZE;
+  const pageRows = countryTableRows.slice(startIdx, startIdx + COUNTRY_PAGE_SIZE);
+
+  pageRows.forEach(c => {
     const tr = document.createElement('tr');
     const pubs = c.collaborative_publications ?? c.publications ?? 0;
     const cits = c.total_citations ?? c.citations ?? 0;
@@ -2363,6 +2511,17 @@ function renderCountryTable(countries) {
       </td>
     `;
     tbody.appendChild(tr);
+  });
+
+  renderTablePagination({
+    infoId: 'intl-page-info',
+    numbersId: 'intl-page-numbers',
+    prevBtnId: 'intl-prev-btn',
+    nextBtnId: 'intl-next-btn',
+    page: currentCountryPage,
+    total,
+    limit: COUNTRY_PAGE_SIZE,
+    onPageChange: goToCountryPage
   });
 }
 
@@ -2656,7 +2815,7 @@ async function filterIndianTable(page = 1) {
   const state = document.getElementById('ind-state-filter')?.value || '';
   const sort = document.getElementById('ind-sort')?.value || 'publications';
 
-  const queryParams = `page=${page}&limit=20&search=${encodeURIComponent(search)}&type=${encodeURIComponent(type)}&state=${encodeURIComponent(state)}&sort_by=${encodeURIComponent(sort)}`;
+  const queryParams = `page=${page}&limit=10&search=${encodeURIComponent(search)}&type=${encodeURIComponent(type)}&state=${encodeURIComponent(state)}&sort_by=${encodeURIComponent(sort)}`;
 
   try {
     const res = await fetch(`/api/indian/institutions?${queryParams}`);
@@ -2693,10 +2852,16 @@ async function filterIndianTable(page = 1) {
       tbody.appendChild(tr);
     });
 
-    const totalPages = Math.ceil(data.total / data.limit) || 1;
-    document.getElementById('ind-page-info').textContent = `Showing page ${page} of ${totalPages.toLocaleString()} (${Number(data.total).toLocaleString()} institutions)`;
-    document.getElementById('ind-prev-btn').disabled = (page <= 1);
-    document.getElementById('ind-next-btn').disabled = (page >= totalPages);
+    renderTablePagination({
+      infoId: 'ind-page-info',
+      numbersId: 'ind-page-numbers',
+      prevBtnId: 'ind-prev-btn',
+      nextBtnId: 'ind-next-btn',
+      page,
+      total: data.total || 0,
+      limit: data.limit || 10,
+      onPageChange: filterIndianTable
+    });
   } catch (err) {
     console.error('Error loading Indian institutions table:', err);
   }
@@ -3177,7 +3342,7 @@ async function loadResearchers(page = 1) {
   const sortBy = document.getElementById('res-sort')?.value || 'publications';
 
   try {
-    const res = await fetch(`/api/researchers?page=${page}&limit=20&search=${encodeURIComponent(search)}&department=${encodeURIComponent(dept)}&sort_by=${sortBy}`);
+    const res = await fetch(`/api/researchers?page=${page}&limit=10&search=${encodeURIComponent(search)}&department=${encodeURIComponent(dept)}&sort_by=${sortBy}`);
     const data = await res.json();
 
     const tbody = document.querySelector('#table-researchers tbody');
@@ -3200,13 +3365,16 @@ async function loadResearchers(page = 1) {
       tbody.appendChild(tr);
     });
 
-    const totalPages = Math.ceil(data.total / data.limit) || 1;
-    const pageInfo = document.getElementById('res-page-info');
-    if (pageInfo) pageInfo.textContent = `Showing page ${page} of ${totalPages.toLocaleString()} (${data.total.toLocaleString()} total profiles)`;
-    const prevBtn = document.getElementById('res-prev-btn');
-    if (prevBtn) prevBtn.disabled = (page <= 1);
-    const nextBtn = document.getElementById('res-next-btn');
-    if (nextBtn) nextBtn.disabled = (page >= totalPages);
+    renderTablePagination({
+      infoId: 'res-page-info',
+      numbersId: 'res-page-numbers',
+      prevBtnId: 'res-prev-btn',
+      nextBtnId: 'res-next-btn',
+      page,
+      total: data.total || 0,
+      limit: data.limit || 10,
+      onPageChange: loadResearchers
+    });
   } catch (err) {
     console.error('Error loading researchers:', err);
   }
@@ -3218,8 +3386,15 @@ async function loadResearchers(page = 1) {
 let yearWiseSummary = null;
 let activeYearWiseTab = 'department';
 let currentYearWisePage = 1;
+let yearWisePageSize = 10;
 let yearWiseEntities = { department: [], faculty: [], institute: [] };
 let selectedYearWiseEntity = '';
+
+function onYearWisePageSizeChange() {
+  const sel = document.getElementById('yw-page-size');
+  yearWisePageSize = sel ? (parseInt(sel.value, 10) || 10) : 10;
+  loadYearWiseTable(1);
+}
 
 async function loadYearWiseModule() {
   try {
@@ -3612,7 +3787,7 @@ async function loadYearWiseTable(page = 1) {
 
   const params = new URLSearchParams();
   params.set('page', page);
-  params.set('limit', '20');
+  params.set('limit', String(yearWisePageSize));
   params.set('search', search);
   if (singleYear) params.set('year', singleYear);
   else {
@@ -3629,7 +3804,7 @@ async function loadYearWiseTable(page = 1) {
   if (level === 'faculty') {
     thead.innerHTML = `
       <tr>
-        <th style="width: 70px;">Year</th>
+        <th>Year</th>
         <th>Faculty</th>
         <th>Total Publications</th>
         <th>Total Citations</th>
@@ -3641,7 +3816,7 @@ async function loadYearWiseTable(page = 1) {
   } else if (level === 'institute') {
     thead.innerHTML = `
       <tr>
-        <th style="width: 70px;">Year</th>
+        <th>Year</th>
         <th>Institute</th>
         <th>Total Publications</th>
         <th>Total Citations</th>
@@ -3653,7 +3828,7 @@ async function loadYearWiseTable(page = 1) {
   } else {
     thead.innerHTML = `
       <tr>
-        <th style="width: 70px;">Year</th>
+        <th>Year</th>
         <th>Department</th>
         <th>Institute</th>
         <th>Faculty</th>
@@ -3710,10 +3885,16 @@ async function loadYearWiseTable(page = 1) {
       tbody.appendChild(tr);
     });
 
-    const totalPages = Math.ceil(data.total / data.limit) || 1;
-    document.getElementById('yw-page-info').textContent = `Showing page ${page} of ${totalPages.toLocaleString()} (${data.total.toLocaleString()} total unit-year observations)`;
-    document.getElementById('yw-prev-btn').disabled = (page <= 1);
-    document.getElementById('yw-next-btn').disabled = (page >= totalPages);
+    renderTablePagination({
+      infoId: 'yw-page-info',
+      numbersId: 'yw-page-numbers',
+      prevBtnId: 'yw-prev-btn',
+      nextBtnId: 'yw-next-btn',
+      page,
+      total: data.total || 0,
+      limit: data.limit || yearWisePageSize,
+      onPageChange: loadYearWiseTable
+    });
   } catch (err) {
     console.error('Error loading year-wise table:', err);
   }
