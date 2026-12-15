@@ -1,4 +1,5 @@
 import csv
+import gc
 import gzip
 import json
 import os
@@ -376,10 +377,21 @@ def export_all_seeds(db_path=DB_PATH):
     print(f"Saved compressed core seed to {CORE_SEED_PATH} ({os.path.getsize(CORE_SEED_PATH):,} bytes)")
 
 
-def _seed_researchers_from_csv(cursor, csv_path):
+def _seed_researchers_from_csv(cursor, csv_path, batch_size=10000):
     if not os.path.exists(csv_path):
         return 0
+    insert_sql = """
+        INSERT OR IGNORE INTO researchers (
+            Author_ID, Author_Name, Author_Full_Name, Primary_Department,
+            Primary_Institute, Total_Publications, Unique_Publications,
+            Total_Citations, Average_Citations, Median_Citations, H_Index,
+            G_Index, First_Publication_Year, Last_Publication_Year,
+            Top_Cited_Publication, Top_Publication_Citations, Top_Coauthors,
+            Formatted_Full_Name
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+    """
     rows = []
+    total = 0
     with open(csv_path, 'r', encoding='utf-8') as f:
         reader = csv.DictReader(f)
         for r in reader:
@@ -403,29 +415,30 @@ def _seed_researchers_from_csv(cursor, csv_path):
                 r.get('Top_Coauthors'),
                 format_full_name(r.get('Author_Full_Name'), r.get('Author_Name')),
             ))
-    cursor.executemany(
-        """
-        INSERT OR IGNORE INTO researchers (
-            Author_ID, Author_Name, Author_Full_Name, Primary_Department,
-            Primary_Institute, Total_Publications, Unique_Publications,
-            Total_Citations, Average_Citations, Median_Citations, H_Index,
-            G_Index, First_Publication_Year, Last_Publication_Year,
-            Top_Cited_Publication, Top_Publication_Citations, Top_Coauthors,
-            Formatted_Full_Name
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
-        """,
-        rows,
-    )
-    return len(rows)
+            if len(rows) >= batch_size:
+                cursor.executemany(insert_sql, rows)
+                total += len(rows)
+                rows.clear()
+    if rows:
+        cursor.executemany(insert_sql, rows)
+        total += len(rows)
+        rows.clear()
+    return total
 
 
 def init_db(db_path=DB_PATH, yw_seed_path=YW_SEED_PATH, core_seed_path=CORE_SEED_PATH, researchers_csv_path=RESEARCHERS_CSV_PATH):
     """Ensure all required SQLite tables exist and are populated if empty."""
-    os.makedirs(os.path.dirname(db_path), exist_ok=True)
+    parent_dir = os.path.dirname(os.path.abspath(db_path))
+    if parent_dir:
+        os.makedirs(parent_dir, exist_ok=True)
     conn = sqlite3.connect(db_path, timeout=60.0, isolation_level=None)
     try:
         cursor = conn.cursor()
         cursor.execute("PRAGMA busy_timeout = 60000;")
+        cursor.execute("PRAGMA synchronous = OFF;")
+        cursor.execute("PRAGMA journal_mode = MEMORY;")
+        cursor.execute("PRAGMA temp_store = MEMORY;")
+        cursor.execute("PRAGMA cache_size = -32000;")
         cursor.execute("BEGIN IMMEDIATE;")
 
         for ddl in ALL_SCHEMAS:
@@ -447,6 +460,7 @@ def init_db(db_path=DB_PATH, yw_seed_path=YW_SEED_PATH, core_seed_path=CORE_SEED
                             f"INSERT OR IGNORE INTO {table} ({', '.join(cols)}) VALUES ({placeholders});",
                             yw_data[table]
                         )
+                del yw_data
 
         # 2. Seed Researchers table from researcher_profiles.csv
         if cursor.execute("SELECT COUNT(*) FROM researchers;").fetchone()[0] == 0:
@@ -460,20 +474,28 @@ def init_db(db_path=DB_PATH, yw_seed_path=YW_SEED_PATH, core_seed_path=CORE_SEED
             )
             if needs_core:
                 with gzip.open(core_seed_path, 'rb') as f:
-                    core_data = json.loads(f.read().decode('utf-8'))
+                    raw_core_json = f.read().decode('utf-8')
+                core_data = json.loads(raw_core_json)
+                del raw_core_json
                 for table, cols in CORE_TABLE_COLUMNS.items():
-                    if cursor.execute(f"SELECT COUNT(*) FROM {table};").fetchone()[0] == 0 and table in core_data:
+                    rows = core_data.pop(table, None)
+                    if rows and cursor.execute(f"SELECT COUNT(*) FROM {table};").fetchone()[0] == 0:
                         quoted_cols = ', '.join(f'"{c}"' for c in cols)
                         placeholders = ', '.join(['?'] * len(cols))
                         cursor.executemany(
                             f"INSERT OR IGNORE INTO {table} ({quoted_cols}) VALUES ({placeholders});",
-                            core_data[table]
+                            rows
                         )
+                    del rows
+                del core_data
+                gc.collect()
 
         for idx_sql in INDEX_STATEMENTS:
             cursor.execute(idx_sql)
 
         cursor.execute("COMMIT;")
+        cursor.execute("PRAGMA journal_mode = DELETE;")
+        cursor.execute("PRAGMA synchronous = NORMAL;")
     except Exception:
         try:
             conn.execute("ROLLBACK;")

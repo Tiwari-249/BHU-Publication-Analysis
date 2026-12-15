@@ -2,6 +2,8 @@ import os
 import sys
 import json
 import sqlite3
+import tempfile
+import threading
 from pathlib import Path
 from flask import Flask, render_template, jsonify, request, Response, send_file
 import pandas as pd
@@ -14,14 +16,54 @@ app.config['SEND_FILE_MAX_AGE_DEFAULT'] = 0
 BASE_DIR = Path(__file__).resolve().parent.parent
 PROCESSED_DIR = BASE_DIR / 'data' / 'processed'
 DB_PATH = PROCESSED_DIR / 'bhu_analytics.db'
+RUNTIME_DB_PATH = Path(tempfile.gettempdir()) / 'bhu_analytics.db'
+_DB_INIT_LOCK = threading.Lock()
+
+
+def _resolve_db_path() -> Path:
+    """Return an existing SQLite DB path, seeding /tmp on read-only serverless hosts."""
+    if DB_PATH.exists():
+        return DB_PATH
+
+    if RUNTIME_DB_PATH.exists() and RUNTIME_DB_PATH.stat().st_size > 0:
+        return RUNTIME_DB_PATH
+
+    with _DB_INIT_LOCK:
+        if RUNTIME_DB_PATH.exists() and RUNTIME_DB_PATH.stat().st_size > 0:
+            return RUNTIME_DB_PATH
+
+        if str(BASE_DIR) not in sys.path:
+            sys.path.insert(0, str(BASE_DIR))
+        from scripts.init_db import init_db
+
+        tmp_db_path = RUNTIME_DB_PATH.with_name(
+            f"bhu_analytics.{os.getpid()}.{threading.get_ident()}.tmp"
+        )
+        try:
+            init_db(
+                db_path=str(tmp_db_path),
+                yw_seed_path=str(PROCESSED_DIR / 'year_wise_tables.json'),
+                core_seed_path=str(PROCESSED_DIR / 'bhu_seed_tables.json.gz'),
+                researchers_csv_path=str(PROCESSED_DIR / 'researcher_profiles.csv'),
+            )
+            if not tmp_db_path.exists() or tmp_db_path.stat().st_size == 0:
+                raise FileNotFoundError(
+                    f"Failed to initialize SQLite database at {RUNTIME_DB_PATH}."
+                )
+            os.replace(tmp_db_path, RUNTIME_DB_PATH)
+        finally:
+            if tmp_db_path.exists():
+                try:
+                    tmp_db_path.unlink()
+                except OSError:
+                    pass
+
+    return RUNTIME_DB_PATH
+
 
 def get_db():
-    if not DB_PATH.exists():
-        raise FileNotFoundError(
-            f"SQLite database not found at {DB_PATH}. "
-            "Ensure data/processed/bhu_analytics.db is included in the deployment bundle."
-        )
-    conn = sqlite3.connect(f"file:{DB_PATH.as_posix()}?mode=ro", uri=True, timeout=30.0)
+    resolved_path = _resolve_db_path()
+    conn = sqlite3.connect(f"file:{resolved_path.as_posix()}?mode=ro", uri=True, timeout=30.0)
     conn.row_factory = sqlite3.Row
     return conn
 
@@ -187,103 +229,114 @@ def get_institutes():
 
 @app.route('/api/researchers')
 def get_researchers():
-    conn = get_db()
-    cursor = conn.cursor()
-    
-    search = request.args.get('search', '').strip().lower()
-    dept = request.args.get('department', '').strip()
-    inst = request.args.get('institute', '').strip()
-    min_h = request.args.get('min_h', type=int, default=0)
-    sort_by = request.args.get('sort_by', 'publications')
-    page = request.args.get('page', type=int, default=1)
-    limit = request.args.get('limit', type=int, default=20)
-    offset = (page - 1) * limit
-    
-    conditions = ["1=1"]
-    params = []
-    
-    if search:
-        conditions.append("(LOWER(Author_Name) LIKE ? OR LOWER(Author_Full_Name) LIKE ? OR LOWER(Formatted_Full_Name) LIKE ? OR Author_ID LIKE ?)")
-        params.extend([f"%{search}%", f"%{search}%", f"%{search}%", f"%{search}%"])
-    if dept:
-        conditions.append("Primary_Department = ?")
-        params.append(dept)
-    if inst:
-        conditions.append("Primary_Institute = ?")
-        params.append(inst)
-    if min_h > 0:
-        conditions.append("H_Index >= ?")
-        params.append(min_h)
-        
-    order_clause = "Total_Publications DESC"
-    if sort_by == 'citations':
-        order_clause = "Total_Citations DESC"
-    elif sort_by == 'h_index':
-        order_clause = "H_Index DESC"
-    elif sort_by == 'name':
-        order_clause = "COALESCE(Formatted_Full_Name, Author_Full_Name, Author_Name) ASC"
-        
-    where_sql = " AND ".join(conditions)
-    total_count = cursor.execute(f"SELECT COUNT(*) FROM researchers WHERE {where_sql};", params).fetchone()[0]
-    
-    rows = cursor.execute(f"""
-        SELECT Author_ID, 
-               COALESCE(Formatted_Full_Name, Author_Full_Name, Author_Name) as Author_Name,
-               Author_Full_Name, Formatted_Full_Name, Primary_Department, Primary_Institute,
-               Total_Publications, Unique_Publications, Total_Citations, Average_Citations,
-               H_Index, G_Index, First_Publication_Year, Last_Publication_Year,
-               Top_Cited_Publication, Top_Publication_Citations
-        FROM researchers
-        WHERE {where_sql}
-        ORDER BY {order_clause}
-        LIMIT ? OFFSET ?;
-    """, params + [limit, offset]).fetchall()
-    
-    conn.close()
-    
-    return jsonify({
-        'total': total_count,
-        'page': page,
-        'limit': limit,
-        'researchers': [dict(r) for r in rows]
-    })
+    conn = None
+    try:
+        conn = get_db()
+        cursor = conn.cursor()
+
+        search = request.args.get('search', '').strip().lower()
+        dept = request.args.get('department', '').strip()
+        inst = request.args.get('institute', '').strip()
+        min_h = request.args.get('min_h', type=int, default=0)
+        sort_by = request.args.get('sort_by', 'publications')
+        page = max(1, request.args.get('page', type=int, default=1))
+        limit = min(max(1, request.args.get('limit', type=int, default=20)), 100)
+        offset = (page - 1) * limit
+
+        conditions = ["1=1"]
+        params = []
+
+        if search:
+            conditions.append("(LOWER(Author_Name) LIKE ? OR LOWER(Author_Full_Name) LIKE ? OR LOWER(Formatted_Full_Name) LIKE ? OR Author_ID LIKE ?)")
+            params.extend([f"%{search}%", f"%{search}%", f"%{search}%", f"%{search}%"])
+        if dept:
+            conditions.append("Primary_Department = ?")
+            params.append(dept)
+        if inst:
+            conditions.append("Primary_Institute = ?")
+            params.append(inst)
+        if min_h > 0:
+            conditions.append("H_Index >= ?")
+            params.append(min_h)
+
+        order_clause = "Total_Publications DESC, Total_Citations DESC, Author_ID ASC"
+        if sort_by == 'citations':
+            order_clause = "Total_Citations DESC, Total_Publications DESC, Author_ID ASC"
+        elif sort_by == 'h_index':
+            order_clause = "H_Index DESC, Total_Citations DESC, Author_ID ASC"
+        elif sort_by == 'name':
+            order_clause = "COALESCE(Formatted_Full_Name, Author_Full_Name, Author_Name) ASC, Author_ID ASC"
+
+        where_sql = " AND ".join(conditions)
+        total_count = cursor.execute(f"SELECT COUNT(*) FROM researchers WHERE {where_sql};", params).fetchone()[0]
+
+        rows = cursor.execute(f"""
+            SELECT Author_ID, 
+                   COALESCE(Formatted_Full_Name, Author_Full_Name, Author_Name) as Author_Name,
+                   Author_Full_Name, Formatted_Full_Name, Primary_Department, Primary_Institute,
+                   Total_Publications, Unique_Publications, Total_Citations, Average_Citations,
+                   H_Index, G_Index, First_Publication_Year, Last_Publication_Year,
+                   Top_Cited_Publication, Top_Publication_Citations
+            FROM researchers
+            WHERE {where_sql}
+            ORDER BY {order_clause}
+            LIMIT ? OFFSET ?;
+        """, params + [limit, offset]).fetchall()
+
+        return jsonify({
+            'total': total_count,
+            'page': page,
+            'limit': limit,
+            'researchers': [dict(r) for r in rows]
+        })
+    except Exception as exc:
+        app.logger.exception("Failed to load researchers")
+        return jsonify({'error': str(exc)}), 500
+    finally:
+        if conn is not None:
+            conn.close()
 
 @app.route('/api/researcher/<author_id>')
 def get_researcher_detail(author_id):
-    conn = get_db()
-    cursor = conn.cursor()
-    
-    r_row = cursor.execute("""
-        SELECT Author_ID, 
-               COALESCE(Formatted_Full_Name, Author_Full_Name, Author_Name) as Author_Name,
-               Author_Full_Name, Formatted_Full_Name, Primary_Department, Primary_Institute,
-               Total_Publications, Unique_Publications, Total_Citations, Average_Citations,
-               H_Index, G_Index, First_Publication_Year, Last_Publication_Year,
-               Top_Cited_Publication, Top_Publication_Citations
-        FROM researchers WHERE Author_ID = ?;
-    """, (author_id,)).fetchone()
-    if not r_row:
-        conn.close()
-        return jsonify({'error': 'Researcher not found'}), 404
-        
-    pubs = cursor.execute("""
-        SELECT mp.Original_Record_ID, mp.Title, 
-               COALESCE(mp.Clean_Author_Full_Names, mp.Authors) as Authors,
-               mp.[Source title] as Journal, mp.Publication_Year as Year,
-               mp.Cited_By_Num as Citations, mp.Clean_DOI as DOI, mp.Mapped_Departments as Departments
-        FROM master_publications mp
-        JOIN publication_authors pa ON mp.Original_Record_ID = pa.Original_Record_ID
-        WHERE pa.Author_ID = ?
-        ORDER BY mp.Cited_By_Num DESC
-        LIMIT 30;
-    """, (author_id,)).fetchall()
-    
-    conn.close()
-    
-    return jsonify({
-        'profile': dict(r_row),
-        'publications': [dict(p) for p in pubs]
-    })
+    conn = None
+    try:
+        conn = get_db()
+        cursor = conn.cursor()
+
+        r_row = cursor.execute("""
+            SELECT Author_ID, 
+                   COALESCE(Formatted_Full_Name, Author_Full_Name, Author_Name) as Author_Name,
+                   Author_Full_Name, Formatted_Full_Name, Primary_Department, Primary_Institute,
+                   Total_Publications, Unique_Publications, Total_Citations, Average_Citations,
+                   H_Index, G_Index, First_Publication_Year, Last_Publication_Year,
+                   Top_Cited_Publication, Top_Publication_Citations
+            FROM researchers WHERE Author_ID = ?;
+        """, (author_id,)).fetchone()
+        if not r_row:
+            return jsonify({'error': 'Researcher not found'}), 404
+
+        pubs = cursor.execute("""
+            SELECT mp.Original_Record_ID, mp.Title, 
+                   COALESCE(mp.Clean_Author_Full_Names, mp.Authors) as Authors,
+                   mp.[Source title] as Journal, mp.Publication_Year as Year,
+                   mp.Cited_By_Num as Citations, mp.Clean_DOI as DOI, mp.Mapped_Departments as Departments
+            FROM master_publications mp
+            JOIN publication_authors pa ON mp.Original_Record_ID = pa.Original_Record_ID
+            WHERE pa.Author_ID = ?
+            ORDER BY mp.Cited_By_Num DESC
+            LIMIT 30;
+        """, (author_id,)).fetchall()
+
+        return jsonify({
+            'profile': dict(r_row),
+            'publications': [dict(p) for p in pubs]
+        })
+    except Exception as exc:
+        app.logger.exception("Failed to load researcher detail for %s", author_id)
+        return jsonify({'error': str(exc)}), 500
+    finally:
+        if conn is not None:
+            conn.close()
 
 @app.route('/api/citation_tiers')
 def get_citation_tiers():
@@ -912,43 +965,49 @@ def get_publication_detail(rec_id):
 
 @app.route('/api/filter_options')
 def get_filter_options():
-    conn = get_db()
-    cursor = conn.cursor()
-    
-    depts = [r[0] for r in cursor.execute("""
-        SELECT DISTINCT Department FROM publication_departments 
-        WHERE Department != 'Banaras Hindu University (Central / General)'
-        ORDER BY Department ASC;
-    """).fetchall()]
-    
-    insts = [r[0] for r in cursor.execute("""
-        SELECT DISTINCT Institute FROM publication_institutes 
-        WHERE Institute != 'University Central'
-        ORDER BY Institute ASC;
-    """).fetchall()]
-    
-    doc_types = [r[0] for r in cursor.execute("""
-        SELECT DISTINCT [Document Type] FROM master_publications 
-        WHERE [Document Type] IS NOT NULL AND [Document Type] != ''
-        ORDER BY [Document Type] ASC;
-    """).fetchall()]
-    
-    collab_types = [r[0] for r in cursor.execute("""
-        SELECT DISTINCT Collaboration_Type FROM master_publications 
-        WHERE Collaboration_Type IS NOT NULL
-        ORDER BY Collaboration_Type ASC;
-    """).fetchall()]
-    
-    conn.close()
-    
-    return jsonify({
-        'departments': depts,
-        'institutes': insts,
-        'doc_types': doc_types,
-        'collab_types': collab_types,
-        'year_min': PRECOMPUTED['kpis']['min_year'],
-        'year_max': PRECOMPUTED['kpis']['max_year']
-    })
+    conn = None
+    try:
+        conn = get_db()
+        cursor = conn.cursor()
+
+        depts = [r[0] for r in cursor.execute("""
+            SELECT DISTINCT Department FROM publication_departments 
+            WHERE Department != 'Banaras Hindu University (Central / General)'
+            ORDER BY Department ASC;
+        """).fetchall()]
+
+        insts = [r[0] for r in cursor.execute("""
+            SELECT DISTINCT Institute FROM publication_institutes 
+            WHERE Institute != 'University Central'
+            ORDER BY Institute ASC;
+        """).fetchall()]
+
+        doc_types = [r[0] for r in cursor.execute("""
+            SELECT DISTINCT [Document Type] FROM master_publications 
+            WHERE [Document Type] IS NOT NULL AND [Document Type] != ''
+            ORDER BY [Document Type] ASC;
+        """).fetchall()]
+
+        collab_types = [r[0] for r in cursor.execute("""
+            SELECT DISTINCT Collaboration_Type FROM master_publications 
+            WHERE Collaboration_Type IS NOT NULL
+            ORDER BY Collaboration_Type ASC;
+        """).fetchall()]
+
+        return jsonify({
+            'departments': depts,
+            'institutes': insts,
+            'doc_types': doc_types,
+            'collab_types': collab_types,
+            'year_min': PRECOMPUTED['kpis']['min_year'],
+            'year_max': PRECOMPUTED['kpis']['max_year']
+        })
+    except Exception as exc:
+        app.logger.exception("Failed to load filter options")
+        return jsonify({'error': str(exc)}), 500
+    finally:
+        if conn is not None:
+            conn.close()
 
 @app.route('/api/export/csv')
 def export_csv():
@@ -1022,25 +1081,118 @@ def export_csv():
 # ==========================================
 # YEAR-WISE RESEARCH OUTPUT & CITATION ANALYSIS ENDPOINTS
 # ==========================================
+def _query_year_wise_stats(table, unit_col, extra_cols, search_cols, exact_filters):
+    """Query paginated year-wise stats consistently across academic unit levels."""
+    conn = None
+    try:
+        conn = get_db()
+        cursor = conn.cursor()
+
+        year = request.args.get('year', type=int)
+        start_year = request.args.get('start_year', type=int)
+        end_year = request.args.get('end_year', type=int)
+        search = request.args.get('search', '').strip().lower()
+        sort_by = request.args.get('sort_by', 'year_desc')
+        page = max(1, request.args.get('page', type=int, default=1))
+        limit = min(max(1, request.args.get('limit', type=int, default=20)), 100000)
+        offset = (page - 1) * limit
+
+        conditions = ["1=1"]
+        params = []
+
+        if year:
+            conditions.append("Year = ?")
+            params.append(year)
+        if start_year:
+            conditions.append("Year >= ?")
+            params.append(start_year)
+        if end_year:
+            conditions.append("Year <= ?")
+            params.append(end_year)
+
+        for arg_name, col_name in exact_filters:
+            val = request.args.get(arg_name, '').strip()
+            if val:
+                conditions.append(f"{col_name} = ?")
+                params.append(val)
+
+        if search:
+            like_clauses = " OR ".join(f"LOWER({col}) LIKE ?" for col in search_cols)
+            conditions.append(f"({like_clauses})")
+            params.extend([f"%{search}%"] * len(search_cols))
+
+        order_clause = f"Year DESC, Total_Publications DESC, {unit_col} ASC"
+        if sort_by == 'pubs_desc':
+            order_clause = f"Total_Publications DESC, Year DESC, {unit_col} ASC"
+        elif sort_by == 'cits_desc':
+            order_clause = f"Total_Citations DESC, Year DESC, {unit_col} ASC"
+        elif sort_by == 'year_asc':
+            order_clause = f"Year ASC, Total_Publications DESC, {unit_col} ASC"
+        elif sort_by == 'dept_asc':
+            order_clause = f"{unit_col} ASC, Year DESC"
+
+        where_sql = " AND ".join(conditions)
+        total_count = cursor.execute(
+            f"SELECT COUNT(*) FROM {table} WHERE {where_sql};", params
+        ).fetchone()[0]
+
+        select_cols = ", ".join(
+            ["Year", unit_col] + extra_cols + [
+                "Total_Publications", "Total_Citations", "Avg_Citations",
+                "Publication_Contribution_Pct", "Citation_Contribution_Pct"
+            ]
+        )
+        rows = cursor.execute(
+            f"""
+            SELECT {select_cols}
+            FROM {table}
+            WHERE {where_sql}
+            ORDER BY {order_clause}
+            LIMIT ? OFFSET ?;
+            """,
+            params + [limit, offset],
+        ).fetchall()
+
+        return jsonify({
+            'total': total_count,
+            'page': page,
+            'limit': limit,
+            'records': [dict(r) for r in rows]
+        })
+    except Exception as exc:
+        app.logger.exception("Failed to query %s", table)
+        return jsonify({'error': str(exc)}), 500
+    finally:
+        if conn is not None:
+            conn.close()
+
+
 @app.route('/api/year_wise/entities')
 def get_year_wise_entities():
-    conn = get_db()
-    cursor = conn.cursor()
-    depts = [r[0] for r in cursor.execute(
-        "SELECT DISTINCT Department FROM year_department_stats WHERE Department IS NOT NULL AND TRIM(Department) != '' ORDER BY Department ASC;"
-    ).fetchall()]
-    facs = [r[0] for r in cursor.execute(
-        "SELECT DISTINCT Faculty FROM year_faculty_stats WHERE Faculty IS NOT NULL AND TRIM(Faculty) != '' ORDER BY Faculty ASC;"
-    ).fetchall()]
-    insts = [r[0] for r in cursor.execute(
-        "SELECT DISTINCT Institute FROM year_institute_stats WHERE Institute IS NOT NULL AND TRIM(Institute) != '' ORDER BY Institute ASC;"
-    ).fetchall()]
-    conn.close()
-    return jsonify({
-        'department': depts,
-        'faculty': facs,
-        'institute': insts
-    })
+    conn = None
+    try:
+        conn = get_db()
+        cursor = conn.cursor()
+        depts = [r[0] for r in cursor.execute(
+            "SELECT DISTINCT Department FROM year_department_stats WHERE Department IS NOT NULL AND TRIM(Department) != '' ORDER BY Department ASC;"
+        ).fetchall()]
+        facs = [r[0] for r in cursor.execute(
+            "SELECT DISTINCT Faculty FROM year_faculty_stats WHERE Faculty IS NOT NULL AND TRIM(Faculty) != '' ORDER BY Faculty ASC;"
+        ).fetchall()]
+        insts = [r[0] for r in cursor.execute(
+            "SELECT DISTINCT Institute FROM year_institute_stats WHERE Institute IS NOT NULL AND TRIM(Institute) != '' ORDER BY Institute ASC;"
+        ).fetchall()]
+        return jsonify({
+            'department': depts,
+            'faculty': facs,
+            'institute': insts
+        })
+    except Exception as exc:
+        app.logger.exception("Failed to load year-wise entities")
+        return jsonify({'error': str(exc)}), 500
+    finally:
+        if conn is not None:
+            conn.close()
 
 @app.route('/api/year_wise/summary')
 def get_year_wise_summary():
@@ -1048,272 +1200,125 @@ def get_year_wise_summary():
 
 @app.route('/api/year_wise/departments')
 def get_year_wise_departments():
-    conn = get_db()
-    cursor = conn.cursor()
-    
-    year = request.args.get('year', type=int)
-    start_year = request.args.get('start_year', type=int)
-    end_year = request.args.get('end_year', type=int)
-    dept = request.args.get('department', '').strip()
-    inst = request.args.get('institute', '').strip()
-    search = request.args.get('search', '').strip().lower()
-    sort_by = request.args.get('sort_by', 'year_desc')
-    page = request.args.get('page', type=int, default=1)
-    limit = request.args.get('limit', type=int, default=20)
-    offset = (page - 1) * limit
-    
-    conditions = ["1=1"]
-    params = []
-    
-    if year:
-        conditions.append("Year = ?")
-        params.append(year)
-    if start_year:
-        conditions.append("Year >= ?")
-        params.append(start_year)
-    if end_year:
-        conditions.append("Year <= ?")
-        params.append(end_year)
-    if dept:
-        conditions.append("Department = ?")
-        params.append(dept)
-    if inst:
-        conditions.append("Institute = ?")
-        params.append(inst)
-    if search:
-        conditions.append("(LOWER(Department) LIKE ? OR LOWER(Institute) LIKE ?)")
-        params.extend([f"%{search}%", f"%{search}%"])
-        
-    order_clause = "Year DESC, Total_Publications DESC"
-    if sort_by == 'pubs_desc':
-        order_clause = "Total_Publications DESC"
-    elif sort_by == 'cits_desc':
-        order_clause = "Total_Citations DESC"
-    elif sort_by == 'year_asc':
-        order_clause = "Year ASC, Total_Publications DESC"
-    elif sort_by == 'dept_asc':
-        order_clause = "Department ASC, Year DESC"
-        
-    where_sql = " AND ".join(conditions)
-    total_count = cursor.execute(f"SELECT COUNT(*) FROM year_department_stats WHERE {where_sql};", params).fetchone()[0]
-    
-    rows = cursor.execute(f"""
-        SELECT Year, Department, Institute, Faculty, Total_Publications, Total_Citations, 
-               Avg_Citations, Publication_Contribution_Pct, Citation_Contribution_Pct
-        FROM year_department_stats
-        WHERE {where_sql}
-        ORDER BY {order_clause}
-        LIMIT ? OFFSET ?;
-    """, params + [limit, offset]).fetchall()
-    conn.close()
-    
-    return jsonify({
-        'total': total_count,
-        'page': page,
-        'limit': limit,
-        'records': [dict(r) for r in rows]
-    })
+    return _query_year_wise_stats(
+        table='year_department_stats',
+        unit_col='Department',
+        extra_cols=['Institute', 'Faculty'],
+        search_cols=['Department', 'Institute'],
+        exact_filters=[('department', 'Department'), ('institute', 'Institute')],
+    )
 
 @app.route('/api/year_wise/faculties')
 @app.route('/api/year_wise/facultys')
 def get_year_wise_faculties():
-    conn = get_db()
-    cursor = conn.cursor()
-    
-    year = request.args.get('year', type=int)
-    start_year = request.args.get('start_year', type=int)
-    end_year = request.args.get('end_year', type=int)
-    fac = request.args.get('faculty', '').strip()
-    search = request.args.get('search', '').strip().lower()
-    sort_by = request.args.get('sort_by', 'year_desc')
-    page = request.args.get('page', type=int, default=1)
-    limit = request.args.get('limit', type=int, default=20)
-    offset = (page - 1) * limit
-    
-    conditions = ["1=1"]
-    params = []
-    
-    if year:
-        conditions.append("Year = ?")
-        params.append(year)
-    if start_year:
-        conditions.append("Year >= ?")
-        params.append(start_year)
-    if end_year:
-        conditions.append("Year <= ?")
-        params.append(end_year)
-    if fac:
-        conditions.append("Faculty = ?")
-        params.append(fac)
-    if search:
-        conditions.append("LOWER(Faculty) LIKE ?")
-        params.append(f"%{search}%")
-        
-    order_clause = "Year DESC, Total_Publications DESC"
-    if sort_by == 'pubs_desc':
-        order_clause = "Total_Publications DESC"
-    elif sort_by == 'cits_desc':
-        order_clause = "Total_Citations DESC"
-    elif sort_by == 'year_asc':
-        order_clause = "Year ASC, Total_Publications DESC"
-        
-    where_sql = " AND ".join(conditions)
-    total_count = cursor.execute(f"SELECT COUNT(*) FROM year_faculty_stats WHERE {where_sql};", params).fetchone()[0]
-    
-    rows = cursor.execute(f"""
-        SELECT Year, Faculty, Total_Publications, Total_Citations, 
-               Avg_Citations, Publication_Contribution_Pct, Citation_Contribution_Pct
-        FROM year_faculty_stats
-        WHERE {where_sql}
-        ORDER BY {order_clause}
-        LIMIT ? OFFSET ?;
-    """, params + [limit, offset]).fetchall()
-    conn.close()
-    
-    return jsonify({
-        'total': total_count,
-        'page': page,
-        'limit': limit,
-        'records': [dict(r) for r in rows]
-    })
+    return _query_year_wise_stats(
+        table='year_faculty_stats',
+        unit_col='Faculty',
+        extra_cols=[],
+        search_cols=['Faculty'],
+        exact_filters=[('faculty', 'Faculty')],
+    )
 
 @app.route('/api/year_wise/institutes')
 def get_year_wise_institutes():
-    conn = get_db()
-    cursor = conn.cursor()
-    
-    year = request.args.get('year', type=int)
-    start_year = request.args.get('start_year', type=int)
-    end_year = request.args.get('end_year', type=int)
-    inst = request.args.get('institute', '').strip()
-    search = request.args.get('search', '').strip().lower()
-    sort_by = request.args.get('sort_by', 'year_desc')
-    page = request.args.get('page', type=int, default=1)
-    limit = request.args.get('limit', type=int, default=20)
-    offset = (page - 1) * limit
-    
-    conditions = ["1=1"]
-    params = []
-    
-    if year:
-        conditions.append("Year = ?")
-        params.append(year)
-    if start_year:
-        conditions.append("Year >= ?")
-        params.append(start_year)
-    if end_year:
-        conditions.append("Year <= ?")
-        params.append(end_year)
-    if inst:
-        conditions.append("Institute = ?")
-        params.append(inst)
-    if search:
-        conditions.append("LOWER(Institute) LIKE ?")
-        params.append(f"%{search}%")
-        
-    order_clause = "Year DESC, Total_Publications DESC"
-    if sort_by == 'pubs_desc':
-        order_clause = "Total_Publications DESC"
-    elif sort_by == 'cits_desc':
-        order_clause = "Total_Citations DESC"
-    elif sort_by == 'year_asc':
-        order_clause = "Year ASC, Total_Publications DESC"
-        
-    where_sql = " AND ".join(conditions)
-    total_count = cursor.execute(f"SELECT COUNT(*) FROM year_institute_stats WHERE {where_sql};", params).fetchone()[0]
-    
-    rows = cursor.execute(f"""
-        SELECT Year, Institute, Total_Publications, Total_Citations, 
-               Avg_Citations, Publication_Contribution_Pct, Citation_Contribution_Pct
-        FROM year_institute_stats
-        WHERE {where_sql}
-        ORDER BY {order_clause}
-        LIMIT ? OFFSET ?;
-    """, params + [limit, offset]).fetchall()
-    conn.close()
-    
-    return jsonify({
-        'total': total_count,
-        'page': page,
-        'limit': limit,
-        'records': [dict(r) for r in rows]
-    })
+    return _query_year_wise_stats(
+        table='year_institute_stats',
+        unit_col='Institute',
+        extra_cols=[],
+        search_cols=['Institute'],
+        exact_filters=[('institute', 'Institute')],
+    )
 
 @app.route('/api/year_wise/compare')
 def get_year_wise_comparison():
-    conn = get_db()
-    cursor = conn.cursor()
-    
-    level = request.args.get('level', 'department').strip().lower()
-    units = request.args.getlist('units')
-    if not units and request.args.get('unit'):
-        units = [request.args.get('unit')]
-    start_year = request.args.get('start_year', type=int, default=1980)
-    end_year = request.args.get('end_year', type=int, default=2026)
-    
-    if level == 'faculty':
-        table = 'year_faculty_stats'
-        unit_col = 'Faculty'
-    elif level == 'institute':
-        table = 'year_institute_stats'
-        unit_col = 'Institute'
-    else:
-        table = 'year_department_stats'
-        unit_col = 'Department'
-        
-    query = f"""
-        SELECT Year, {unit_col} as Unit, Total_Publications, Total_Citations
-        FROM {table}
-        WHERE Year BETWEEN ? AND ?
-    """
-    params = [start_year, end_year]
-    if units:
-        placeholders = ",".join(["?"] * len(units))
-        query += f" AND {unit_col} IN ({placeholders})"
-        params.extend(units)
-    query += f" ORDER BY Year ASC, Total_Publications DESC;"
-    
-    rows = cursor.execute(query, params).fetchall()
-    conn.close()
-    
-    return jsonify([dict(r) for r in rows])
+    conn = None
+    try:
+        conn = get_db()
+        cursor = conn.cursor()
+
+        level = request.args.get('level', 'department').strip().lower()
+        units = request.args.getlist('units')
+        if not units and request.args.get('unit'):
+            units = [request.args.get('unit')]
+        start_year = request.args.get('start_year', type=int, default=1980)
+        end_year = request.args.get('end_year', type=int, default=2026)
+        if start_year > end_year:
+            start_year, end_year = end_year, start_year
+
+        if level == 'faculty':
+            table = 'year_faculty_stats'
+            unit_col = 'Faculty'
+        elif level == 'institute':
+            table = 'year_institute_stats'
+            unit_col = 'Institute'
+        else:
+            table = 'year_department_stats'
+            unit_col = 'Department'
+
+        query = f"""
+            SELECT Year, {unit_col} as Unit, Total_Publications, Total_Citations
+            FROM {table}
+            WHERE Year BETWEEN ? AND ?
+        """
+        params = [start_year, end_year]
+        if units:
+            placeholders = ",".join(["?"] * len(units))
+            query += f" AND {unit_col} IN ({placeholders})"
+            params.extend(units)
+        query += f" ORDER BY Year ASC, Total_Publications DESC, {unit_col} ASC;"
+
+        rows = cursor.execute(query, params).fetchall()
+        return jsonify([dict(r) for r in rows])
+    except Exception as exc:
+        app.logger.exception("Failed to load year-wise comparison")
+        return jsonify({'error': str(exc)}), 500
+    finally:
+        if conn is not None:
+            conn.close()
 
 @app.route('/api/export/year_wise_csv')
 def export_year_wise_csv():
-    conn = get_db()
-    level = request.args.get('level', 'department').strip().lower()
-    year = request.args.get('year', type=int)
-    
-    if level == 'faculty':
-        table = 'year_faculty_stats'
-        cols = ['Year', 'Faculty', 'Total_Publications', 'Total_Citations', 'Avg_Citations', 'Publication_Contribution_Pct', 'Citation_Contribution_Pct']
-    elif level == 'institute':
-        table = 'year_institute_stats'
-        cols = ['Year', 'Institute', 'Total_Publications', 'Total_Citations', 'Avg_Citations', 'Publication_Contribution_Pct', 'Citation_Contribution_Pct']
-    else:
-        table = 'year_department_stats'
-        cols = ['Year', 'Department', 'Institute', 'Faculty', 'Total_Publications', 'Total_Citations', 'Avg_Citations', 'Publication_Contribution_Pct', 'Citation_Contribution_Pct']
-        
-    query = f"SELECT {','.join(cols)} FROM {table}"
-    params = []
-    if year:
-        query += " WHERE Year = ?"
-        params.append(year)
-    query += " ORDER BY Year DESC, Total_Publications DESC;"
-    
-    df = pd.read_sql_query(query, conn, params=params)
-    conn.close()
-    
-    output = io.BytesIO()
-    df.to_csv(output, index=False, encoding='utf-8')
-    output.seek(0)
-    
-    return send_file(
-        output,
-        mimetype="text/csv",
-        as_attachment=True,
-        download_name=f"BHU_Year_Wise_{level.capitalize()}_Performance.csv"
-    )
+    conn = None
+    try:
+        conn = get_db()
+        level = request.args.get('level', 'department').strip().lower()
+        year = request.args.get('year', type=int)
+
+        if level == 'faculty':
+            table = 'year_faculty_stats'
+            cols = ['Year', 'Faculty', 'Total_Publications', 'Total_Citations', 'Avg_Citations', 'Publication_Contribution_Pct', 'Citation_Contribution_Pct']
+        elif level == 'institute':
+            table = 'year_institute_stats'
+            cols = ['Year', 'Institute', 'Total_Publications', 'Total_Citations', 'Avg_Citations', 'Publication_Contribution_Pct', 'Citation_Contribution_Pct']
+        else:
+            table = 'year_department_stats'
+            cols = ['Year', 'Department', 'Institute', 'Faculty', 'Total_Publications', 'Total_Citations', 'Avg_Citations', 'Publication_Contribution_Pct', 'Citation_Contribution_Pct']
+
+        query = f"SELECT {','.join(cols)} FROM {table}"
+        params = []
+        if year:
+            query += " WHERE Year = ?"
+            params.append(year)
+        query += " ORDER BY Year DESC, Total_Publications DESC;"
+
+        df = pd.read_sql_query(query, conn, params=params)
+
+        output = io.BytesIO()
+        df.to_csv(output, index=False, encoding='utf-8')
+        output.seek(0)
+
+        return send_file(
+            output,
+            mimetype="text/csv",
+            as_attachment=True,
+            download_name=f"BHU_Year_Wise_{level.capitalize()}_Performance.csv"
+        )
+    except Exception as exc:
+        app.logger.exception("Failed to export year-wise CSV")
+        return jsonify({'error': str(exc)}), 500
+    finally:
+        if conn is not None:
+            conn.close()
 
 @app.route('/api/export/institutional_report_excel')
 def export_institutional_report_excel():
