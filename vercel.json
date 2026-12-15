@@ -1,20 +1,14 @@
 {
-  "version": 2,
-  "builds": [
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
     {
-      "src": "app/app.py",
-      "use": "@vercel/python",
-      "config": {
-        "includeFiles": [
-          "data/processed/**"
-        ]
-      }
+      "source": "/(.*)",
+      "destination": "/api/index.py"
     }
   ],
-  "routes": [
-    {
-      "src": "/(.*)",
-      "dest": "app/app.py"
+  "functions": {
+    "api/index.py": {
+      "includeFiles": "{app/**,data/processed/**,scripts/init_db.py}"
     }
-  ]
+  }
 }

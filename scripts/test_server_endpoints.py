@@ -2,9 +2,11 @@ import sys
 import os
 import json
 
-# Add app to path
-sys.path.append('app')
-from app import app
+# Add repo root to path so both `app.app` and `api.index` import cleanly
+repo_root = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
+if repo_root not in sys.path:
+    sys.path.insert(0, repo_root)
+from app.app import app
 
 client = app.test_client()
 
@@ -155,4 +157,93 @@ assert ind_pubs['total'] > 500
 assert res.status_code == 200
 assert ind_pubs['total'] > 500
 
-print("\nALL 22 FLASK ENDPOINT UNIT TESTS PASSED WITH 100% SUCCESS!")
+# Test 23: api/index.py Vercel entrypoint import
+repo_root = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
+if repo_root not in sys.path:
+    sys.path.insert(0, repo_root)
+from api.index import app as vercel_entry_app
+assert vercel_entry_app is app
+
+# Test 24: Static assets & exports
+for asset_url in ['/static/css/style.css', '/static/js/dashboard.js', '/static/images/bhu_logo.png', '/api/export/institutional_report_docx', '/api/export/institutional_report_excel']:
+    r = client.get(asset_url)
+    assert r.status_code == 200, f"{asset_url} returned {r.status_code}"
+    assert len(r.data) > 0
+print("GET static assets & institutional exports : Status 200")
+
+# Test 25: /api/filter_options & /api/department/<dept>
+res = client.get('/api/filter_options')
+assert res.status_code == 200
+fo = json.loads(res.data)
+assert len(fo['departments']) >= 100 and len(fo['institutes']) >= 15
+res = client.get('/api/department/Department%20of%20Physics')
+assert res.status_code == 200
+dept_det = json.loads(res.data)
+assert len(dept_det['top_researchers']) > 0 and len(dept_det['top_publications']) > 0
+print("GET /api/filter_options & /api/department/Department of Physics : Status 200")
+
+# Test 26: /api/researchers pagination, search, department filter, sort & /api/researcher/<id>
+r_p1 = json.loads(client.get('/api/researchers?page=1&limit=10&sort_by=publications').data)
+r_p2 = json.loads(client.get('/api/researchers?page=2&limit=10&sort_by=publications').data)
+assert r_p1['total'] == 87971 and len(r_p1['researchers']) == 10 and len(r_p2['researchers']) == 10
+assert r_p1['researchers'][0]['Author_ID'] != r_p2['researchers'][0]['Author_ID']
+r_filt = json.loads(client.get('/api/researchers?search=shyam&department=Department%20of%20Medicine&sort_by=h_index&limit=10').data)
+assert r_filt['total'] >= 1
+r_det = client.get(f"/api/researcher/{r_p1['researchers'][0]['Author_ID']}")
+assert r_det.status_code == 200 and len(json.loads(r_det.data)['publications']) > 0
+print("GET /api/researchers filters, pagination & detail : Status 200")
+
+# Test 27: Year-Wise Summary, Entities, Tables, Compare & CSV export
+yw_sum = json.loads(client.get('/api/year_wise/summary').data)
+yw_ent = json.loads(client.get('/api/year_wise/entities').data)
+assert len(yw_ent['department']) == 111 and len(yw_ent['faculty']) == 14 and len(yw_ent['institute']) == 18
+yw_dept = json.loads(client.get('/api/year_wise/departments?page=1&limit=10&start_year=1990&end_year=2026').data)
+yw_fac = json.loads(client.get('/api/year_wise/faculties?page=1&limit=10').data)
+yw_inst = json.loads(client.get('/api/year_wise/institutes?page=1&limit=10').data)
+assert yw_dept['total'] == 2498 and yw_fac['total'] == 605 and yw_inst['total'] == 656
+top6 = yw_sum['top_departments'][:6]
+cmp_qs = '&'.join(f'units={u}' for u in top6)
+yw_cmp = json.loads(client.get(f'/api/year_wise/compare?level=department&start_year=1990&end_year=2026&{cmp_qs}').data)
+assert len(yw_cmp) == 222
+yw_csv = client.get('/api/export/year_wise_csv?level=department')
+assert yw_csv.status_code == 200 and b'Department' in yw_csv.data[:200]
+print("GET /api/year_wise/* & CSV export : Status 200")
+
+# Test 28: Subjects, Domains & Themes
+assert client.get('/api/subjects/summary').status_code == 200
+assert client.get('/api/domains/summary').status_code == 200
+dom_pubs = json.loads(client.get('/api/domains/publications?theme=cancer&limit=5').data)
+assert dom_pubs['total'] > 0
+print(f"GET /api/subjects/* & /api/domains/* : Status 200 | Cancer theme pubs: {dom_pubs['total']:,}")
+
+# Test 29: Compressed DB (.db.gz) runtime extraction parity & missing-DB sanitized error handling
+import app.app as app_mod
+import tempfile
+from pathlib import Path
+orig_db, orig_gz, orig_rt, orig_proc = app_mod.DB_PATH, app_mod.COMPRESSED_DB_PATH, app_mod.RUNTIME_DB_PATH, app_mod.PROCESSED_DIR
+try:
+    with tempfile.TemporaryDirectory() as td:
+        app_mod.DB_PATH = Path(td) / 'absent.db'
+        app_mod.RUNTIME_DB_PATH = Path(td) / 'runtime.db'
+        r_gz = client.get('/api/publications?limit=5&dup_filter=unique')
+        assert r_gz.status_code == 200
+        d_gz = json.loads(r_gz.data)
+        assert d_gz['total'] == 48529, f"Expected 48529 unique pubs from .db.gz, got {d_gz['total']}"
+        r_gz_res = json.loads(client.get('/api/researchers?limit=5').data)
+        assert r_gz_res['total'] == 87971
+        r_gz_cmp = json.loads(client.get(f'/api/year_wise/compare?level=department&start_year=1990&end_year=2026&{cmp_qs}').data)
+        assert len(r_gz_cmp) == 222
+
+        # Missing DB & missing seed files must return sanitized JSON 500 without leaking filesystem paths
+        app_mod.COMPRESSED_DB_PATH = Path(td) / 'absent.db.gz'
+        app_mod.PROCESSED_DIR = Path(td)
+        app_mod.RUNTIME_DB_PATH = Path(td) / 'missing_runtime.db'
+        r_err = client.get('/api/researchers?limit=5')
+        assert r_err.status_code == 500
+        err_json = json.loads(r_err.data)
+        assert 'error' in err_json and td not in err_json['error']
+        print("GET .db.gz runtime fallback & sanitized 500 check : PASSED")
+finally:
+    app_mod.DB_PATH, app_mod.COMPRESSED_DB_PATH, app_mod.RUNTIME_DB_PATH, app_mod.PROCESSED_DIR = orig_db, orig_gz, orig_rt, orig_proc
+
+print("\nALL 29 FLASK ENDPOINT & RUNTIME TESTS PASSED WITH 100% SUCCESS!")
