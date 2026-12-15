@@ -3,6 +3,7 @@ import gc
 import gzip
 import json
 import os
+import shutil
 import sqlite3
 import sys
 
@@ -282,6 +283,11 @@ INDEX_STATEMENTS = [
     "CREATE INDEX IF NOT EXISTS idx_pub_auth_id ON publication_authors(Original_Record_ID);",
     "CREATE INDEX IF NOT EXISTS idx_researchers_dept ON researchers(Primary_Department);",
     "CREATE INDEX IF NOT EXISTS idx_researchers_pubs ON researchers(Total_Publications DESC);",
+    "CREATE INDEX IF NOT EXISTS idx_pub_dup_status ON master_publications(Duplicate_Status);",
+    "CREATE INDEX IF NOT EXISTS idx_pub_cited ON master_publications(Cited_By_Num DESC);",
+    "CREATE INDEX IF NOT EXISTS idx_yds_year ON year_department_stats(Year);",
+    "CREATE INDEX IF NOT EXISTS idx_yfs_year ON year_faculty_stats(Year);",
+    "CREATE INDEX IF NOT EXISTS idx_yis_year ON year_institute_stats(Year);",
 ]
 
 YW_TABLE_COLUMNS = {
@@ -306,8 +312,9 @@ CORE_TABLE_COLUMNS = {
     'master_publications': [
         'Original_Record_ID', 'Title', 'Year', 'Publication_Year', 'Source title',
         'Volume', 'Issue', 'Art. No.', 'Page start', 'Page end',
-        'Cited by', 'Cited_By_Num', 'DOI', 'Clean_DOI', 'Link',
-        'Document Type', 'Open Access', 'Mapped_Departments', 'Mapped_Institutes',
+        'Cited by', 'Cited_By_Num', 'DOI', 'Clean_DOI', 'Clean_EID', 'Link',
+        'Document Type', 'Open Access', 'Duplicate_Status', 'Author Keywords',
+        'Index Keywords', 'Mapped_Departments', 'Mapped_Institutes',
         'Department_Count', 'Institute_Count', 'Is_Interdepartmental',
         'Is_International', 'Collaboration_Type', 'Authors', 'Clean_Author_Full_Names'
     ],
@@ -506,8 +513,81 @@ def init_db(db_path=DB_PATH, yw_seed_path=YW_SEED_PATH, core_seed_path=CORE_SEED
         conn.close()
 
 
+COMPRESSED_DB_PATH = os.path.join(PROCESSED_DIR, 'bhu_analytics.db.gz')
+
+
+def export_compressed_db(source_db_path=DB_PATH, gz_out_path=COMPRESSED_DB_PATH):
+    """Build a compact, read-only-ready gzipped SQLite image without modifying source_db_path."""
+    if not os.path.exists(source_db_path):
+        raise FileNotFoundError(f"Database not found at {source_db_path}")
+
+    os.makedirs(os.path.dirname(os.path.abspath(gz_out_path)), exist_ok=True)
+    tmp_db = gz_out_path + ".build.db"
+    tmp_gz = gz_out_path + ".tmp"
+    for p in (tmp_db, tmp_gz):
+        if os.path.exists(p):
+            os.remove(p)
+
+    tables_cols = {}
+    for t, cols in YW_TABLE_COLUMNS.items():
+        tables_cols[t] = cols
+    tables_cols['researchers'] = [
+        'Author_ID', 'Author_Name', 'Author_Full_Name', 'Primary_Department',
+        'Primary_Institute', 'Total_Publications', 'Unique_Publications',
+        'Total_Citations', 'Average_Citations', 'Median_Citations', 'H_Index',
+        'G_Index', 'First_Publication_Year', 'Last_Publication_Year',
+        'Top_Cited_Publication', 'Top_Publication_Citations', 'Top_Coauthors',
+        'Formatted_Full_Name'
+    ]
+    for t, cols in CORE_TABLE_COLUMNS.items():
+        tables_cols[t] = cols
+
+    src_uri = f"file:{os.path.abspath(source_db_path).replace(os.sep, '/')}?mode=ro"
+    sconn = sqlite3.connect(src_uri, uri=True, timeout=30.0)
+    dconn = sqlite3.connect(tmp_db, timeout=60.0, isolation_level=None)
+    try:
+        dc = dconn.cursor()
+        dc.execute("PRAGMA synchronous = OFF;")
+        dc.execute("PRAGMA journal_mode = MEMORY;")
+        dc.execute("PRAGMA temp_store = MEMORY;")
+        dc.execute("BEGIN IMMEDIATE;")
+        for ddl in ALL_SCHEMAS:
+            dc.execute(ddl)
+
+        for table, cols in tables_cols.items():
+            quoted = ', '.join(f'"{c}"' for c in cols)
+            placeholders = ', '.join(['?'] * len(cols))
+            rows = sconn.execute(f"SELECT {quoted} FROM [{table}];").fetchall()
+            dc.executemany(f"INSERT INTO [{table}] ({quoted}) VALUES ({placeholders});", rows)
+            print(f"Packaged {len(rows):,} rows from {table}")
+
+        for idx_sql in INDEX_STATEMENTS:
+            dc.execute(idx_sql)
+        dc.execute("COMMIT;")
+        dc.execute("PRAGMA journal_mode = DELETE;")
+        dc.execute("VACUUM;")
+    finally:
+        dconn.close()
+        sconn.close()
+
+    try:
+        with open(tmp_db, 'rb') as src_f, gzip.open(tmp_gz, 'wb', compresslevel=6) as dst_f:
+            shutil.copyfileobj(src_f, dst_f, 1024 * 1024)
+        os.replace(tmp_gz, gz_out_path)
+        print(f"Saved compressed SQLite image to {gz_out_path} ({os.path.getsize(gz_out_path):,} bytes)")
+    finally:
+        for p in (tmp_db, tmp_gz):
+            if os.path.exists(p):
+                try:
+                    os.remove(p)
+                except OSError:
+                    pass
+
+
 if __name__ == '__main__':
-    if '--export' in sys.argv:
+    if '--export-db-gz' in sys.argv:
+        export_compressed_db()
+    elif '--export' in sys.argv:
         export_all_seeds()
     else:
         init_db()

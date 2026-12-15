@@ -312,7 +312,8 @@ function initNavigation() {
 async function loadFilterOptions() {
   try {
     const res = await fetch('/api/filter_options');
-    const data = await res.json();
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
 
     // Departments
     const deptSelects = [
@@ -323,7 +324,7 @@ async function loadFilterOptions() {
     deptSelects.forEach(sel => {
       if (!sel) return;
       sel.innerHTML = '<option value="">All Departments</option>';
-      data.departments.forEach(d => {
+      (data.departments || []).forEach(d => {
         const opt = document.createElement('option');
         opt.value = d;
         opt.textContent = d;
@@ -335,7 +336,7 @@ async function loadFilterOptions() {
     const instSelect = document.getElementById('exp-inst');
     if (instSelect) {
       instSelect.innerHTML = '<option value="">All Institutes</option>';
-      data.institutes.forEach(i => {
+      (data.institutes || []).forEach(i => {
         const opt = document.createElement('option');
         opt.value = i;
         opt.textContent = i;
@@ -347,7 +348,7 @@ async function loadFilterOptions() {
     const docSelect = document.getElementById('exp-doctype');
     if (docSelect) {
       docSelect.innerHTML = '<option value="">All Document Types</option>';
-      data.doc_types.forEach(dt => {
+      (data.doc_types || []).forEach(dt => {
         const opt = document.createElement('option');
         opt.value = dt;
         opt.textContent = dt;
@@ -364,6 +365,7 @@ async function loadDashboardData() {
   // 1. KPIs
   try {
     const kpiRes = await fetch('/api/kpis');
+    if (!kpiRes.ok) throw new Error(`HTTP ${kpiRes.status}`);
     const kpis = await kpiRes.json();
     renderKPIs(kpis);
   } catch (err) {
@@ -373,9 +375,12 @@ async function loadDashboardData() {
   // 2. Annual Trends
   try {
     const trendsRes = await fetch('/api/annual_trends');
+    if (!trendsRes.ok) throw new Error(`HTTP ${trendsRes.status}`);
     const trends = await trendsRes.json();
-    renderAnnualCharts(trends);
-    renderAnnualTable(trends);
+    if (Array.isArray(trends)) {
+      renderAnnualCharts(trends);
+      renderAnnualTable(trends);
+    }
   } catch (err) {
     console.error('Error loading annual trends:', err);
   }
@@ -383,10 +388,13 @@ async function loadDashboardData() {
   // 3. Departments
   try {
     const deptRes = await fetch('/api/departments');
+    if (!deptRes.ok) throw new Error(`HTTP ${deptRes.status}`);
     const depts = await deptRes.json();
-    renderDepartmentTable(depts);
-    renderTopDepartmentsChart(depts.slice(0, 10));
-    renderDepartmentRankingChart(depts.slice(0, 15));
+    if (Array.isArray(depts)) {
+      renderDepartmentTable(depts);
+      renderTopDepartmentsChart(depts.slice(0, 10));
+      renderDepartmentRankingChart(depts.slice(0, 15));
+    }
   } catch (err) {
     console.error('Error loading departments:', err);
   }
@@ -394,8 +402,11 @@ async function loadDashboardData() {
   // 4. Institutes
   try {
     const instRes = await fetch('/api/institutes');
+    if (!instRes.ok) throw new Error(`HTTP ${instRes.status}`);
     const insts = await instRes.json();
-    renderInstitutes(insts);
+    if (Array.isArray(insts)) {
+      renderInstitutes(insts);
+    }
   } catch (err) {
     console.error('Error loading institutes:', err);
   }
@@ -403,8 +414,11 @@ async function loadDashboardData() {
   // 5. Document Types & Open Access Evolution
   try {
     const docRes = await fetch('/api/document_types');
+    if (!docRes.ok) throw new Error(`HTTP ${docRes.status}`);
     const docs = await docRes.json();
-    renderDocumentTypes(docs);
+    if (Array.isArray(docs)) {
+      renderDocumentTypes(docs);
+    }
     renderOpenAccessEvolution();
   } catch (err) {
     console.error('Error loading document types:', err);
@@ -916,20 +930,20 @@ async function loadDepartmentProfile() {
 
   try {
     const res = await fetch(`/api/department/${encodeURIComponent(deptName)}`);
-    const data = await res.json();
-    if (data.error) return;
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || data.error || !data.summary) return;
 
     const box = document.getElementById('dept-profile-box');
     box.style.display = 'block';
 
     const s = data.summary;
-    document.getElementById('dept-kpi-parts').textContent = s.publication_participations.toLocaleString();
-    document.getElementById('dept-kpi-frac').textContent = `Fractional: ${s.fractional_publications.toLocaleString()} pubs`;
-    document.getElementById('dept-kpi-cits').textContent = s.total_citations.toLocaleString();
+    document.getElementById('dept-kpi-parts').textContent = (Number(s.publication_participations) || 0).toLocaleString();
+    document.getElementById('dept-kpi-frac').textContent = `Fractional: ${(Number(s.fractional_publications) || 0).toLocaleString()} pubs`;
+    document.getElementById('dept-kpi-cits').textContent = (Number(s.total_citations) || 0).toLocaleString();
     document.getElementById('dept-kpi-avg').textContent = `Avg: ${formatAvgCits(s.avg_citations)} cits/pub`;
-    document.getElementById('dept-kpi-h').textContent = s.h_index;
-    document.getElementById('dept-kpi-collab').textContent = s.interdepartmental_pubs.toLocaleString();
-    document.getElementById('dept-kpi-intl').textContent = `Intl: ${s.international_pubs.toLocaleString()} pubs`;
+    document.getElementById('dept-kpi-h').textContent = s.h_index ?? 0;
+    document.getElementById('dept-kpi-collab').textContent = (Number(s.interdepartmental_pubs) || 0).toLocaleString();
+    document.getElementById('dept-kpi-intl').textContent = `Intl: ${(Number(s.international_pubs) || 0).toLocaleString()} pubs`;
   } catch (err) {
     console.error('Error loading dept profile:', err);
   }
@@ -2240,8 +2254,10 @@ function closeResearcherModal() {
 }
 
 // Data Explorer Pagination & Query
+let totalExplorerPages = 1;
+
 async function loadExplorerPublications(page = 1) {
-  currentExplorerPage = page;
+  currentExplorerPage = Math.max(1, Number(page) || 1);
   const search = document.getElementById('exp-search')?.value || '';
   const dept = document.getElementById('exp-dept')?.value || '';
   const inst = document.getElementById('exp-inst')?.value || '';
@@ -2249,7 +2265,7 @@ async function loadExplorerPublications(page = 1) {
   const minCit = document.getElementById('exp-min-cit')?.value || 0;
   const dup = document.getElementById('exp-dup')?.value || 'unique';
 
-  const queryParams = `page=${page}&limit=20&search=${encodeURIComponent(search)}&department=${encodeURIComponent(dept)}&institute=${encodeURIComponent(inst)}&doc_type=${encodeURIComponent(docType)}&min_citations=${minCit}&dup_filter=${dup}`;
+  const queryParams = `page=${currentExplorerPage}&limit=20&search=${encodeURIComponent(search)}&department=${encodeURIComponent(dept)}&institute=${encodeURIComponent(inst)}&doc_type=${encodeURIComponent(docType)}&min_citations=${minCit}&dup_filter=${dup}`;
 
   // Update export button href
   const expBtn = document.getElementById('btn-export-csv');
@@ -2257,35 +2273,50 @@ async function loadExplorerPublications(page = 1) {
 
   try {
     const res = await fetch(`/api/publications?${queryParams}`);
-    const data = await res.json();
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
 
-    document.getElementById('exp-result-count').textContent = `Matching Records: ${data.total.toLocaleString()} publications`;
+    const total = Number(data.total) || 0;
+    const limit = Number(data.limit) || 20;
+    totalExplorerPages = Math.max(1, Math.ceil(total / limit));
+
+    const countEl = document.getElementById('exp-result-count');
+    if (countEl) countEl.textContent = `Matching Records: ${total.toLocaleString()} publications`;
 
     const tbody = document.querySelector('#table-explorer tbody');
     if (!tbody) return;
     tbody.innerHTML = '';
 
-    data.publications.forEach(p => {
-      const tr = document.createElement('tr');
-      const doiLink = p.DOI ? `<a href="https://doi.org/${p.DOI}" target="_blank" style="color: #172B4D;">${p.DOI}</a>` : '-';
-      tr.innerHTML = `
-        <td><code>${p.Original_Record_ID}</code></td>
-        <td><strong>${p.Title}</strong></td>
-        <td style="max-width: 180px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" title="${p.Authors}">${p.Authors}</td>
-        <td><em>${p.Journal || '-'}</em></td>
-        <td>${p.Year}</td>
-        <td><strong style="color: #D97732;">${p.Citations.toLocaleString()}</strong></td>
-        <td><small>${p.Departments || '-'}</small></td>
-        <td><span class="badge badge-maroon">${p.Document_Type}</span></td>
-        <td>${doiLink}</td>
-      `;
-      tbody.appendChild(tr);
-    });
+    const publications = Array.isArray(data.publications) ? data.publications : [];
+    if (publications.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="9" style="text-align: center; padding: 20px; color: var(--bhu-text-muted);">No publications match the selected filters.</td></tr>';
+    } else {
+      publications.forEach(p => {
+        const tr = document.createElement('tr');
+        const doiLink = p.DOI
+          ? `<a href="https://doi.org/${encodeURIComponent(p.DOI)}" target="_blank" rel="noopener noreferrer" style="color: #172B4D;">${escapeHtml(p.DOI)}</a>`
+          : '-';
+        tr.innerHTML = `
+          <td><code>${escapeHtml(p.Original_Record_ID)}</code></td>
+          <td><strong>${escapeHtml(p.Title || '-')}</strong></td>
+          <td style="max-width: 180px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" title="${escapeHtml(p.Authors || '')}">${escapeHtml(p.Authors || '-')}</td>
+          <td><em>${escapeHtml(p.Journal || '-')}</em></td>
+          <td>${escapeHtml(p.Year ?? '-')}</td>
+          <td><strong style="color: #D97732;">${(Number(p.Citations) || 0).toLocaleString()}</strong></td>
+          <td><small>${escapeHtml(p.Departments || '-')}</small></td>
+          <td><span class="badge badge-maroon">${escapeHtml(p.Document_Type || '-')}</span></td>
+          <td>${doiLink}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
 
-    const totalPages = Math.ceil(data.total / data.limit);
-    document.getElementById('exp-page-info').textContent = `Showing page ${page} of ${totalPages.toLocaleString()} (${data.total.toLocaleString()} total records)`;
-    document.getElementById('exp-prev-btn').disabled = (page <= 1);
-    document.getElementById('exp-next-btn').disabled = (page >= totalPages);
+    const pageInfoEl = document.getElementById('exp-page-info');
+    if (pageInfoEl) pageInfoEl.textContent = `Showing page ${currentExplorerPage} of ${totalExplorerPages.toLocaleString()} (${total.toLocaleString()} total records)`;
+    const prevBtn = document.getElementById('exp-prev-btn');
+    if (prevBtn) prevBtn.disabled = (currentExplorerPage <= 1);
+    const nextBtn = document.getElementById('exp-next-btn');
+    if (nextBtn) nextBtn.disabled = (currentExplorerPage >= totalExplorerPages);
   } catch (err) {
     console.error('Error loading explorer publications:', err);
   }
@@ -2296,7 +2327,7 @@ function prevExplorerPage() {
 }
 
 function nextExplorerPage() {
-  loadExplorerPublications(currentExplorerPage + 1);
+  if (currentExplorerPage < totalExplorerPages) loadExplorerPublications(currentExplorerPage + 1);
 }
 
 // ==========================================
@@ -2537,31 +2568,37 @@ function renderCountryTablePage() {
   const startIdx = (currentCountryPage - 1) * COUNTRY_PAGE_SIZE;
   const pageRows = countryTableRows.slice(startIdx, startIdx + COUNTRY_PAGE_SIZE);
 
-  pageRows.forEach(c => {
-    const tr = document.createElement('tr');
-    const pubs = c.collaborative_publications ?? c.publications ?? 0;
-    const cits = c.total_citations ?? c.citations ?? 0;
-    const avgCits = c.average_citations ?? c.avg_citations ?? (pubs > 0 ? (cits / pubs) : 0);
-    const pct = c.percentage_contribution ?? c.pct_share ?? 0;
-    const instCount = c.distinct_institutions ?? c.institutions_count ?? 1;
-    const code = c.code || c.iso3 || '-';
-    tr.innerHTML = `
-      <td><strong>${c.country}</strong></td>
-      <td><code>${code}</code></td>
-      <td><span class="badge badge-blue">${c.region || 'Other'}</span></td>
-      <td><strong style="color: #D97732;">${Number(pubs).toLocaleString()}</strong></td>
-      <td>${Number(pct).toFixed(2)}%</td>
-      <td><strong>${Number(cits).toLocaleString()}</strong></td>
-      <td>${Number(avgCits).toFixed(2)}</td>
-      <td>${Number(instCount).toLocaleString()}</td>
-      <td>${c.first_year || '-'}</td>
-      <td>${c.latest_year || '-'}</td>
-      <td>
-        <button class="btn btn-outline" style="padding: 3px 8px; font-size: 11px;" onclick="openCollabPublicationsModal('country', '${c.country.replace(/'/g, "\\'")}')">View Pubs</button>
-      </td>
-    `;
-    tbody.appendChild(tr);
-  });
+  if (pageRows.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="11" style="text-align: center; padding: 20px; color: var(--bhu-text-muted);">No collaborating countries match the selected filters.</td></tr>';
+  } else {
+    pageRows.forEach(c => {
+      const tr = document.createElement('tr');
+      const pubs = c.collaborative_publications ?? c.publications ?? 0;
+      const cits = c.total_citations ?? c.citations ?? 0;
+      const avgCits = c.average_citations ?? c.avg_citations ?? (pubs > 0 ? (cits / pubs) : 0);
+      const pct = c.percentage_contribution ?? c.pct_share ?? 0;
+      const instCount = c.distinct_institutions ?? c.institutions_count ?? 1;
+      const code = c.code || c.iso3 || '-';
+      tr.innerHTML = `
+        <td><strong>${escapeHtml(c.country)}</strong></td>
+        <td><code>${escapeHtml(code)}</code></td>
+        <td><span class="badge badge-blue">${escapeHtml(c.region || 'Other')}</span></td>
+        <td><strong style="color: #D97732;">${Number(pubs).toLocaleString()}</strong></td>
+        <td>${Number(pct).toFixed(2)}%</td>
+        <td><strong>${Number(cits).toLocaleString()}</strong></td>
+        <td>${Number(avgCits).toFixed(2)}</td>
+        <td>${Number(instCount).toLocaleString()}</td>
+        <td>${escapeHtml(c.first_year || '-')}</td>
+        <td>${escapeHtml(c.latest_year || '-')}</td>
+        <td>
+          <button type="button" class="btn btn-outline" style="padding: 3px 8px; font-size: 11px;">View Pubs</button>
+        </td>
+      `;
+      const btn = tr.querySelector('button');
+      if (btn) btn.addEventListener('click', () => openCollabPublicationsModal('country', c.country));
+      tbody.appendChild(tr);
+    });
+  }
 
   renderTablePagination({
     infoId: 'intl-page-info',
@@ -2666,34 +2703,43 @@ function fitIntlNetwork() {
 // ==========================================
 let indNetworkInstance = null;
 let currentIndianPage = 1;
+let totalIndianPages = 1;
 
 async function loadIndianCollaborationData() {
   try {
     // 1. Indian Summary KPIs
     const sumRes = await fetch('/api/indian/summary');
-    const summary = await sumRes.json();
-    if (summary) {
-      const instEl = document.getElementById('ind-total-inst');
-      if (instEl) instEl.textContent = Number(summary.total_institutions || summary.total_collaborating_institutions || 8003).toLocaleString();
-      const pubEl = document.getElementById('ind-total-pubs');
-      if (pubEl) pubEl.textContent = Number(summary.total_indian_collaborative_publications || summary.total_collaborative_publications || 18140).toLocaleString();
+    if (sumRes.ok) {
+      const summary = await sumRes.json();
+      if (summary) {
+        const instEl = document.getElementById('ind-total-inst');
+        if (instEl) instEl.textContent = Number(summary.total_institutions || summary.total_collaborating_institutions || 8003).toLocaleString();
+        const pubEl = document.getElementById('ind-total-pubs');
+        if (pubEl) pubEl.textContent = Number(summary.total_indian_collaborative_publications || summary.total_collaborative_publications || 18140).toLocaleString();
+      }
     }
 
     // 2. Types & Sectors
     const typeRes = await fetch('/api/indian/types');
-    const types = await typeRes.json();
-    renderIndianTypesChart(types);
+    if (typeRes.ok) {
+      const types = await typeRes.json();
+      renderIndianTypesChart(types);
+    }
 
     // 3. States
     const stateRes = await fetch('/api/indian/states');
-    const states = await stateRes.json();
-    renderIndianStatesChart(states.slice(0, 10));
-    populateIndianStateDropdown(states);
+    if (stateRes.ok) {
+      const states = await stateRes.json();
+      renderIndianStatesChart(states.slice(0, 10));
+      populateIndianStateDropdown(states);
+    }
 
     // 4. Top 20 Universities Chart with count labels
     const instRes = await fetch('/api/indian/institutions?limit=20');
-    const instData = await instRes.json();
-    renderTopIndianInstitutionsChart(instData.institutions);
+    if (instRes.ok) {
+      const instData = await instRes.json();
+      renderTopIndianInstitutionsChart(instData.institutions || []);
+    }
 
     // 5. Paginated Directory
     filterIndianTable(1);
@@ -2859,61 +2905,75 @@ function renderTopIndianInstitutionsChart(institutions) {
 }
 
 async function filterIndianTable(page = 1) {
-  currentIndianPage = page;
+  currentIndianPage = Math.max(1, Number(page) || 1);
   const search = document.getElementById('ind-search')?.value || '';
   const type = document.getElementById('ind-type-filter')?.value || '';
   const state = document.getElementById('ind-state-filter')?.value || '';
   const sort = document.getElementById('ind-sort')?.value || 'publications';
 
-  const queryParams = `page=${page}&limit=10&search=${encodeURIComponent(search)}&type=${encodeURIComponent(type)}&state=${encodeURIComponent(state)}&sort_by=${encodeURIComponent(sort)}`;
+  const queryParams = `page=${currentIndianPage}&limit=10&search=${encodeURIComponent(search)}&type=${encodeURIComponent(type)}&state=${encodeURIComponent(state)}&sort_by=${encodeURIComponent(sort)}`;
 
+  const tbody = document.querySelector('#table-ind-institutions tbody');
   try {
     const res = await fetch(`/api/indian/institutions?${queryParams}`);
-    const data = await res.json();
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
 
-    const tbody = document.querySelector('#table-ind-institutions tbody');
     if (!tbody) return;
     tbody.innerHTML = '';
 
     const instList = data?.institutions || (Array.isArray(data) ? data : []);
-    instList.forEach(inst => {
-      const tr = document.createElement('tr');
-      const itype = inst.institution_type || 'Other';
-      const badgeClass = itype.includes('IIT') ? 'badge-gold' :
-        itype.includes('Medical') || itype.includes('AIIMS') ? 'badge-maroon' :
-          itype.includes('CSIR') ? 'badge-green' : 'badge-blue';
-      const pubs = inst.collaborative_publications ?? inst.publications ?? 0;
-      const cits = inst.total_citations ?? inst.citations ?? 0;
-      const avgCits = inst.average_citations ?? inst.avg_citations ?? (pubs > 0 ? (cits / pubs) : 0);
-      tr.innerHTML = `
-        <td><strong>${inst.institution_name}</strong></td>
-        <td><span class="badge ${badgeClass}">${itype}</span></td>
-        <td>${inst.state || '-'}</td>
-        <td>${inst.city || '-'}</td>
-        <td><strong style="color: #D97732;">${Number(pubs).toLocaleString()}</strong></td>
-        <td><strong>${Number(cits).toLocaleString()}</strong></td>
-        <td>${Number(avgCits).toFixed(2)}</td>
-        <td>${inst.first_year || '-'}</td>
-        <td>${inst.latest_year || '-'}</td>
-        <td>
-          <button class="btn btn-outline" style="padding: 3px 8px; font-size: 11px;" onclick="openCollabPublicationsModal('institution', '${inst.institution_name.replace(/'/g, "\\'")}')">View Pubs</button>
-        </td>
-      `;
-      tbody.appendChild(tr);
-    });
+    const total = Number(data.total) || 0;
+    const limit = Number(data.limit) || 10;
+    totalIndianPages = Math.max(1, Math.ceil(total / limit));
+
+    if (instList.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="10" style="text-align: center; padding: 20px; color: var(--bhu-text-muted);">No collaborating Indian institutions match the selected filters.</td></tr>';
+    } else {
+      instList.forEach(inst => {
+        const tr = document.createElement('tr');
+        const itype = inst.institution_type || 'Other';
+        const badgeClass = itype.includes('IIT') ? 'badge-gold' :
+          itype.includes('Medical') || itype.includes('AIIMS') ? 'badge-maroon' :
+            itype.includes('CSIR') ? 'badge-green' : 'badge-blue';
+        const pubs = inst.collaborative_publications ?? inst.publications ?? 0;
+        const cits = inst.total_citations ?? inst.citations ?? 0;
+        const avgCits = inst.average_citations ?? inst.avg_citations ?? (pubs > 0 ? (cits / pubs) : 0);
+        tr.innerHTML = `
+          <td><strong>${escapeHtml(inst.institution_name)}</strong></td>
+          <td><span class="badge ${badgeClass}">${escapeHtml(itype)}</span></td>
+          <td>${escapeHtml(inst.state || '-')}</td>
+          <td>${escapeHtml(inst.city || '-')}</td>
+          <td><strong style="color: #D97732;">${Number(pubs).toLocaleString()}</strong></td>
+          <td><strong>${Number(cits).toLocaleString()}</strong></td>
+          <td>${Number(avgCits).toFixed(2)}</td>
+          <td>${escapeHtml(inst.first_year || '-')}</td>
+          <td>${escapeHtml(inst.latest_year || '-')}</td>
+          <td>
+            <button type="button" class="btn btn-outline" style="padding: 3px 8px; font-size: 11px;">View Pubs</button>
+          </td>
+        `;
+        const btn = tr.querySelector('button');
+        if (btn) btn.addEventListener('click', () => openCollabPublicationsModal('institution', inst.institution_name));
+        tbody.appendChild(tr);
+      });
+    }
 
     renderTablePagination({
       infoId: 'ind-page-info',
       numbersId: 'ind-page-numbers',
       prevBtnId: 'ind-prev-btn',
       nextBtnId: 'ind-next-btn',
-      page,
-      total: data.total || 0,
-      limit: data.limit || 10,
+      page: currentIndianPage,
+      total,
+      limit,
       onPageChange: filterIndianTable
     });
   } catch (err) {
     console.error('Error loading Indian institutions table:', err);
+    if (tbody) {
+      tbody.innerHTML = `<tr><td colspan="10" style="text-align: center; padding: 20px; color: #b91c1c;">Unable to load Indian institutions (${escapeHtml(err.message || 'Network error')}). <button type="button" class="btn btn-outline" style="margin-left: 8px; padding: 3px 10px; font-size: 12px;" onclick="filterIndianTable(${currentIndianPage})">Retry</button></td></tr>`;
+    }
   }
 }
 
@@ -2922,7 +2982,7 @@ function prevIndianPage() {
 }
 
 function nextIndianPage() {
-  filterIndianTable(currentIndianPage + 1);
+  if (currentIndianPage < totalIndianPages) filterIndianTable(currentIndianPage + 1);
 }
 
 function resetIndianFilters() {
@@ -3012,29 +3072,33 @@ async function openCollabPublicationsModal(type, targetName) {
       `/api/indian/publications?institution=${encodeURIComponent(targetName)}&limit=50`;
 
     const res = await fetch(endpoint);
-    const data = await res.json();
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
 
-    document.getElementById('modal-collab-count').textContent = Number(data.total).toLocaleString();
+    const publications = Array.isArray(data.publications) ? data.publications : [];
+    document.getElementById('modal-collab-count').textContent = (Number(data.total) || 0).toLocaleString();
     let totalCits = 0;
-    data.publications.forEach(p => { totalCits += (p.Citations || 0); });
+    publications.forEach(p => { totalCits += (Number(p.Citations) || 0); });
     document.getElementById('modal-collab-citations').textContent = Number(totalCits).toLocaleString();
 
     if (tbody) {
       tbody.innerHTML = '';
-      if (data.publications.length === 0) {
+      if (publications.length === 0) {
         tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;">No publications found.</td></tr>';
         return;
       }
 
-      data.publications.forEach(pub => {
+      publications.forEach(pub => {
         const tr = document.createElement('tr');
-        const doiLink = pub.DOI ? `<a href="https://doi.org/${pub.DOI}" target="_blank" style="color: #172B4D;">DOI</a>` : '-';
+        const doiLink = pub.DOI
+          ? `<a href="https://doi.org/${encodeURIComponent(pub.DOI)}" target="_blank" rel="noopener noreferrer" style="color: #172B4D;">DOI</a>`
+          : '-';
         tr.innerHTML = `
-          <td>${pub.Year}</td>
-          <td><strong style="color: #D97732;">${Number(pub.Citations).toLocaleString()}</strong></td>
-          <td><strong>${pub.Title}</strong></td>
-          <td style="max-width: 180px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" title="${pub.Authors || ''}">${pub.Authors || '-'}</td>
-          <td><em>${pub.Journal || '-'}</em></td>
+          <td>${escapeHtml(pub.Year ?? '-')}</td>
+          <td><strong style="color: #D97732;">${(Number(pub.Citations) || 0).toLocaleString()}</strong></td>
+          <td><strong>${escapeHtml(pub.Title || '-')}</strong></td>
+          <td style="max-width: 180px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" title="${escapeHtml(pub.Authors || '')}">${escapeHtml(pub.Authors || '-')}</td>
+          <td><em>${escapeHtml(pub.Journal || '-')}</em></td>
           <td>${doiLink}</td>
         `;
         tbody.appendChild(tr);
@@ -3042,6 +3106,10 @@ async function openCollabPublicationsModal(type, targetName) {
     }
   } catch (err) {
     console.error('Error opening collaboration publications modal:', err);
+    const tbody = document.querySelector('#modal-collab-table tbody');
+    if (tbody) {
+      tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:#b91c1c;">Unable to load collaborative publications (${escapeHtml(err.message || 'Network error')}).</td></tr>`;
+    }
   }
 }
 
