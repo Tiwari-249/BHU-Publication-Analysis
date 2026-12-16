@@ -11,6 +11,15 @@
         ],
         "createdAt": "2026-12-16T07:36:06.546Z",
         "reason": "Pre-existing table-responsive wrappers inside chart-card containers preserved outside header/nav task scope"
+      },
+      {
+        "rule": "buried-raster",
+        "value": "*",
+        "files": [
+          "app/templates/index.html"
+        ],
+        "createdAt": "2026-12-16T10:48:14.828Z",
+        "reason": "Intentional BHU campus line-art chart watermark at 0.10 opacity per user specification"
       }
     ]
   }
