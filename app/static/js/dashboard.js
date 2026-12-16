@@ -55,13 +55,13 @@ document.addEventListener('DOMContentLoaded', () => {
   // Global Chart.js 
   if (window.Chart) {
     Chart.defaults.font.family = "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
-    Chart.defaults.color = '#687385';
-    Chart.defaults.plugins.tooltip.backgroundColor = '#172B4D';
-    Chart.defaults.plugins.tooltip.titleColor = '#ffffff';
-    Chart.defaults.plugins.tooltip.bodyColor = '#F4E5D8';
+    Chart.defaults.color = '#65717D';
+    Chart.defaults.plugins.tooltip.backgroundColor = '#173F60';
+    Chart.defaults.plugins.tooltip.titleColor = '#FFFFFF';
+    Chart.defaults.plugins.tooltip.bodyColor = '#E7C65B';
     Chart.defaults.plugins.tooltip.padding = 10;
     Chart.defaults.plugins.tooltip.cornerRadius = 8;
-    Chart.defaults.plugins.tooltip.borderColor = '#263F68';
+    Chart.defaults.plugins.tooltip.borderColor = '#194C70';
     Chart.defaults.plugins.tooltip.borderWidth = 1;
 
     // Safe, native Chart.js animations (respecting reduced-motion)
@@ -249,11 +249,12 @@ function initNavigation() {
 
   navItems.forEach(item => {
     item.addEventListener('click', () => {
-      navItems.forEach(n => n.classList.remove('active'));
+      const targetPaneId = item.getAttribute('data-pane');
+      navItems.forEach(n => {
+        n.classList.toggle('active', n.getAttribute('data-pane') === targetPaneId);
+      });
       panes.forEach(p => p.classList.remove('active'));
 
-      item.classList.add('active');
-      const targetPaneId = item.getAttribute('data-pane');
       const targetPane = document.getElementById(targetPaneId);
       if (targetPane) targetPane.classList.add('active');
 
@@ -493,12 +494,12 @@ function renderAnnualCharts(trends) {
             type: 'bar',
             label: 'Annual Publications',
             data: pubs,
-            backgroundColor: '#D97732',
-            borderColor: '#D97732',
+            backgroundColor: '#194C70',
+            borderColor: '#194C70',
             borderWidth: 1,
             borderRadius: 3,
-            hoverBackgroundColor: '#D97732',
-            hoverBorderColor: '#D97732',
+            hoverBackgroundColor: '#173F60',
+            hoverBorderColor: '#173F60',
             yAxisID: 'y1',
             order: 2
           },
@@ -506,13 +507,13 @@ function renderAnnualCharts(trends) {
             type: 'line',
             label: 'Annual Citations',
             data: cits,
-            borderColor: '#7832d9ff',
-            backgroundColor: 'rgba(217, 119, 50, 0.08)',
+            borderColor: '#C9A227',
+            backgroundColor: 'rgba(231, 198, 91, 0.16)',
             borderWidth: 2.5,
             pointRadius: 3.5,
             pointHoverRadius: 6,
-            pointBackgroundColor: '#7832d9ff',
-            pointBorderColor: '#FFFFFF',
+            pointBackgroundColor: '#E7C65B',
+            pointBorderColor: '#173F60',
             pointBorderWidth: 1.5,
             fill: false,
             tension: 0.3,
@@ -564,7 +565,7 @@ function renderAnnualCharts(trends) {
               display: true,
               text: 'Publication Year (2000–2027)',
               font: { family: "'Inter', sans-serif", size: 12, weight: 600 },
-              color: '#172B4D'
+              color: '#194C70'
             },
             ticks: {
               autoSkip: true,
@@ -572,7 +573,7 @@ function renderAnnualCharts(trends) {
               maxRotation: 45,
               minRotation: 0,
               font: { family: "'Inter', sans-serif", size: 10 },
-              color: '#687385'
+              color: '#65717D'
             }
           },
           y: {
@@ -584,14 +585,14 @@ function renderAnnualCharts(trends) {
               display: true,
               text: 'Annual Citations',
               font: { family: "'Inter', sans-serif", size: 12, weight: 600 },
-              color: '#7832d9ff'
+              color: '#9B7A14'
             },
             grid: {
-              color: '#E2E6EC'
+              color: '#DCE3EB'
             },
             ticks: {
               font: { family: "'Inter', sans-serif", size: 11 },
-              color: '#7832d9ff',
+              color: '#8D6E10',
               callback: (val) => Number(val).toLocaleString()
             }
           },
@@ -604,14 +605,14 @@ function renderAnnualCharts(trends) {
               display: true,
               text: 'Annual Publications',
               font: { family: "'Inter', sans-serif", size: 12, weight: 600 },
-              color: '#D97732'
+              color: '#194C70'
             },
             grid: {
               drawOnChartArea: false
             },
             ticks: {
               font: { family: "'Inter', sans-serif", size: 11 },
-              color: '#D97732',
+              color: '#194C70',
               callback: (val) => Number(val).toLocaleString()
             }
           }
@@ -754,16 +755,16 @@ function renderTopDepartmentsChart(topDepts) {
   if (!ctx || !window.Chart) return;
 
   const topDeptColors = [
-    '#172B4D', // Deep Navy
-    '#1565C0', // Royal Blue
-    '#00897B', // Teal
-    '#2E7D32', // Forest Green
-    '#D97732', // BHU Saffron Orange
-    '#F57C00', // Warm Amber
-    '#6A1B9A', // Deep Plum
-    '#C62828', // Crimson
-    '#37474F', // Slate Blue-Grey
-    '#8D6E63'  // Muted Bronze
+    '#194C70', // Primary Navy
+    '#173F60', // Dark Navy
+    '#25608A', // Medium Navy
+    '#3476A3', // Slate Blue
+    '#E7C65B', // BHU Golden Yellow
+    '#C8A63C', // Deep Gold
+    '#4A8BB6', // Steel Blue
+    '#66A0C7', // Light Steel Blue
+    '#2E5A78', // Deep Slate
+    '#7D97AC'  // Muted Slate
   ];
 
   new Chart(ctx, {
@@ -802,9 +803,9 @@ function renderDepartmentRankingChart(topDepts) {
   if (!ctx || !window.Chart) return;
 
   const colors = [
-    '#7d1363ff', '#2567d0ff', '#D97732', '#8fc740ff', '#E59866',
-    '#1A3258', '#683380ff', '#f4f40dff', '#5D82C1', '#F4E5D8',
-    '#1E7E4B', '#687385', '#2E9E62', '#8A96A6', '#52627A'
+    '#194C70', '#173F60', '#25608A', '#3476A3', '#E7C65B',
+    '#C8A63C', '#4A8BB6', '#66A0C7', '#2E5A78', '#7D97AC',
+    '#1E5B85', '#9AB4CA', '#B5932C', '#3C6E91', '#5D8AA8'
   ];
 
   new Chart(ctx, {
@@ -975,7 +976,7 @@ function renderDocumentTypes(docs) {
         labels: docs.slice(0, 6).map(d => d.doc_type || 'Other'),
         datasets: [{
           data: docs.slice(0, 6).map(d => d.total_pubs),
-          backgroundColor: ['#dc74d5ff', '#2b4149ff', '#D97732', '#406BC7', '#e74242ff', '#1E7E4B']
+          backgroundColor: ['#194C70', '#E7C65B', '#2B6A94', '#173F60', '#5A90B5', '#C8A63C']
         }]
       },
       options: {
@@ -1019,8 +1020,8 @@ function renderOpenAccessEvolution() {
           type: 'line',
           label: 'Open Access Share (%)',
           data: oaData.map(d => d.pct),
-          borderColor: '#D97732',
-          backgroundColor: '#D97732',
+          borderColor: '#C9A227',
+          backgroundColor: '#E7C65B',
           yAxisID: 'y1',
           tension: 0.2,
           pointRadius: 3
@@ -1029,7 +1030,7 @@ function renderOpenAccessEvolution() {
           type: 'bar',
           label: 'Open Access Publications',
           data: oaData.map(d => d.oa),
-          backgroundColor: '#406BC7',
+          backgroundColor: '#194C70',
           borderRadius: 4,
           yAxisID: 'y'
         }
@@ -2302,7 +2303,7 @@ async function loadExplorerPublications(page = 1) {
           <td style="max-width: 180px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" title="${escapeHtml(p.Authors || '')}">${escapeHtml(p.Authors || '-')}</td>
           <td><em>${escapeHtml(p.Journal || '-')}</em></td>
           <td>${escapeHtml(p.Year ?? '-')}</td>
-          <td><strong style="color: #D97732;">${(Number(p.Citations) || 0).toLocaleString()}</strong></td>
+          <td><strong style="color: #194C70;">${(Number(p.Citations) || 0).toLocaleString()}</strong></td>
           <td><small>${escapeHtml(p.Departments || '-')}</small></td>
           <td><span class="badge badge-maroon">${escapeHtml(p.Document_Type || '-')}</span></td>
           <td>${doiLink}</td>
@@ -2384,12 +2385,12 @@ function renderInternationalRegions(regions) {
         datasets: [{
           data: regions.map(r => r.collaborative_publications || r.publications),
           backgroundColor: [
-            '#1565C0', // Asia – deep blue
-            '#00897B', // Europe – teal
-            '#F9A825', // North America – amber
-            '#2E7D32', // South America – green
-            '#E64A19', // Africa – deep orange
-            '#6A1B9A'  // Oceania – purple
+            '#194C70', // Primary Navy
+            '#2B6A94', // Slate Navy
+            '#E7C65B', // Golden Yellow
+            '#173F60', // Dark Navy
+            '#5A90B5', // Muted Blue
+            '#C8A63C'  // Deep Gold
           ],
           borderWidth: 2,
           borderColor: '#ffffff'
@@ -2422,13 +2423,13 @@ function renderInternationalRegions(regions) {
           {
             label: 'Total Citations',
             data: regions.map(r => r.total_citations || r.citations),
-            backgroundColor: '#00897B',  // rich teal for Total Citations
+            backgroundColor: '#194C70',
             yAxisID: 'y'
           },
           {
             label: 'Avg Citations / Pub',
             data: regions.map(r => r.average_citations || r.avg_citations),
-            backgroundColor: '#F57C00',  // warm amber for Avg Citations
+            backgroundColor: '#E7C65B',
             yAxisID: 'y1'
           }
         ]
@@ -2471,11 +2472,11 @@ function renderInternationalTopCharts(countries) {
           label: 'Collaborative Publications',
           data: topPubs.map(c => c.collaborative_publications || c.publications),
           backgroundColor: topPubs.map((_, idx) => {
-            // Gradient from deep navy (#172B4D) to medium blue (#4FC3F7) across 15 steps
+            // Gradient from dark navy (#173F60) to slate navy (#5A90B5) across 15 steps
             const ratio = idx / Math.max(topPubs.length - 1, 1);
-            const r = Math.round(23 + (79 - 23) * ratio);
-            const g = Math.round(43 + (195 - 43) * ratio);
-            const b = Math.round(77 + (247 - 77) * ratio);
+            const r = Math.round(23 + (90 - 23) * ratio);
+            const g = Math.round(63 + (144 - 63) * ratio);
+            const b = Math.round(96 + (181 - 96) * ratio);
             return `rgb(${r},${g},${b})`;
           }),
           borderRadius: 4
@@ -2487,13 +2488,13 @@ function renderInternationalTopCharts(countries) {
         maintainAspectRatio: false,
         plugins: {
           legend: { display: false },
-          countLabelsPlugin: { color: '#172B4D' }
+          countLabelsPlugin: { color: '#194C70' }
         },
         scales: {
           x: {
             grace: '15%',
             title: { display: true, text: 'Publications' },
-            grid: { color: '#E2E6EC' }
+            grid: { color: '#DCE3EB' }
           }
         }
       },
@@ -2514,11 +2515,11 @@ function renderInternationalTopCharts(countries) {
           label: 'Total Citations',
           data: topCits.map(c => c.total_citations || c.citations),
           backgroundColor: topCits.map((_, idx) => {
-            // Gradient from deep orange (#BF360C) to warm amber (#FFD54F) across 15 steps
+            // Gradient from deep gold (#9E7D1D) to BHU golden yellow (#E7C65B) across 15 steps
             const ratio = idx / Math.max(topCits.length - 1, 1);
-            const r = Math.round(191 + (255 - 191) * ratio);
-            const g = Math.round(54 + (213 - 54) * ratio);
-            const b = Math.round(12 + (79 - 12) * ratio);
+            const r = Math.round(158 + (231 - 158) * ratio);
+            const g = Math.round(125 + (198 - 125) * ratio);
+            const b = Math.round(29 + (91 - 29) * ratio);
             return `rgb(${r},${g},${b})`;
           }),
           borderRadius: 4
@@ -2535,7 +2536,7 @@ function renderInternationalTopCharts(countries) {
           x: {
             grace: '10%',
             title: { display: true, text: 'Citations' },
-            grid: { color: '#E2E6EC' }
+            grid: { color: '#DCE3EB' }
           }
         }
       }
@@ -2583,7 +2584,7 @@ function renderCountryTablePage() {
         <td><strong>${escapeHtml(c.country)}</strong></td>
         <td><code>${escapeHtml(code)}</code></td>
         <td><span class="badge badge-blue">${escapeHtml(c.region || 'Other')}</span></td>
-        <td><strong style="color: #D97732;">${Number(pubs).toLocaleString()}</strong></td>
+        <td><strong style="color: #194C70;">${Number(pubs).toLocaleString()}</strong></td>
         <td>${Number(pct).toFixed(2)}%</td>
         <td><strong>${Number(cits).toLocaleString()}</strong></td>
         <td>${Number(avgCits).toFixed(2)}</td>
@@ -2763,15 +2764,15 @@ function renderIndianTypesChart(types) {
       datasets: [{
         data: types.map(t => t.collaborative_publications || t.publications || t.count),
         backgroundColor: [
-          '#D97732', // University – deep navy
-          '#1565C0', // IIT – strong blue
-          '#00897B', // CSIR – teal
-          '#d932c3ff', // AIIMS/Medical – BHU orange
-          '#4d6c05ff', // Agriculture – green
-          '#6A1B9A', // Other Govt – purple
-          '#AD1457', // Private – dark pink
-          '#E64A19', // Research Institute – deep orange
-          '#37474F'  // Other – blue-grey
+          '#194C70', // University – primary navy
+          '#2B6A94', // IIT – slate blue
+          '#E7C65B', // CSIR – golden yellow
+          '#173F60', // AIIMS/Medical – dark navy
+          '#4A8BB6', // Agriculture – medium steel blue
+          '#C8A63C', // Other Govt – deep gold
+          '#66A0C7', // Private – soft blue
+          '#9E7D1D', // Research Institute – antique gold
+          '#65717D'  // Other – muted slate
         ],
         borderWidth: 2,
         borderColor: '#ffffff'
@@ -2798,16 +2799,8 @@ function renderIndianStatesChart(states) {
 
   // 10-colour palette — geographically inspired, clearly distinct
   const STATE_COLORS = [
-    '#172B4D', // 1 – deep navy
-    '#1565C0', // 2 – strong blue
-    '#00897B', // 3 – teal
-    '#2E7D32', // 4 – green
-    '#F9A825', // 5 – amber
-    '#E64A19', // 6 – deep orange
-    '#AD1457', // 7 – dark pink
-    '#6A1B9A', // 8 – purple
-    '#D97732', // 9 – BHU orange
-    '#37474F', // 10 – blue-grey
+    '#194C70', '#173F60', '#25608A', '#3476A3', '#E7C65B',
+    '#C8A63C', '#4A8BB6', '#66A0C7', '#2E5A78', '#7D97AC',
   ];
 
   if (charts['ind-states']) charts['ind-states'].destroy();
@@ -2857,10 +2850,10 @@ function renderTopIndianInstitutionsChart(institutions) {
 
   // 20-colour palette — distinct, professional, BHU-complementary
   const TOP20_COLORS = [
-    '#172B4D', '#1565C0', '#1976D2', '#0288D1', '#00897B',
-    '#2E7D32', '#558B2F', '#F9A825', '#F57C00', '#E64A19',
-    '#C62828', '#AD1457', '#6A1B9A', '#4527A0', '#283593',
-    '#00695C', '#37474F', '#4E342E', '#D97732', '#8D6E63'
+    '#194C70', '#173F60', '#225982', '#2B6A94', '#3476A3',
+    '#4383AF', '#5491BA', '#67A0C6', '#7BAECF', '#92BCD8',
+    '#E7C65B', '#DABA4D', '#C8A63C', '#B6942F', '#9E7D1D',
+    '#2E5A78', '#3F6F91', '#537E9C', '#65717D', '#7D97AC'
   ];
 
   if (charts['ind-top-institutions']) charts['ind-top-institutions'].destroy();
@@ -2944,7 +2937,7 @@ async function filterIndianTable(page = 1) {
           <td><span class="badge ${badgeClass}">${escapeHtml(itype)}</span></td>
           <td>${escapeHtml(inst.state || '-')}</td>
           <td>${escapeHtml(inst.city || '-')}</td>
-          <td><strong style="color: #D97732;">${Number(pubs).toLocaleString()}</strong></td>
+          <td><strong style="color: #194C70;">${Number(pubs).toLocaleString()}</strong></td>
           <td><strong>${Number(cits).toLocaleString()}</strong></td>
           <td>${Number(avgCits).toFixed(2)}</td>
           <td>${escapeHtml(inst.first_year || '-')}</td>
@@ -3245,7 +3238,7 @@ function renderInstitutes(insts) {
       tr.innerHTML = `
         <td><strong>${i.Institute}</strong></td>
         <td><strong>${pubs.toLocaleString()}</strong></td>
-        <td><strong style="color: #D97732;">${cits.toLocaleString()}</strong></td>
+        <td><strong style="color: #194C70;">${cits.toLocaleString()}</strong></td>
         <td>${avgCits}</td>
         <td><span class="badge badge-maroon">${hi100.toLocaleString()}</span></td>
         <td>${intlPubs.toLocaleString()}</td>
@@ -3268,7 +3261,7 @@ function renderInstitutes(insts) {
         labels: sortedOverview.map(i => i.Institute.replace('Institute of ', '').replace('Faculty of ', '')),
         datasets: [{
           data: sortedOverview.map(i => i.Total_Publications || i.publication_participations || 0),
-          backgroundColor: ['#172B4D', '#D97732', '#00897B', '#1565C0', '#6A1B9A', '#2E7D32']
+          backgroundColor: ['#194C70', '#E7C65B', '#2B6A94', '#173F60', '#5A90B5', '#C8A63C']
         }]
       },
       options: {
@@ -3286,25 +3279,25 @@ function renderInstitutes(insts) {
     });
   }
 
-  // Category-to-color mapping for consistent coloring across both ranking charts
+  // Category-to-color mapping for consistent institutional coloring across both ranking charts
   const INST_CATEGORY_COLORS = {
-    'Institute of Medical Sciences': '#e74c3c',  // Medical – red
-    'Faculty of Dental Sciences': '#c0392b',  // Medical – dark red
-    'Faculty of Ayurveda': '#e57373',  // Medical – light red
-    'College of Nursing': '#ef9a9a',  // Medical – pale red
-    'Institute of Science': '#1565c0',  // Science – deep blue
-    'Institute of Environment and Sustainable Development': '#1976d2', // Science – blue
-    'IIT (BHU) / Engineering & Technology': '#00897b',  // Engineering – teal
-    'Institute of Agricultural Sciences': '#43a047',  // Agriculture – green
-    'Faculty of Arts': '#8e24aa',  // Arts/Humanities – purple
-    'Faculty of Sanskrit Vidya Dharma Vijnan': '#7b1fa2',  // Arts/Humanities – dark purple
-    'Faculty of Visual Arts': '#ab47bc',  // Arts/Humanities – lavender
-    'Faculty of Social Sciences': '#f57c00',  // Social Sciences – orange
-    'Faculty of Education': '#ff8f00',  // Education – amber
-    'Institute of Management Studies': '#fbc02d',  // Management – yellow
-    'Faculty of Commerce': '#f9a825',  // Commerce – gold
-    'Faculty of Law': '#546e7a',  // Law – blue-grey
-    'Mahila Mahavidyalaya': '#78909c',  // General – grey-blue
+    'Institute of Medical Sciences': '#194C70',
+    'Faculty of Dental Sciences': '#2B6A94',
+    'Faculty of Ayurveda': '#4882AA',
+    'College of Nursing': '#7AA8C7',
+    'Institute of Science': '#173F60',
+    'Institute of Environment and Sustainable Development': '#255B82',
+    'IIT (BHU) / Engineering & Technology': '#E7C65B',
+    'Institute of Agricultural Sciences': '#C8A63C',
+    'Faculty of Arts': '#3D6E92',
+    'Faculty of Sanskrit Vidya Dharma Vijnan': '#5482A3',
+    'Faculty of Visual Arts': '#739AB8',
+    'Faculty of Social Sciences': '#D6B242',
+    'Faculty of Education': '#E2C054',
+    'Institute of Management Studies': '#B5922B',
+    'Faculty of Commerce': '#9E7D1D',
+    'Faculty of Law': '#335975',
+    'Mahila Mahavidyalaya': '#65717D',
   };
   function getInstColor(instName) {
     return INST_CATEGORY_COLORS[instName] || '#90a4ae';
@@ -3495,7 +3488,7 @@ async function loadResearchers(page = 1) {
           <td>${escapeHtml(r.Primary_Department || '—')}</td>
           <td><small>${escapeHtml(r.Primary_Institute || '—')}</small></td>
           <td><strong>${(Number(r.Total_Publications) || 0).toLocaleString()}</strong></td>
-          <td><strong style="color: #D97732;">${(Number(r.Total_Citations) || 0).toLocaleString()}</strong></td>
+          <td><strong style="color: #194C70;">${(Number(r.Total_Citations) || 0).toLocaleString()}</strong></td>
           <td><span class="badge badge-maroon">${escapeHtml(r.H_Index ?? 0)}</span></td>
           <td><button type="button" class="btn btn-outline" style="padding: 3px 8px; font-size: 11px;">Profile</button></td>
         `;
@@ -3695,7 +3688,7 @@ function renderYearWiseLineCharts(compData, units, startYear, endYear, metric) {
   const years = [];
   for (let y = startYear; y <= endYear; y++) years.push(y);
 
-  const colors = ['#172B4D', '#ae0676ff', '#D97732', '#406BC7', '#ac0202ff', '#1E7E4B', '#687385', '#BF6223'];
+  const colors = ['#194C70', '#E7C65B', '#2B6A94', '#173F60', '#C8A63C', '#5A90B5', '#65717D', '#9E7D1D'];
   const pubsCard = document.getElementById('chart-yw-pubs-line')?.closest('.chart-card');
   const citsCard = document.getElementById('chart-yw-cits-line')?.closest('.chart-card');
   if (pubsCard) pubsCard.style.display = metric === 'citations' ? 'none' : '';
@@ -3817,9 +3810,9 @@ function renderYearWiseHeatmaps(level) {
       row.values.forEach(v => {
         const ratio = v / maxVal;
         const bg = isCitations
-          ? `rgba(217, 119, 50, ${Math.min(0.9, Math.max(0.04, ratio))})`
-          : `rgba(23, 43, 77, ${Math.min(0.9, Math.max(0.04, ratio))})`;
-        const textCol = ratio > 0.45 ? '#ffffff' : '#263238';
+          ? `rgba(231, 198, 91, ${Math.min(0.9, Math.max(0.08, ratio))})`
+          : `rgba(25, 76, 112, ${Math.min(0.92, Math.max(0.06, ratio))})`;
+        const textCol = isCitations ? '#173F60' : (ratio > 0.45 ? '#FFFFFF' : '#263746');
         tds += `<td style="background-color: ${bg}; color: ${textCol}; text-align: center; padding: 4px 2px; font-size: 10px; font-weight: 500;" title="${unitName} (${v.toLocaleString()} ${isCitations ? 'cits' : 'pubs'})">${v ? v.toLocaleString() : '-'}</td>`;
       });
       trs += `<tr>${tds}</tr>`;
@@ -3874,7 +3867,7 @@ async function renderYearWiseRankingAndComparison(level, singleYear, startYear, 
           datasets: [{
             label: 'Total Publications',
             data: pubs,
-            backgroundColor: '#D97732',
+            backgroundColor: '#194C70',
             borderRadius: 4
           }]
         },
@@ -3913,15 +3906,15 @@ async function renderYearWiseRankingAndComparison(level, singleYear, startYear, 
             {
               label: 'Total Publications',
               data: pubs,
-              backgroundColor: '#172B4D',
+              backgroundColor: '#194C70',
               yAxisID: 'y'
             },
             {
               label: 'Total Citations',
               data: cits,
               type: 'line',
-              borderColor: '#D97732',
-              backgroundColor: '#D97732',
+              borderColor: '#C8A63C',
+              backgroundColor: '#E7C65B',
               pointRadius: 4,
               yAxisID: 'y1'
             }
@@ -4060,7 +4053,7 @@ async function loadYearWiseTable(page = 1) {
             <td><strong>${escapeHtml(r.Year)}</strong></td>
             <td><strong>${escapeHtml(r.Faculty || '—')}</strong></td>
             <td><strong>${pubs}</strong></td>
-            <td><strong style="color: #D97732;">${cits}</strong></td>
+            <td><strong style="color: #194C70;">${cits}</strong></td>
             <td>${avg}</td>
             <td><span class="badge badge-blue">${pubPct}%</span></td>
             <td><span class="badge badge-gold">${citPct}%</span></td>
@@ -4070,7 +4063,7 @@ async function loadYearWiseTable(page = 1) {
             <td><strong>${escapeHtml(r.Year)}</strong></td>
             <td><strong>${escapeHtml(r.Institute || '—')}</strong></td>
             <td><strong>${pubs}</strong></td>
-            <td><strong style="color: #D97732;">${cits}</strong></td>
+            <td><strong style="color: #194C70;">${cits}</strong></td>
             <td>${avg}</td>
             <td><span class="badge badge-blue">${pubPct}%</span></td>
             <td><span class="badge badge-gold">${citPct}%</span></td>
@@ -4082,7 +4075,7 @@ async function loadYearWiseTable(page = 1) {
             <td><small>${escapeHtml(r.Institute || '—')}</small></td>
             <td><small>${escapeHtml(r.Faculty || '—')}</small></td>
             <td><strong>${pubs}</strong></td>
-            <td><strong style="color: #D97732;">${cits}</strong></td>
+            <td><strong style="color: #194C70;">${cits}</strong></td>
             <td>${avg}</td>
             <td><span class="badge badge-blue">${pubPct}%</span></td>
             <td><span class="badge badge-gold">${citPct}%</span></td>

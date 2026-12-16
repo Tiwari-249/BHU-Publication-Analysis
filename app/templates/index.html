@@ -66,6 +66,12 @@
       <div class="nav-item" data-pane="pane-international"><span class="nav-icon"><i class="bi bi-globe2"></i></span>
         <span>International Collab</span>
       </div>
+    </div>
+
+    <div class="sidebar-footer">
+      <strong>Banaras Hindu University</strong><br>
+      <span>Scopus Baseline 1903–2027</span>
+    </div>
   </aside>
 
   <!-- MOBILE SIDEBAR BACKDROP -->
@@ -74,37 +80,48 @@
   <!-- MAIN WRAPPER -->
   <div class="main-wrapper">
 
-    <!-- MOBILE HEADER BAR (visible <= 1024px) -->
-    <header class="mobile-top-bar" id="mobile-top-bar">
-      <button type="button" id="mobile-menu-btn" class="sidebar-toggle-btn" aria-label="Open navigation menu"
-        aria-expanded="false">
-        <i class="bi bi-list"></i>
-      </button>
-      <div class="mobile-brand">
-        <img src="/static/images/bhu_logo.png" alt="BHU Logo" class="mobile-brand-logo">
-        <div class="mobile-brand-text">
-          <span class="mobile-brand-title">BANARAS HINDU UNIVERSITY</span>
-          <span class="mobile-brand-sub">Research Analytics Platform</span>
+    <!-- INSTITUTIONAL WHITE HEADER (BHU e-Resource Gateway Style) -->
+    <header class="gateway-header" id="gateway-header">
+      <div class="gateway-header-left">
+        <button type="button" id="mobile-menu-btn" class="sidebar-toggle-btn mobile-only-btn"
+          aria-label="Open navigation menu" aria-expanded="false">
+          <i class="bi bi-list"></i>
+        </button>
+        <img src="/static/images/bhu_logo.png" alt="Banaras Hindu University Official Logo" class="gateway-logo">
+        <div class="gateway-identity">
+          <span class="gateway-identity-hi">काशी हिन्दू विश्वविद्यालय</span>
+          <span class="gateway-identity-en">BANARAS HINDU UNIVERSITY</span>
+          <span class="gateway-identity-sub">Institutional Research &amp; Scientometric Portal</span>
         </div>
+      </div>
+      <div class="gateway-header-right">
+        <h1 class="gateway-dashboard-title">BHU Research Analytics Dashboard</h1>
+        <p class="gateway-dashboard-subtitle">48,677 Scopus-Indexed Publication Records (1903–2027)</p>
       </div>
     </header>
 
-    <!--
-    
-    <div class="top-utility-bar">
-      <div class="utility-right">
-        <span class="utility-badge"><i class="bi bi-database-check"></i> Scopus Baseline: 48,676</span>
-        <span class="utility-badge"
-          style="background: rgba(16, 185, 129, 0.2); border-color: rgba(16, 185, 129, 0.3); color: #34d399;"><i
-            class="bi bi-shield-check"></i> Preservation: 100.00%</span>
-        <a href="/api/export/institutional_report_docx" class="utility-link"><i class="bi bi-file-earmark-word"></i>
-          Report (.docx)</a>
-        <a href="/api/export/institutional_report_excel" class="utility-link"><i class="bi bi-file-earmark-excel"></i>
-          Full Data (.xlsx)</a>
+    <!-- FULL-WIDTH DARK NAVY GATEWAY NAVIGATION BAR -->
+    <nav class="gateway-navbar" aria-label="Dashboard Sections">
+      <div class="gateway-nav-list">
+        <button type="button" class="gateway-nav-item nav-item active" data-pane="pane-overview">Overview &amp;
+          KPIs</button>
+        <button type="button" class="gateway-nav-item nav-item" data-pane="pane-publications">Publication
+          Output</button>
+        <button type="button" class="gateway-nav-item nav-item" data-pane="pane-departments">Department
+          Analytics</button>
+        <button type="button" class="gateway-nav-item nav-item" data-pane="pane-institutes">Institute &amp;
+          Faculty</button>
+        <button type="button" class="gateway-nav-item nav-item" data-pane="pane-researchers">Faculty &amp;
+          Researchers</button>
+        <button type="button" class="gateway-nav-item nav-item" data-pane="pane-years">Year-wise (1903–2027)</button>
+        <button type="button" class="gateway-nav-item nav-item" data-pane="pane-year-wise-analysis">Year-Wise
+          Trends</button>
+        <button type="button" class="gateway-nav-item nav-item" data-pane="pane-indian-universities">Indian
+          Universities</button>
+        <button type="button" class="gateway-nav-item nav-item" data-pane="pane-international">International
+          Collab</button>
       </div>
-    </div>
-    
-  -->
+    </nav>
 
 
     <!-- CONTENT PANES -->
@@ -112,32 +129,32 @@
 
       <!-- PANE 1: INSTITUTIONAL OVERVIEW -->
       <section id="pane-overview" class="tab-pane active">
-        <!-- RESEARCH HERO SUMMARY BANNER -->
-        <div class="research-hero">
-          <!-- <div class="research-hero-badge"><i class="bi bi-mortarboard-fill"></i></div> -->
-          <h2 class="research-hero-title">Banaras Hindu University Research Publication Analytics</h2>
-          <p class="research-hero-subtitle">Comprehensive scientometric intelligence, collaboration dynamics, and
-            citation impact evaluated across 48,677 Scopus-indexed research records from 1903 to 2027.</p>
-          <div class="research-hero-stats">
-            <div class="research-hero-stat-item">
-              <span class="research-hero-stat-num">48,676</span>
-              <span class="research-hero-stat-lbl">Publications</span>
+        <!-- INSTITUTIONAL WELCOME SECTION (BHU Gateway Style) -->
+        <div class="welcome-section">
+          <h2 class="welcome-title">Welcome to BHU Research Analytics Dashboard</h2>
+          <p class="welcome-subtitle">Explore Banaras Hindu University's scholarly research output, citation impact,
+            departmental performance, faculty profiles, and national &amp; international collaborations across 48,677
+            Scopus-indexed publication records from 1903 to 2027.</p>
+          <div class="welcome-stats-row">
+            <div class="welcome-stat-item">
+              <span class="welcome-stat-num">48,676</span>
+              <span class="welcome-stat-lbl">Publications</span>
             </div>
-            <div class="research-hero-stat-item">
-              <span class="research-hero-stat-num">1,093,423</span>
-              <span class="research-hero-stat-lbl">Citations</span>
+            <div class="welcome-stat-item">
+              <span class="welcome-stat-num">1,093,423</span>
+              <span class="welcome-stat-lbl">Citations</span>
             </div>
-            <div class="research-hero-stat-item">
-              <span class="research-hero-stat-num">291</span>
-              <span class="research-hero-stat-lbl">h-index</span>
+            <div class="welcome-stat-item">
+              <span class="welcome-stat-num">291</span>
+              <span class="welcome-stat-lbl">h-index</span>
             </div>
-            <div class="research-hero-stat-item">
-              <span class="research-hero-stat-num">92</span>
-              <span class="research-hero-stat-lbl">Countries</span>
+            <div class="welcome-stat-item">
+              <span class="welcome-stat-num">92</span>
+              <span class="welcome-stat-lbl">Countries</span>
             </div>
-            <div class="research-hero-stat-item">
-              <span class="research-hero-stat-num">110</span>
-              <span class="research-hero-stat-lbl">Departments</span>
+            <div class="welcome-stat-item">
+              <span class="welcome-stat-num">110</span>
+              <span class="welcome-stat-lbl">Departments</span>
             </div>
           </div>
         </div>
@@ -173,10 +190,11 @@
 
         <!-- Dedicated International Research Collaboration Indicators -->
         <div style="margin: 20px 0 10px 0;">
-          <h4
-            style="font-size: 14px; font-weight: 700; color: var(--bhu-navy); display: flex; align-items: center; gap: 8px;">
-            <span>🌍</span> International Research Collaboration & Global Footprint Indicators
-          </h4>
+          <h3
+            style="font-size: 14px; font-weight: 700; color: var(--bhu-primary); display: flex; align-items: center; gap: 8px;">
+            <i class="bi bi-globe2" style="color: var(--bhu-primary);"></i> International Research Collaboration &
+            Global Footprint Indicators
+          </h3>
         </div>
         <div class="kpi-grid">
           <div class="kpi-card gold">
@@ -344,12 +362,12 @@
               <a href="/api/export/institutional_report_docx" class="btn btn-primary"
                 style="padding: 6px 14px; font-size: 12px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;"
                 download>
-                <span>📄</span> Download Report Docx (.docx)
+                <i class="bi bi-file-earmark-word"></i> Download Report Docx (.docx)
               </a>
               <a href="/api/export/institutional_report_excel" class="btn btn-gold"
                 style="padding: 6px 14px; font-size: 12px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;"
                 download>
-                <span>📥</span> Download Full Report Workbook (.xlsx)
+                <i class="bi bi-file-earmark-excel"></i> Download Full Report Workbook (.xlsx)
               </a>
             </div>
           </div>
@@ -424,12 +442,12 @@
               <a href="/api/export/institutional_report_docx" class="btn btn-primary"
                 style="padding: 6px 14px; font-size: 12px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;"
                 download>
-                <span>📄</span> Download Report Docx (.docx)
+                <i class="bi bi-file-earmark-word"></i> Download Report Docx (.docx)
               </a>
               <a href="/api/export/institutional_report_excel" class="btn btn-gold"
                 style="padding: 6px 14px; font-size: 12px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;"
                 download>
-                <span>📥</span> Download Full Report Workbook (.xlsx)
+                <i class="bi bi-file-earmark-excel"></i> Download Full Report Workbook (.xlsx)
               </a>
             </div>
           </div>
@@ -508,9 +526,11 @@
           <div class="pagination" id="res-pagination">
             <span id="res-page-info">Showing 1–10 records</span>
             <div class="pagination-controls">
-              <button type="button" class="btn btn-outline" id="res-prev-btn" onclick="prevResearcherPage()">Previous</button>
+              <button type="button" class="btn btn-outline" id="res-prev-btn"
+                onclick="prevResearcherPage()">Previous</button>
               <div id="res-page-numbers" class="pagination-numbers"></div>
-              <button type="button" class="btn btn-outline" id="res-next-btn" onclick="nextResearcherPage()">Next</button>
+              <button type="button" class="btn btn-outline" id="res-next-btn"
+                onclick="nextResearcherPage()">Next</button>
             </div>
           </div>
         </div>
@@ -550,7 +570,8 @@
             <div class="pagination-meta">
               <span id="annual-page-info">Showing 1–10 records</span>
               <label class="rows-per-page-label" for="annual-page-size">Rows per page:
-                <select id="annual-page-size" class="filter-select rows-per-page-select" onchange="onAnnualPageSizeChange()">
+                <select id="annual-page-size" class="filter-select rows-per-page-select"
+                  onchange="onAnnualPageSizeChange()">
                   <option value="10" selected>10</option>
                   <option value="25">25</option>
                   <option value="50">50</option>
@@ -746,7 +767,8 @@
             <div class="pagination-meta">
               <span id="yw-page-info">Showing 1–10 records</span>
               <label class="rows-per-page-label" for="yw-page-size">Rows per page:
-                <select id="yw-page-size" class="filter-select rows-per-page-select" onchange="onYearWisePageSizeChange()">
+                <select id="yw-page-size" class="filter-select rows-per-page-select"
+                  onchange="onYearWisePageSizeChange()">
                   <option value="10" selected>10</option>
                   <option value="25">25</option>
                   <option value="50">50</option>
@@ -755,7 +777,8 @@
               </label>
             </div>
             <div class="pagination-controls">
-              <button type="button" class="btn btn-outline" id="yw-prev-btn" onclick="prevYearWisePage()">Previous</button>
+              <button type="button" class="btn btn-outline" id="yw-prev-btn"
+                onclick="prevYearWisePage()">Previous</button>
               <div id="yw-page-numbers" class="pagination-numbers"></div>
               <button type="button" class="btn btn-outline" id="yw-next-btn" onclick="nextYearWisePage()">Next</button>
             </div>
@@ -1103,7 +1126,8 @@
           <div class="pagination" id="ind-pagination">
             <span id="ind-page-info">Showing 1–10 records</span>
             <div class="pagination-controls">
-              <button type="button" class="btn btn-outline" id="ind-prev-btn" onclick="prevIndianPage()">Previous</button>
+              <button type="button" class="btn btn-outline" id="ind-prev-btn"
+                onclick="prevIndianPage()">Previous</button>
               <div id="ind-page-numbers" class="pagination-numbers"></div>
               <button type="button" class="btn btn-outline" id="ind-next-btn" onclick="nextIndianPage()">Next</button>
             </div>
@@ -1111,6 +1135,25 @@
         </div>
       </section>
 
+      <!-- INSTITUTIONAL FOOTER -->
+      <footer class="gateway-footer">
+        <div class="gateway-footer-inner">
+          <div class="gateway-footer-brand">
+            <strong>Banaras Hindu University</strong>
+            <span>BHU Research Analytics Dashboard • Scopus Publication Records (1903–2027)</span>
+          </div>
+          <div class="gateway-footer-links">
+            <button type="button" class="gateway-footer-link"
+              onclick="navigateToPane('pane-overview')">Overview</button>
+            <button type="button" class="gateway-footer-link"
+              onclick="navigateToPane('pane-departments')">Departments</button>
+            <button type="button" class="gateway-footer-link"
+              onclick="navigateToPane('pane-researchers')">Researchers</button>
+            <button type="button" class="gateway-footer-link"
+              onclick="navigateToPane('pane-year-wise-analysis')">Year-Wise Trends</button>
+          </div>
+        </div>
+      </footer>
     </main>
   </div>
 
