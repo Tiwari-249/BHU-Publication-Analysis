@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "nested-cards",
+        "value": "*",
+        "files": [
+          "app/templates/index.html"
+        ],
+        "createdAt": "2026-12-16T07:36:06.546Z",
+        "reason": "Pre-existing table-responsive wrappers inside chart-card containers preserved outside header/nav task scope"
+      }
+    ]
+  }
+}
