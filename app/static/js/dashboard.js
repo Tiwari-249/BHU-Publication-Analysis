@@ -145,85 +145,24 @@ function initResearcherControls() {
 function initNavigation() {
   const navItems = document.querySelectorAll('.nav-item');
   const panes = document.querySelectorAll('.tab-pane');
-  const toggleBtn = document.getElementById('sidebar-toggle');
-  const toggleIcon = document.getElementById('sidebar-toggle-icon');
-  const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-  const sidebar = document.getElementById('sidebar');
-  const backdrop = document.getElementById('sidebar-backdrop');
+  const fixedTop = document.querySelector('.gateway-fixed-top');
 
-  function syncSidebarTooltips() {
-    const isCollapsed = sidebar && sidebar.classList.contains('collapsed') && window.innerWidth > 1024;
-    navItems.forEach(item => {
-      if (isCollapsed) {
-        const labelSpan = item.querySelector('span:not(.nav-icon)');
-        if (labelSpan) item.setAttribute('title', labelSpan.textContent.trim());
-      } else {
-        item.removeAttribute('title');
-      }
-    });
+  function syncFixedHeaderOffset() {
+    if (!fixedTop) return;
+    document.documentElement.style.setProperty('--bhu-fixed-header-h', `${fixedTop.offsetHeight}px`);
   }
 
-  function closeMobileSidebar() {
-    if (sidebar) sidebar.classList.remove('open');
-    if (backdrop) backdrop.classList.remove('active');
-    if (mobileMenuBtn) mobileMenuBtn.setAttribute('aria-expanded', 'false');
+  syncFixedHeaderOffset();
+  if (fixedTop && typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(syncFixedHeaderOffset).observe(fixedTop);
   }
-
-  function updateToggleIcon() {
-    const isMobile = window.innerWidth <= 1024;
-    const isCollapsed = !isMobile && sidebar && sidebar.classList.contains('collapsed');
-    if (toggleBtn) {
-      toggleBtn.setAttribute('aria-expanded', isMobile ? (sidebar && sidebar.classList.contains('open') ? 'true' : 'false') : (isCollapsed ? 'false' : 'true'));
-      toggleBtn.setAttribute('title', isMobile ? 'Close Menu' : (isCollapsed ? 'Expand Sidebar' : 'Collapse Sidebar'));
-    }
-    if (toggleIcon) {
-      toggleIcon.className = isMobile ? 'bi bi-x-lg' : (isCollapsed ? 'bi bi-chevron-right' : 'bi bi-chevron-left');
-    }
-    if (!isMobile) {
-      closeMobileSidebar();
-    }
-    syncSidebarTooltips();
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(syncFixedHeaderOffset);
   }
-
-  if (mobileMenuBtn && sidebar) {
-    mobileMenuBtn.addEventListener('click', () => {
-      const willOpen = !sidebar.classList.contains('open');
-      sidebar.classList.toggle('open', willOpen);
-      if (backdrop) backdrop.classList.toggle('active', willOpen);
-      mobileMenuBtn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
-    });
-  }
-
-  if (toggleBtn && sidebar) {
-    toggleBtn.addEventListener('click', () => {
-      if (window.innerWidth <= 1024) {
-        closeMobileSidebar();
-        updateToggleIcon();
-        return;
-      }
-      sidebar.classList.toggle('collapsed');
-      updateToggleIcon();
-
-      // Trigger resize after CSS transition so all Chart.js instances refit smoothly
-      setTimeout(() => {
-        window.dispatchEvent(new Event('resize'));
-      }, 320);
-    });
-  }
-
-  if (backdrop && sidebar) {
-    backdrop.addEventListener('click', () => {
-      closeMobileSidebar();
-      updateToggleIcon();
-    });
-  }
-
-  updateToggleIcon();
 
   let resizeTimer;
   window.addEventListener('resize', () => {
-    updateToggleIcon();
-
+    syncFixedHeaderOffset();
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(() => {
       if (charts.annualPubs) {
@@ -257,13 +196,6 @@ function initNavigation() {
 
       const targetPane = document.getElementById(targetPaneId);
       if (targetPane) targetPane.classList.add('active');
-
-      // Auto-close sidebar on mobile/tablet viewports
-      if (window.innerWidth <= 1024 && sidebar) {
-        sidebar.classList.remove('open');
-        if (backdrop) backdrop.classList.remove('active');
-        updateToggleIcon();
-      }
 
       const info = paneTitles[targetPaneId];
       if (info) {
