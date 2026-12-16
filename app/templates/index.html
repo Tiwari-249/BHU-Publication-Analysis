@@ -27,46 +27,45 @@
     <!-- FIXED INSTITUTIONAL HEADER & NAVIGATION WRAPPER -->
     <div class="gateway-fixed-top">
 
-    <!-- INSTITUTIONAL WHITE HEADER -->
-    <header class="gateway-header" id="gateway-header">
-      <div class="gateway-header-inner">
-        <div class="gateway-header-left">
-          <img src="/static/images/bhu_logo.jpg"
-            alt="Banaras Hindu University — काशी हिन्दू विश्वविद्यालय Official Logo"
-            class="gateway-logo-lockup">
-        </div>
-        <div class="gateway-header-right">
-          <h1 class="gateway-dashboard-title">BHU Research Analytics Dashboard</h1>
-          <div class="gateway-dashboard-subtitles">
-            <p>Sayaji Rao Gaekwad Library (Central Library)</p>
-            <p>Banaras Hindu University, Varanasi</p>
+      <!-- INSTITUTIONAL WHITE HEADER -->
+      <header class="gateway-header" id="gateway-header">
+        <div class="gateway-header-inner">
+          <div class="gateway-header-left">
+            <img src="/static/images/bhu_logo.jpg"
+              alt="Banaras Hindu University — काशी हिन्दू विश्वविद्यालय Official Logo" class="gateway-logo-lockup">
+          </div>
+          <div class="gateway-header-right">
+            <h1 class="gateway-dashboard-title">BHU Research Analytics Dashboard</h1>
+            <div class="gateway-dashboard-subtitles">
+              <p>Sayaji Rao Gaekwad Library (Central Library)</p>
+              <p>Banaras Hindu University, Varanasi</p>
+            </div>
           </div>
         </div>
-      </div>
-    </header>
+      </header>
 
-    <!-- FULL-WIDTH DARK NAVY GATEWAY NAVIGATION BAR -->
-    <nav class="gateway-navbar" aria-label="Dashboard Sections">
-      <div class="gateway-nav-list">
-        <button type="button" class="gateway-nav-item nav-item active" data-pane="pane-overview">Overview &amp;
-          KPIs</button>
-        <button type="button" class="gateway-nav-item nav-item" data-pane="pane-publications">Publication
-          Output</button>
-        <button type="button" class="gateway-nav-item nav-item" data-pane="pane-departments">Department
-          Analytics</button>
-        <button type="button" class="gateway-nav-item nav-item" data-pane="pane-institutes">Institute &amp;
-          Faculty</button>
-        <button type="button" class="gateway-nav-item nav-item" data-pane="pane-researchers">Faculty &amp;
-          Researchers</button>
-        <button type="button" class="gateway-nav-item nav-item" data-pane="pane-years">Year-wise (1903–2027)</button>
-        <button type="button" class="gateway-nav-item nav-item" data-pane="pane-year-wise-analysis">Year-Wise
-          Trends</button>
-        <button type="button" class="gateway-nav-item nav-item" data-pane="pane-indian-universities">Indian
-          Universities</button>
-        <button type="button" class="gateway-nav-item nav-item" data-pane="pane-international">International
-          Collab</button>
-      </div>
-    </nav>
+      <!-- FULL-WIDTH DARK NAVY GATEWAY NAVIGATION BAR -->
+      <nav class="gateway-navbar" aria-label="Dashboard Sections">
+        <div class="gateway-nav-list">
+          <button type="button" class="gateway-nav-item nav-item active" data-pane="pane-overview">Home
+          </button>
+          <button type="button" class="gateway-nav-item nav-item" data-pane="pane-publications">Publication
+            Output</button>
+          <button type="button" class="gateway-nav-item nav-item" data-pane="pane-departments">Department
+            Analytics</button>
+          <button type="button" class="gateway-nav-item nav-item" data-pane="pane-institutes">Institute &amp;
+            Faculty</button>
+          <button type="button" class="gateway-nav-item nav-item" data-pane="pane-researchers">Faculty &amp;
+            Researchers</button>
+          <button type="button" class="gateway-nav-item nav-item" data-pane="pane-years">Year-wise Analysis</button>
+          <button type="button" class="gateway-nav-item nav-item" data-pane="pane-year-wise-analysis">Year-Wise
+            Trends</button>
+          <button type="button" class="gateway-nav-item nav-item" data-pane="pane-indian-universities">Indian
+            Universities</button>
+          <button type="button" class="gateway-nav-item nav-item" data-pane="pane-international">International
+            Collab</button>
+        </div>
+      </nav>
     </div>
 
 
@@ -166,7 +165,7 @@
         </div>
 
         <div class="chart-grid-1">
-          <div class="chart-card">
+          <div class="chart-card publications-citations-chart">
             <div class="chart-header">
               <div>
                 <h3>Publications & Citations By Year</h3>
@@ -175,6 +174,7 @@
               </div>
             </div>
             <div class="chart-container" style="height: 420px; width: 100%; position: relative;">
+              <div class="bhu-chart-watermark" aria-hidden="true"></div>
               <canvas id="chart-annual-pubs"></canvas>
               <canvas id="chart-annual-cits" style="display: none;"></canvas>
             </div>
@@ -1080,27 +1080,49 @@
           </div>
         </div>
       </section>
+    </main>
 
-      <!-- INSTITUTIONAL FOOTER -->
-      <footer class="gateway-footer">
-        <div class="gateway-footer-inner">
-          <div class="gateway-footer-brand">
-            <strong>Banaras Hindu University</strong>
-            <span>BHU Research Analytics Dashboard • Scopus Publication Records (1903–2027)</span>
-          </div>
-          <div class="gateway-footer-links">
-            <button type="button" class="gateway-footer-link"
-              onclick="navigateToPane('pane-overview')">Overview</button>
-            <button type="button" class="gateway-footer-link"
-              onclick="navigateToPane('pane-departments')">Departments</button>
-            <button type="button" class="gateway-footer-link"
-              onclick="navigateToPane('pane-researchers')">Researchers</button>
-            <button type="button" class="gateway-footer-link"
-              onclick="navigateToPane('pane-year-wise-analysis')">Year-Wise Trends</button>
+    <!-- INSTITUTIONAL GATEWAY FOOTER -->
+    <footer class="gateway-footer" aria-label="BHU Institutional Footer">
+      <div class="gateway-footer-inner">
+        <div class="gateway-footer-col">
+          <h2 class="gateway-footer-heading">Useful Links</h2>
+          <ul class="gateway-footer-list">
+            <li><a href="https://dl.bhu.ac.in/" target="_blank" rel="noopener noreferrer">BHU e-Library</a></li>
+            <li><a href="https://inflibnet.ac.in/" target="_blank" rel="noopener noreferrer">INFED</a></li>
+            <li><a href="http://idr.bhu.ac.in/" target="_blank" rel="noopener noreferrer">Institutional Repository</a>
+            </li>
+            <li><a href="https://bhu.irins.org/" target="_blank" rel="noopener noreferrer">BHU-IRINS</a></li>
+            <li><a href="https://shodhganga.inflibnet.ac.in/" target="_blank" rel="noopener noreferrer">BHU
+                Theses@Sodhganga</a></li>
+          </ul>
+        </div>
+
+        <div class="gateway-footer-col">
+          <h2 class="gateway-footer-heading">Quick Links</h2>
+          <ul class="gateway-footer-list">
+            <li><a href="https://www.bhu.ac.in/" target="_blank" rel="noopener noreferrer">BHU Main Website</a></li>
+            <li><a href="https://www.bhu.ac.in/Site/UnitHomeTemplate/1_4_1101_Central-Library" target="_blank"
+                rel="noopener noreferrer">Central Library</a></li>
+            <li><a href="https://dl.bhu.ac.in/webopac/" target="_blank" rel="noopener noreferrer">WEBOPAC</a></li>
+          </ul>
+        </div>
+
+        <div class="gateway-footer-col">
+          <h2 class="gateway-footer-heading">Contact Us</h2>
+          <div class="gateway-footer-contact">
+            <p class="gateway-footer-contact-org">Central Library</p>
+            <p>Banaras Hindu University, Varanasi - 221005</p>
+            <p>Email: <a href="mailto:librarian@bhu.ac.in">librarian@bhu.ac.in</a>, <a
+                href="mailto:clbhu@bhu.ac.in">clbhu@bhu.ac.in</a></p>
           </div>
         </div>
-      </footer>
-    </main>
+      </div>
+
+      <div class="gateway-footer-copyright">
+        &copy; 2026 Banaras Hindu University. All rights reserved.
+      </div>
+    </footer>
   </div>
 
   <!-- RESEARCHER DETAIL MODAL -->
