@@ -157,12 +157,14 @@ assert ind_pubs['total'] > 500
 assert res.status_code == 200
 assert ind_pubs['total'] > 500
 
-# Test 23: api/index.py Vercel entrypoint import
-repo_root = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
-if repo_root not in sys.path:
-    sys.path.insert(0, repo_root)
-from api.index import app as vercel_entry_app
-assert vercel_entry_app is app
+# Test 23: Verify Flask root/static/API url_map rules & vercel.json entrypoint alignment
+with open(os.path.join(repo_root, 'vercel.json'), 'r', encoding='utf-8') as vf:
+    vj = json.load(vf)
+assert vj['builds'][0]['src'] == 'app/app.py'
+assert vj['routes'][0]['dest'] == 'app/app.py'
+registered_rules = {r.rule for r in app.url_map.iter_rules()}
+for required_rule in ['/', '/favicon.ico', '/static/<path:filename>', '/api/researchers', '/api/year_wise/departments', '/api/year_wise/compare']:
+    assert required_rule in registered_rules, f"Missing Flask route: {required_rule}"
 
 # Test 24: Static assets & exports
 for asset_url in ['/static/css/style.css', '/static/js/dashboard.js', '/static/images/bhu_logo.png', '/api/export/institutional_report_docx', '/api/export/institutional_report_excel']:
