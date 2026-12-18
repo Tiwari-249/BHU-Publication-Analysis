@@ -38,7 +38,7 @@
   --bhu-portal-gold: #E8C14E;
   --bhu-tab-inactive: #EEF0F3;
   --bhu-header-bg: #FFFFFF;
-  --bhu-fixed-header-h: 176px;
+  --bhu-fixed-header-h: 158px;
 
   /* Aliased Design System Tokens */
   --research-primary: #194C70;
@@ -86,6 +86,7 @@ body {
   min-height: 100%;
   max-width: 100%;
   overflow-x: clip;
+  overflow-anchor: none;
 }
 
 body {
@@ -194,7 +195,7 @@ body {
   width: 100%;
   max-width: 1366px;
   margin: 0 auto;
-  padding: 20px 40px;
+  padding: 14px 36px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -209,6 +210,28 @@ body {
   border: none;
   box-shadow: none;
   padding: 0;
+}
+
+.gateway-logo-link {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  text-decoration: none;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  padding: 0;
+  transition: opacity 0.18s ease;
+}
+
+.gateway-logo-link:hover {
+  opacity: 0.88;
+}
+
+.gateway-logo-link:focus-visible {
+  outline: 2px solid var(--bhu-portal-navy);
+  outline-offset: 4px;
+  border-radius: 4px;
 }
 
 .gateway-logo-lockup {
@@ -254,11 +277,12 @@ body {
 /* --- Full-Width Institutional Navigation Bar --- */
 .gateway-navbar {
   width: 100%;
-  background-color: var(--bhu-portal-navy);
-  height: 48px;
+  background-color: var(--bhu-tab-inactive);
+  border-top: 1px solid #DCE3EB;
+  border-bottom: 1px solid #CFD8E3;
+  height: 42px;
   margin: 0;
   padding: 0;
-  border: none;
 }
 
 .gateway-nav-list {
@@ -266,10 +290,10 @@ body {
   align-items: stretch;
   justify-content: center;
   flex-wrap: nowrap;
-  gap: 4px;
+  gap: 0;
   width: 100%;
   height: 100%;
-  padding: 0 12px;
+  padding: 0;
 }
 
 .gateway-nav-item {
@@ -286,29 +310,42 @@ body {
   background-color: var(--bhu-tab-inactive);
   color: var(--bhu-portal-navy);
   border: none;
+  border-right: 1px solid #CFD8E3;
   border-radius: 0;
   margin: 0;
   font-family: inherit;
-  font-size: 0.9rem;
+  font-size: 0.86rem;
   font-weight: 600;
   line-height: 1.2;
-  padding: 0 22px;
+  padding: 0 15px;
   white-space: nowrap;
   cursor: pointer;
   user-select: none;
-  transition: background-color 0.18s ease, color 0.18s ease;
+  transition: all 0.25s ease;
+}
+
+.gateway-nav-item:first-child {
+  border-left: 1px solid #CFD8E3;
 }
 
 .gateway-nav-item:hover {
-  background-color: #FFFFFF;
+  background-color: var(--bhu-portal-gold);
   color: var(--bhu-portal-navy);
+  box-shadow: none;
   transform: none;
 }
 
-.gateway-nav-item.active {
+.gateway-nav-item:focus-visible {
+  outline: 2px solid var(--bhu-portal-navy);
+  outline-offset: -2px;
+}
+
+.gateway-nav-item.active,
+.gateway-nav-item.active:hover {
   background-color: var(--bhu-portal-gold);
   color: var(--bhu-portal-navy);
   font-weight: 700;
+  box-shadow: none;
 }
 
 /* --- Top Institutional Header --- */
@@ -515,6 +552,7 @@ body {
 .tab-pane {
   display: none;
   animation: fadeIn 0.25s ease-in-out;
+  overflow-anchor: none;
 }
 
 .tab-pane.active {
@@ -533,70 +571,33 @@ body {
   }
 }
 
-/* --- Welcome Section (BHU e-Resource Gateway Style) --- */
+/* --- Welcome Hero Section (BHU e-Resource Gateway Style) --- */
 .welcome-section {
-  background-color: #FFFFFF;
-  border: 1px solid var(--bhu-border);
-  border-radius: 10px;
-  padding: 30px 28px 24px;
-  margin-bottom: 24px;
+  background-color: #EFF3F9;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  margin: -26px -28px 26px;
+  padding: 46px 28px 40px;
   text-align: center;
-  box-shadow: 0 2px 10px rgba(25, 76, 112, 0.06);
 }
 
 .welcome-title {
   font-family: 'Poppins', 'Inter', sans-serif;
-  font-size: 25px;
+  font-size: 32px;
   font-weight: 700;
-  color: var(--bhu-primary);
+  color: var(--bhu-portal-navy, #143A6B);
   line-height: 1.25;
-  letter-spacing: -0.25px;
-  margin-bottom: 10px;
+  letter-spacing: -0.3px;
+  margin: 0 0 14px 0;
 }
 
 .welcome-subtitle {
-  font-size: 14px;
-  color: var(--bhu-text-muted);
-  max-width: 780px;
-  margin: 0 auto 22px;
-  line-height: 1.6;
-}
-
-.welcome-stats-row {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 12px;
-  padding-top: 18px;
-  border-top: 1px solid var(--bhu-border);
-}
-
-.welcome-stat-item {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 6px 8px;
-  border-right: 1px solid var(--bhu-border-subtle);
-}
-
-.welcome-stat-item:last-child {
-  border-right: none;
-}
-
-.welcome-stat-num {
-  font-family: 'Poppins', 'Inter', sans-serif;
-  font-size: 21px;
-  font-weight: 700;
-  color: var(--bhu-primary);
-  line-height: 1.2;
-}
-
-.welcome-stat-lbl {
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--bhu-text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.6px;
-  margin-top: 3px;
+  font-size: 15.5px;
+  color: #5C6B7A;
+  max-width: 760px;
+  margin: 0 auto;
+  line-height: 1.65;
 }
 
 /* --- Institutional Gateway Footer --- */
@@ -808,6 +809,7 @@ body {
   gap: 12px;
 }
 
+.chart-header h2,
 .chart-header h3 {
   font-family: 'Poppins', 'Inter', sans-serif;
   font-size: 15px;
@@ -820,6 +822,69 @@ body {
   font-size: 12px;
   color: var(--bhu-text-muted);
   margin-top: 3px;
+}
+
+/* --- Standardized Collaboration Network Headers & Reset Button --- */
+.chart-header.network-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+}
+
+.network-header-content {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.network-header-description {
+  overflow-wrap: break-word;
+  line-height: 1.5;
+}
+
+.btn.btn-outline.network-reset-button {
+  flex-shrink: 0;
+  white-space: nowrap;
+  width: auto;
+  min-width: max-content;
+  height: 36px;
+  padding: 0 16px;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1;
+  border: 1px solid var(--bhu-border);
+  border-radius: 6px;
+  background-color: #FFFFFF;
+  color: var(--bhu-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn.btn-outline.network-reset-button:hover {
+  background-color: #F4F7FB;
+  color: var(--bhu-primary-dark);
+  border-color: #BAC7D6;
+}
+
+.btn.btn-outline.network-reset-button:focus-visible {
+  outline: 2px solid var(--bhu-primary);
+  outline-offset: 2px;
+}
+
+.btn.btn-outline.network-reset-button:active {
+  transform: translateY(0);
+  background-color: #EBF1F7;
+}
+
+@media (max-width: 600px) {
+  .chart-header.network-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
 }
 
 .chart-container {
@@ -839,18 +904,24 @@ body {
 .publications-citations-chart {
   position: relative;
   overflow: hidden;
+  isolation: isolate;
+}
+
+.publications-citations-chart .chart-container {
+  overflow: hidden;
 }
 
 .publications-citations-chart .bhu-chart-watermark {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  background-image: url('/static/images/BHU-Identity-completed(3)-12_page-0001.jpg');
-  background-repeat: no-repeat;
-  background-position: center;
+  inset: 14px 20px;
+  width: auto;
+  height: auto;
+  background-image: url('/static/images/bhu-emblem.jpg');
   background-size: contain;
-  opacity: 0.10;
+  background-position: center center;
+  background-repeat: no-repeat;
+  opacity: 0.11;
+  mix-blend-mode: multiply;
   pointer-events: none;
   user-select: none;
   z-index: 0;
@@ -859,6 +930,58 @@ body {
 .publications-citations-chart .chart-container canvas {
   position: relative;
   z-index: 1;
+}
+
+/* Lightweight Chart Loading Indicator */
+.chart-loading-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--bhu-text-muted);
+  background-color: rgba(255, 255, 255, 0.88);
+  z-index: 2;
+}
+
+.chart-loading-overlay[hidden] {
+  display: none;
+}
+
+.chart-loading-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--bhu-border);
+  border-top-color: var(--bhu-primary);
+  border-radius: 50%;
+  animation: docTypeSpin 0.7s linear infinite;
+}
+
+@keyframes docTypeSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 768px) {
+  .publications-citations-chart .chart-container {
+    height: 360px !important;
+    min-height: 320px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .publications-citations-chart {
+    padding: 16px 12px;
+  }
+
+  .publications-citations-chart .chart-container {
+    height: 320px !important;
+    min-height: 300px !important;
+  }
 }
 
 /* --- Unified Academic Data Table System --- */
@@ -1135,51 +1258,51 @@ body {
 }
 
 /* --- Responsive Media Queries --- */
-@media (max-width: 1680px) {
-  .gateway-nav-item {
-    padding: 0 15px;
-    font-size: 0.88rem;
-  }
-}
-
 @media (max-width: 1520px) {
   .gateway-nav-list {
-    padding: 0 8px;
+    padding: 0;
   }
 
   .gateway-nav-item {
-    font-size: 0.82rem;
-    padding: 0 10px;
+    font-size: 0.83rem;
+    padding: 0 12px;
   }
 }
 
-@media (max-width: 1240px) {
+@media (max-width: 1120px) {
   .gateway-navbar {
     height: auto;
-    min-height: 48px;
-    padding: 4px 10px;
+    min-height: 42px;
+    padding: 0;
+    border-bottom: none;
   }
 
   .gateway-nav-list {
     flex-wrap: wrap;
     height: auto;
     padding: 0;
-    gap: 4px;
+    gap: 0;
   }
 
   .gateway-nav-item {
     height: auto;
-    min-height: 40px;
-    font-size: 0.84rem;
-    padding: 8px 14px;
+    min-height: 38px;
+    font-size: 0.82rem;
+    padding: 8px 12px;
     white-space: normal;
+    border-right: 1px solid #CFD8E3;
+    border-bottom: 1px solid #CFD8E3;
+  }
+
+  .gateway-nav-item:first-child {
+    border-left: none;
   }
 }
 
 @media (max-width: 1024px) {
 
   :root {
-    --bhu-fixed-header-h: 210px;
+    --bhu-fixed-header-h: 192px;
   }
 
   html,
@@ -1213,8 +1336,13 @@ body {
     font-size: 1.75rem;
   }
 
-  .welcome-stats-row {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  .welcome-section {
+    margin: -18px -16px 20px;
+    padding: 38px 20px 32px;
+  }
+
+  .welcome-title {
+    font-size: 28px;
   }
 
   .chart-grid-2 {
@@ -1273,48 +1401,37 @@ body {
   }
 
   .gateway-navbar {
-    padding: 4px 6px;
+    padding: 0;
   }
 
   .gateway-nav-list {
     flex-wrap: wrap;
     padding: 0;
-    gap: 4px;
+    gap: 0;
   }
 
   .gateway-nav-item {
-    flex: 1 1 31%;
+    flex: 1 1 33.333%;
     min-width: 105px;
     min-height: 36px;
-    padding: 7px 10px;
+    padding: 7px 8px;
     font-size: 0.8rem;
   }
 
   .welcome-section {
-    padding: 20px 16px 18px;
-    margin-bottom: 16px;
+    margin: -14px -12px 18px;
+    padding: 32px 16px 28px;
   }
 
   .welcome-title {
-    font-size: 19px;
+    font-size: 23px;
+    margin-bottom: 10px;
   }
 
   .welcome-subtitle {
-    font-size: 12.5px;
-    margin-bottom: 16px;
-  }
-
-  .welcome-stats-row {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-  }
-
-  .welcome-stat-item {
-    border-right: none;
-  }
-
-  .welcome-stat-num {
-    font-size: 17px;
+    font-size: 14px;
+    max-width: 620px;
+    margin: 0 auto;
   }
 
   .content-area {
@@ -1351,6 +1468,7 @@ body {
     margin-bottom: 12px;
   }
 
+  .chart-header h2,
   .chart-header h3 {
     font-size: 14px;
   }
@@ -1505,7 +1623,7 @@ body {
   }
 
   .gateway-nav-item {
-    flex: 1 1 calc(50% - 4px);
+    flex: 1 1 50%;
     min-width: 0;
     min-height: 34px;
     padding: 6px 6px;
@@ -1520,8 +1638,17 @@ body {
     grid-template-columns: 1fr;
   }
 
-  .welcome-stats-row {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .welcome-section {
+    margin: -10px -10px 16px;
+    padding: 26px 14px 22px;
+  }
+
+  .welcome-title {
+    font-size: 20px;
+  }
+
+  .welcome-subtitle {
+    font-size: 13.5px;
   }
 
   .chart-container {
