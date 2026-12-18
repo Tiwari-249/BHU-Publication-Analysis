@@ -141,10 +141,203 @@ function initResearcherControls() {
   }
 }
 
+let docTypesCache = null;
+let docTypesFetchPromise = null;
+let docTypesRendered = false;
+let oaEvolutionRendered = false;
+let activePaneTimer = null;
+let pendingScrollResetPaneId = null;
+
+if (typeof history !== 'undefined' && 'scrollRestoration' in history) {
+  history.scrollRestoration = 'manual';
+}
+
+function resetSectionScrollPosition(targetPane) {
+  const se = document.scrollingElement || document.documentElement;
+  const scrollContainers = [
+    se,
+    document.documentElement,
+    document.body,
+    document.querySelector('.main-wrapper'),
+    document.querySelector('.content-area'),
+    targetPane
+  ];
+
+  if (typeof window.scrollTo === 'function') {
+    try {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    } catch {
+      window.scrollTo(0, 0);
+    }
+  }
+
+  scrollContainers.forEach(el => {
+    if (!el) return;
+    if (typeof el.scrollTo === 'function') {
+      try {
+        el.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      } catch {
+        el.scrollTop = 0;
+        el.scrollLeft = 0;
+      }
+    }
+    el.scrollTop = 0;
+    el.scrollLeft = 0;
+  });
+
+  document.querySelectorAll('.tab-pane.active .table-responsive, .yw-entity-menu').forEach(box => {
+    box.scrollTop = 0;
+    box.scrollLeft = 0;
+  });
+}
+
+function prefetchDocumentTypes() {
+  if (Array.isArray(docTypesCache)) return Promise.resolve(docTypesCache);
+  if (docTypesFetchPromise) return docTypesFetchPromise;
+
+  docTypesFetchPromise = fetch('/api/document_types')
+    .then(res => {
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return res.json();
+    })
+    .then(docs => {
+      docTypesCache = Array.isArray(docs) ? docs : [];
+      return docTypesCache;
+    })
+    .catch(err => {
+      docTypesFetchPromise = null;
+      throw err;
+    });
+
+  return docTypesFetchPromise;
+}
+
+async function ensurePublicationsPaneLoaded() {
+  const loadingEl = document.getElementById('doc-types-loading');
+
+  if (!docTypesRendered) {
+    if (loadingEl && !Array.isArray(docTypesCache)) {
+      loadingEl.hidden = false;
+    }
+    try {
+      const docs = await prefetchDocumentTypes();
+      if (Array.isArray(docs) && !docTypesRendered) {
+        renderDocumentTypes(docs);
+        docTypesRendered = true;
+      }
+    } catch (err) {
+      console.error('Error loading document types:', err);
+    } finally {
+      if (loadingEl) loadingEl.hidden = true;
+    }
+  }
+
+  if (!oaEvolutionRendered) {
+    renderOpenAccessEvolution();
+    oaEvolutionRendered = true;
+  }
+}
+
+function activateDashboardPane(targetPaneId, { updateHistory = true } = {}) {
+  const targetPane = document.getElementById(targetPaneId);
+  if (!targetPane) return;
+
+  const navItems = document.querySelectorAll('.nav-item');
+  const panes = document.querySelectorAll('.tab-pane');
+
+  navItems.forEach(n => {
+    n.classList.toggle('active', n.getAttribute('data-pane') === targetPaneId);
+  });
+  panes.forEach(p => p.classList.remove('active'));
+  targetPane.classList.add('active');
+
+  pendingScrollResetPaneId = targetPaneId;
+  resetSectionScrollPosition(targetPane);
+
+  if (updateHistory && typeof history !== 'undefined' && typeof history.pushState === 'function') {
+    const hash = targetPaneId === 'pane-overview' ? '#overview' : `#${targetPaneId.replace(/^pane-/, '')}`;
+    if (window.location.hash !== hash) {
+      history.pushState({ paneId: targetPaneId }, '', hash);
+    }
+  }
+
+  if (typeof requestAnimationFrame === 'function') {
+    requestAnimationFrame(() => {
+      if (pendingScrollResetPaneId === targetPaneId) {
+        resetSectionScrollPosition(targetPane);
+      }
+      requestAnimationFrame(() => {
+        if (pendingScrollResetPaneId === targetPaneId) {
+          resetSectionScrollPosition(targetPane);
+        }
+      });
+    });
+  }
+
+  if (targetPaneId === 'pane-publications') {
+    ensurePublicationsPaneLoaded();
+  }
+
+  const paneTitles = {
+    'pane-overview': { title: 'Institutional Overview & Executive Scorecard', desc: 'Comprehensive Scientometric Analytics of 48,677 Scopus Publication Baseline (1903–2027)' },
+    'pane-publications': { title: 'Publication Output & Document Types', desc: 'Distribution across Articles, Reviews, Conference Papers, and Open Access Evolution' },
+    'pane-departments': { title: 'Department-Wise Scientometric Performance', desc: 'Detailed Analytics across 110 Identified Academic Departments and Centers' },
+    'pane-institutes': { title: 'Institute & Faculty Research Performance', desc: 'Comparative Analysis across 17 University Institutes, Faculties, and Schools' },
+    'pane-researchers': { title: 'Faculty and Researcher Publications', desc: 'Individual Faculty & Researcher Publication Output, Total Citations, and Scholarly Performance' },
+    'pane-years': { title: 'Year-by-Year Research Productivity (1903–2027)', desc: '124 Years of Scholarly Contributions at Banaras Hindu University' },
+    'pane-year-wise-analysis': { title: 'Year-Wise Research Output and Citation Analysis', desc: 'Annual Productivity Trends, Disciplinary Comparisons, and Total Citations across Departments, Faculties, and Institutes (1903–2027)' },
+    'pane-international': { title: 'International Research Collaboration & Global Footprint', desc: 'Global Co-authorship Networks across 92 Countries, Continental Distributions, and Cross-Country Scientometric Impact' },
+    'pane-indian-universities': { title: 'Indian University & National Institutional Collaboration', desc: 'Synergy with 8,003 Indian Institutions: Premier Central Universities, IITs, NITs, AIIMS, CSIR, and ICAR Labs' }
+  };
+
+  const info = paneTitles[targetPaneId];
+  if (info) {
+    const titleEl = document.getElementById('top-title');
+    const descEl = document.getElementById('top-desc');
+    if (titleEl) titleEl.textContent = info.title;
+    if (descEl) descEl.textContent = info.desc;
+  }
+
+  if (activePaneTimer) clearTimeout(activePaneTimer);
+  activePaneTimer = setTimeout(() => {
+    if (targetPane) {
+      targetPane.querySelectorAll('canvas').forEach(canv => {
+        const chartInstance = Chart.getChart(canv);
+        if (chartInstance) {
+          chartInstance.resize();
+          chartInstance.update('none');
+        }
+      });
+    }
+    if (targetPaneId === 'pane-researchers' && !researchersLoadedOnce) {
+      loadResearchers(currentResearcherPage || 1);
+    }
+    if (targetPaneId === 'pane-year-wise-analysis') {
+      if (!yearWiseLoadedOnce) {
+        loadYearWiseModule();
+      } else if (typeof applyYearWiseFilters === 'function') {
+        applyYearWiseFilters();
+      }
+    }
+    if (targetPaneId === 'pane-collaboration' && networkInstance) {
+      networkInstance.fit();
+    }
+    if (targetPaneId === 'pane-international' && intlNetworkInstance) {
+      intlNetworkInstance.fit();
+    }
+    if (targetPaneId === 'pane-indian-universities' && indNetworkInstance) {
+      indNetworkInstance.fit();
+    }
+    if (pendingScrollResetPaneId === targetPaneId) {
+      resetSectionScrollPosition(targetPane);
+      pendingScrollResetPaneId = null;
+    }
+  }, 60);
+}
+
 // Navigation Handling
 function initNavigation() {
   const navItems = document.querySelectorAll('.nav-item');
-  const panes = document.querySelectorAll('.tab-pane');
   const fixedTop = document.querySelector('.gateway-fixed-top');
 
   function syncFixedHeaderOffset() {
@@ -160,6 +353,15 @@ function initNavigation() {
     document.fonts.ready.then(syncFixedHeaderOffset);
   }
 
+  ['wheel', 'touchmove', 'keydown'].forEach(evtName => {
+    window.addEventListener(evtName, (ev) => {
+      if (evtName === 'keydown' && !['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Space', 'Home', 'End'].includes(ev.code)) {
+        return;
+      }
+      pendingScrollResetPaneId = null;
+    }, { passive: true });
+  });
+
   let resizeTimer;
   window.addEventListener('resize', () => {
     syncFixedHeaderOffset();
@@ -174,71 +376,40 @@ function initNavigation() {
     }, 100);
   });
 
-  const paneTitles = {
-    'pane-overview': { title: 'Institutional Overview & Executive Scorecard', desc: 'Comprehensive Scientometric Analytics of 48,677 Scopus Publication Baseline (1903–2027)' },
-    'pane-publications': { title: 'Publication Output & Document Types', desc: 'Distribution across Articles, Reviews, Conference Papers, and Open Access Evolution' },
-    'pane-departments': { title: 'Department-Wise Scientometric Performance', desc: 'Detailed Analytics across 110 Identified Academic Departments and Centers' },
-    'pane-institutes': { title: 'Institute & Faculty Research Performance', desc: 'Comparative Analysis across 17 University Institutes, Faculties, and Schools' },
-    'pane-researchers': { title: 'Faculty and Researcher Publications', desc: 'Individual Faculty & Researcher Publication Output, Total Citations, and Scholarly Performance' },
-    'pane-years': { title: 'Year-by-Year Research Productivity (1903–2027)', desc: '124 Years of Scholarly Contributions at Banaras Hindu University' },
-    'pane-year-wise-analysis': { title: 'Year-Wise Research Output and Citation Analysis', desc: 'Annual Productivity Trends, Disciplinary Comparisons, and Total Citations across Departments, Faculties, and Institutes (1903–2027)' },
-    'pane-international': { title: 'International Research Collaboration & Global Footprint', desc: 'Global Co-authorship Networks across 92 Countries, Continental Distributions, and Cross-Country Scientometric Impact' },
-    'pane-indian-universities': { title: 'Indian University & National Institutional Collaboration', desc: 'Synergy with 8,003 Indian Institutions: Premier Central Universities, IITs, NITs, AIIMS, CSIR, and ICAR Labs' }
-  };
-
   navItems.forEach(item => {
     item.addEventListener('click', () => {
       const targetPaneId = item.getAttribute('data-pane');
-      navItems.forEach(n => {
-        n.classList.toggle('active', n.getAttribute('data-pane') === targetPaneId);
-      });
-      panes.forEach(p => p.classList.remove('active'));
-
-      const targetPane = document.getElementById(targetPaneId);
-      if (targetPane) targetPane.classList.add('active');
-
-      const info = paneTitles[targetPaneId];
-      if (info) {
-        const titleEl = document.getElementById('top-title');
-        const descEl = document.getElementById('top-desc');
-        if (titleEl) titleEl.textContent = info.title;
-        if (descEl) descEl.textContent = info.desc;
-      }
-
-      // Allow DOM reflow and then trigger resize/update on all Chart.js instances in this tab
-      setTimeout(() => {
-        window.dispatchEvent(new Event('resize'));
-        if (targetPane) {
-          targetPane.querySelectorAll('canvas').forEach(canv => {
-            const chartInstance = Chart.getChart(canv);
-            if (chartInstance) {
-              chartInstance.resize();
-              chartInstance.update('none');
-            }
-          });
-        }
-        if (targetPaneId === 'pane-researchers' && !researchersLoadedOnce) {
-          loadResearchers(currentResearcherPage || 1);
-        }
-        if (targetPaneId === 'pane-year-wise-analysis') {
-          if (!yearWiseLoadedOnce) {
-            loadYearWiseModule();
-          } else if (typeof applyYearWiseFilters === 'function') {
-            applyYearWiseFilters();
-          }
-        }
-        if (targetPaneId === 'pane-collaboration' && networkInstance) {
-          networkInstance.fit();
-        }
-        if (targetPaneId === 'pane-international' && intlNetworkInstance) {
-          intlNetworkInstance.fit();
-        }
-        if (targetPaneId === 'pane-indian-universities' && indNetworkInstance) {
-          indNetworkInstance.fit();
-        }
-      }, 60);
+      if (typeof item.blur === 'function') item.blur();
+      activateDashboardPane(targetPaneId, { updateHistory: true });
     });
   });
+
+  window.addEventListener('popstate', (event) => {
+    const fromState = event.state && event.state.paneId;
+    const rawHash = (window.location.hash || '').replace(/^#/, '');
+    const fromHash = rawHash ? (rawHash === 'overview' ? 'pane-overview' : `pane-${rawHash}`) : 'pane-overview';
+    const targetPaneId = document.getElementById(fromState) ? fromState : (document.getElementById(fromHash) ? fromHash : 'pane-overview');
+    activateDashboardPane(targetPaneId, { updateHistory: false });
+  });
+
+  window.addEventListener('pageshow', () => {
+    const activePane = document.querySelector('.tab-pane.active');
+    resetSectionScrollPosition(activePane);
+  });
+
+  const initialHash = (window.location.hash || '').replace(/^#/, '');
+  const initialPaneId = initialHash && initialHash !== 'overview' && document.getElementById(`pane-${initialHash}`)
+    ? `pane-${initialHash}`
+    : 'pane-overview';
+
+  if (typeof history !== 'undefined' && typeof history.replaceState === 'function') {
+    history.replaceState({ paneId: initialPaneId }, '', window.location.hash || '#overview');
+  }
+  if (initialPaneId !== 'pane-overview') {
+    activateDashboardPane(initialPaneId, { updateHistory: false });
+  } else {
+    resetSectionScrollPosition(document.getElementById('pane-overview'));
+  }
 }
 
 // Load Dropdown Options
@@ -295,28 +466,42 @@ async function loadFilterOptions() {
 
 // Load Core Data & Render Charts
 async function loadDashboardData() {
-  // 1. KPIs
-  try {
-    const kpiRes = await fetch('/api/kpis');
-    if (!kpiRes.ok) throw new Error(`HTTP ${kpiRes.status}`);
-    const kpis = await kpiRes.json();
-    renderKPIs(kpis);
-  } catch (err) {
-    console.error('Error loading KPIs:', err);
-  }
-
-  // 2. Annual Trends
-  try {
-    const trendsRes = await fetch('/api/annual_trends');
-    if (!trendsRes.ok) throw new Error(`HTTP ${trendsRes.status}`);
-    const trends = await trendsRes.json();
-    if (Array.isArray(trends)) {
-      renderAnnualCharts(trends);
-      renderAnnualTable(trends);
+  // 1. KPIs & 2. Annual Trends (fetched concurrently without stale caching)
+  const kpiPromise = (async () => {
+    try {
+      const kpiRes = await fetch('/api/kpis', { cache: 'no-store' });
+      if (!kpiRes.ok) throw new Error(`HTTP ${kpiRes.status}`);
+      const kpis = await kpiRes.json();
+      renderKPIs(kpis);
+    } catch (err) {
+      console.error('Error loading KPIs:', err);
     }
-  } catch (err) {
-    console.error('Error loading annual trends:', err);
-  }
+  })();
+
+  const trendsPromise = (async () => {
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        const trendsRes = await fetch('/api/annual_trends', { cache: 'no-store' });
+        if (!trendsRes.ok) throw new Error(`HTTP ${trendsRes.status}`);
+        const trends = await trendsRes.json();
+        if (Array.isArray(trends) && trends.length > 0) {
+          renderAnnualCharts(trends);
+          renderAnnualTable(trends);
+          return;
+        }
+        throw new Error('Empty annual_trends payload');
+      } catch (err) {
+        if (attempt === 1) {
+          console.error('Error loading annual trends:', err);
+        }
+      }
+    }
+  })();
+
+  await Promise.all([kpiPromise, trendsPromise]);
+
+  // Pre-fetch Document Types immediately in background without waiting on Departments/Institutes
+  prefetchDocumentTypes().catch(err => console.error('Error prefetching document types:', err));
 
   // 3. Departments
   try {
@@ -344,17 +529,10 @@ async function loadDashboardData() {
     console.error('Error loading institutes:', err);
   }
 
-  // 5. Document Types & Open Access Evolution
-  try {
-    const docRes = await fetch('/api/document_types');
-    if (!docRes.ok) throw new Error(`HTTP ${docRes.status}`);
-    const docs = await docRes.json();
-    if (Array.isArray(docs)) {
-      renderDocumentTypes(docs);
-    }
-    renderOpenAccessEvolution();
-  } catch (err) {
-    console.error('Error loading document types:', err);
+  // 5. Render Publication Output charts immediately only if that pane is active; otherwise defer until visited
+  const pubPane = document.getElementById('pane-publications');
+  if (pubPane && pubPane.classList.contains('active')) {
+    ensurePublicationsPaneLoaded();
   }
 
   // 7. Collaboration Networks & Directories
@@ -407,10 +585,27 @@ function renderKPIs(kpis) {
 
 function renderAnnualCharts(trends) {
   // Annual Research Productivity & Citation Accumulation: Filtered strictly for 2000 to 2027
-  const recentTrends = trends.filter(t => t.year >= 2000 && t.year <= 2027);
-  const years = recentTrends.map(t => t.year);
-  const pubs = recentTrends.map(t => t.total_pubs);
-  const cits = recentTrends.map(t => t.total_cits);
+  const recentTrends = (Array.isArray(trends) ? trends : [])
+    .filter(t => {
+      const yr = Number(t && t.year);
+      return Number.isFinite(yr) && yr >= 2000 && yr <= 2027;
+    })
+    .sort((a, b) => Number(a.year) - Number(b.year));
+
+  const years = recentTrends.map(t => Number(t.year));
+  const pubs = recentTrends.map(t => {
+    const n = Number(t.total_pubs ?? t.publications ?? 0);
+    return Number.isFinite(n) ? n : 0;
+  });
+  const cits = recentTrends.map(t => {
+    const n = Number(t.total_cits ?? t.citations ?? 0);
+    return Number.isFinite(n) ? n : 0;
+  });
+
+  if (recentTrends.length === 0 || (Math.max(...pubs, 0) <= 0 && Math.max(...cits, 0) <= 0)) {
+    console.warn('Skipping Publications & Citations By Year chart render: missing numeric annual trend data');
+    return;
+  }
 
   // Combo Chart (Bar + Line Graph): Annual Publications as Bars, Annual Citations as Line
   const ctxPubs = document.getElementById('chart-annual-pubs');
@@ -458,6 +653,9 @@ function renderAnnualCharts(trends) {
         responsive: true,
         maintainAspectRatio: false,
         resizeDelay: 50,
+        layout: {
+          padding: { top: 6, right: 8, bottom: 6, left: 4 }
+        },
         interaction: {
           mode: 'index',
           intersect: false
@@ -886,28 +1084,33 @@ async function loadDepartmentProfile() {
 function renderDocumentTypes(docs) {
   const tbody = document.querySelector('#table-doc-types tbody');
   if (tbody) {
-    tbody.innerHTML = '';
+    const fragment = document.createDocumentFragment();
     docs.forEach(d => {
       const tr = document.createElement('tr');
       tr.innerHTML = `
-        <td><strong>${d.doc_type || 'Unspecified'}</strong></td>
-        <td>${d.total_pubs.toLocaleString()}</td>
+        <td><strong>${escapeHtml(d.doc_type || 'Unspecified')}</strong></td>
+        <td>${Number(d.total_pubs || 0).toLocaleString()}</td>
         <td>${d.percentage}%</td>
-        <td>${d.total_cits.toLocaleString()}</td>
+        <td>${Number(d.total_cits || 0).toLocaleString()}</td>
         <td>${formatAvgCits(d.avg_cits)}</td>
       `;
-      tbody.appendChild(tr);
+      fragment.appendChild(tr);
     });
+    tbody.replaceChildren(fragment);
   }
 
   const ctx = document.getElementById('chart-doc-types');
   if (ctx && window.Chart) {
-    new Chart(ctx, {
+    if (charts.docTypes) {
+      charts.docTypes.destroy();
+    }
+    const topDocs = docs.slice(0, 6);
+    charts.docTypes = new Chart(ctx, {
       type: 'pie',
       data: {
-        labels: docs.slice(0, 6).map(d => d.doc_type || 'Other'),
+        labels: topDocs.map(d => d.doc_type || 'Other'),
         datasets: [{
-          data: docs.slice(0, 6).map(d => d.total_pubs),
+          data: topDocs.map(d => d.total_pubs),
           backgroundColor: ['#194C70', '#E7C65B', '#2B6A94', '#173F60', '#5A90B5', '#C8A63C']
         }]
       },

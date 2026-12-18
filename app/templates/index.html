@@ -13,7 +13,7 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-  <link rel="stylesheet" href="/static/css/style.css">
+  <link rel="stylesheet" href="/static/css/style.css?v=20261217b">
   <!-- Chart.js and Vis.js from CDN with robust fallbacks -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
   <script src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
@@ -31,8 +31,11 @@
       <header class="gateway-header" id="gateway-header">
         <div class="gateway-header-inner">
           <div class="gateway-header-left">
-            <img src="/static/images/bhu_logo.jpg"
-              alt="Banaras Hindu University — काशी हिन्दू विश्वविद्यालय Official Logo" class="gateway-logo-lockup">
+            <a href="/" class="gateway-logo-link" aria-label="Banaras Hindu University – Home"
+              title="Banaras Hindu University – Home">
+              <img src="/static/images/bhu_logo.jpg"
+                alt="Banaras Hindu University — काशी हिन्दू विश्वविद्यालय Official Logo" class="gateway-logo-lockup">
+            </a>
           </div>
           <div class="gateway-header-right">
             <h1 class="gateway-dashboard-title">BHU Research Analytics Dashboard</h1>
@@ -57,7 +60,7 @@
             Faculty</button>
           <button type="button" class="gateway-nav-item nav-item" data-pane="pane-researchers">Faculty &amp;
             Researchers</button>
-          <button type="button" class="gateway-nav-item nav-item" data-pane="pane-years">Year-wise Analysis</button>
+          <button type="button" class="gateway-nav-item nav-item" data-pane="pane-years">Year-Wise Analysis</button>
           <button type="button" class="gateway-nav-item nav-item" data-pane="pane-year-wise-analysis">Year-Wise
             Trends</button>
           <button type="button" class="gateway-nav-item nav-item" data-pane="pane-indian-universities">Indian
@@ -74,34 +77,12 @@
 
       <!-- PANE 1: INSTITUTIONAL OVERVIEW -->
       <section id="pane-overview" class="tab-pane active">
-        <!-- INSTITUTIONAL WELCOME SECTION (BHU Gateway Style) -->
+        <!-- INSTITUTIONAL WELCOME HERO SECTION (BHU e-Resource Gateway Style) -->
         <div class="welcome-section">
           <h2 class="welcome-title">Welcome to BHU Research Analytics Dashboard</h2>
           <p class="welcome-subtitle">Explore Banaras Hindu University's scholarly research output, citation impact,
             departmental performance, faculty profiles, and national &amp; international collaborations across 48,677
             Scopus-indexed publication records from 1903 to 2027.</p>
-          <div class="welcome-stats-row">
-            <div class="welcome-stat-item">
-              <span class="welcome-stat-num">48,676</span>
-              <span class="welcome-stat-lbl">Publications</span>
-            </div>
-            <div class="welcome-stat-item">
-              <span class="welcome-stat-num">1,093,423</span>
-              <span class="welcome-stat-lbl">Citations</span>
-            </div>
-            <div class="welcome-stat-item">
-              <span class="welcome-stat-num">291</span>
-              <span class="welcome-stat-lbl">h-index</span>
-            </div>
-            <div class="welcome-stat-item">
-              <span class="welcome-stat-num">92</span>
-              <span class="welcome-stat-lbl">Countries</span>
-            </div>
-            <div class="welcome-stat-item">
-              <span class="welcome-stat-num">110</span>
-              <span class="welcome-stat-lbl">Departments</span>
-            </div>
-          </div>
         </div>
 
         <!-- University Headline KPIs -->
@@ -168,7 +149,7 @@
           <div class="chart-card publications-citations-chart">
             <div class="chart-header">
               <div>
-                <h3>Publications & Citations By Year</h3>
+                <h2>Publications & Citations By Year</h2>
                 <!-- <p>Combo visualization: Annual Publications (bars in Navy Blue) and Annual Citations (line in
                   Institutional Orange) across publication years (2000–2027)</p> -->
               </div>
@@ -214,7 +195,13 @@
                 <p>Articles, Reviews, Conference Papers, Book Chapters, Books</p>
               </div>
             </div>
-            <div class="chart-container"><canvas id="chart-doc-types"></canvas></div>
+            <div class="chart-container" id="doc-types-chart-container">
+              <div class="chart-loading-overlay" id="doc-types-loading" role="status" aria-live="polite" hidden>
+                <span class="chart-loading-spinner" aria-hidden="true"></span>
+                <span>Loading Document Type Distribution…</span>
+              </div>
+              <canvas id="chart-doc-types"></canvas>
+            </div>
           </div>
 
           <div class="chart-card">
@@ -759,14 +746,15 @@
 
         <!-- Global Network Graph -->
         <div class="chart-card" style="margin-bottom: 24px;">
-          <div class="chart-header">
-            <div>
+          <div class="chart-header network-header">
+            <div class="network-header-content">
               <h3>Interactive Global Collaboration Network (BHU Core)</h3>
-              <p>BHU at the center connected to 92 collaborating countries. Node size reflects publication volume; edge
-                thickness indicates co-authorship frequency; node colors indicate geographical continents. Drag, zoom,
-                and click nodes to explore.</p>
+              <p class="network-header-description">BHU at the center connected to 92 collaborating countries. Node size
+                reflects publication volume; edge thickness indicates co-authorship frequency; node colors indicate
+                geographical continents. Drag, zoom, and click nodes to explore.</p>
             </div>
-            <button class="btn btn-outline" onclick="fitIntlNetwork()">Reset Network View</button>
+            <button type="button" class="btn btn-outline network-reset-button" onclick="fitIntlNetwork()">Reset
+              Network View</button>
           </div>
           <div id="intl-network-container"></div>
           <div style="display: flex; gap: 15px; margin-top: 12px; font-size: 12px; flex-wrap: wrap;">
@@ -931,14 +919,15 @@
 
         <!-- Indian University Collaboration Network -->
         <div class="chart-card" style="margin-bottom: 24px;">
-          <div class="chart-header">
-            <div>
+          <div class="chart-header network-header">
+            <div class="network-header-content">
               <h3>Interactive Indian Institutional Collaboration Network (BHU Hub)</h3>
-              <p>BHU at the hub connected to top collaborating Indian universities, IITs, AIIMS, CSIR, and ICAR
-                institutions. Node colors represent institutional sectors; edge width is proportional to joint
-                publication volume. Drag, zoom, and click nodes to explore.</p>
+              <p class="network-header-description">BHU at the hub connected to top collaborating Indian universities,
+                IITs, AIIMS, CSIR, and ICAR institutions. Node colors represent institutional sectors; edge width is
+                proportional to joint publication volume. Drag, zoom, and click nodes to explore.</p>
             </div>
-            <button class="btn btn-outline" onclick="fitIndianNetwork()">Reset Network View</button>
+            <button type="button" class="btn btn-outline network-reset-button" onclick="fitIndianNetwork()">Reset
+              Network View</button>
           </div>
           <div id="indian-network-container"></div>
           <div style="display: flex; gap: 15px; margin-top: 12px; font-size: 12px; flex-wrap: wrap;">
@@ -1210,7 +1199,7 @@
     </div>
   </div>
 
-  <script src="/static/js/dashboard.js"></script>
+  <script src="/static/js/dashboard.js?v=20261217b"></script>
 </body>
 
 </html>
