@@ -119,7 +119,7 @@ async function showDepartmentCollaborationProfile(deptName) {
     const res = await fetch(`/api/department_collaboration_profile/${encodeURIComponent(deptName)}`);
     const data = await res.json();
     if (data.error) {
-      box.innerHTML = `<p style="color: #ef4444; font-size: 13px;">${data.error}</p>`;
+      box.innerHTML = `<p style="color: #ef4444; font-size: 0.8125rem;">${data.error}</p>`;
       return;
     }
 
@@ -127,35 +127,35 @@ async function showDepartmentCollaborationProfile(deptName) {
     if (data.collaborating_departments && data.collaborating_departments.length > 0) {
       data.collaborating_departments.slice(0, 10).forEach(p => {
         partnersHtml += `
-          <div style="display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid #f1f5f9; font-size: 12px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid #f1f5f9; font-size: 0.75rem;">
             <span style="color: #334155; font-weight: 500;">${p.department}</span>
             <span class="badge badge-maroon" style="cursor: pointer;" onclick="openEdgeCollaborationModal('${deptName}', '${p.department}')">${p.joint_publications} pubs</span>
           </div>
         `;
       });
     } else {
-      partnersHtml = '<p style="color: #94a3b8; font-size: 12px;">No joint internal collaborations found.</p>';
+      partnersHtml = '<p style="color: #94a3b8; font-size: 0.75rem;">No joint internal collaborations found.</p>';
     }
 
     box.innerHTML = `
       <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px;">
-        <h4 style="font-size: 14px; font-weight: 700; color: var(--bhu-navy); margin: 0;">${data.department}</h4>
-        <button class="btn btn-outline" style="padding: 2px 6px; font-size: 10px;" onclick="resetNetworkView()">Clear</button>
+        <h4 style="font-size: 0.875rem; font-weight: 700; color: var(--bhu-navy); margin: 0;">${data.department}</h4>
+        <button class="btn btn-outline" style="padding: 2px 6px; font-size: 0.625rem;" onclick="resetNetworkView()">Clear</button>
       </div>
-      <div style="font-size: 11px; color: var(--bhu-text-muted); margin-bottom: 12px;">
+      <div style="font-size: 0.6875rem; color: var(--bhu-text-muted); margin-bottom: 12px;">
         Institute: <strong style="color: #334155;">${data.institute}</strong>
       </div>
       <div class="kpi-grid" style="grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px;">
         <div class="kpi-card" style="padding: 8px;">
-          <div class="kpi-label" style="font-size: 10px;">Total Pubs</div>
-          <div class="kpi-value" style="font-size: 16px;">${data.total_publications.toLocaleString()}</div>
+          <div class="kpi-label" style="font-size: 0.625rem;">Total Pubs</div>
+          <div class="kpi-value" style="font-size: 1rem;">${data.total_publications.toLocaleString()}</div>
         </div>
         <div class="kpi-card gold" style="padding: 8px;">
-          <div class="kpi-label" style="font-size: 10px;">Partners</div>
-          <div class="kpi-value" style="font-size: 16px;">${data.collaborating_department_count}</div>
+          <div class="kpi-label" style="font-size: 0.625rem;">Partners</div>
+          <div class="kpi-value" style="font-size: 1rem;">${data.collaborating_department_count}</div>
         </div>
       </div>
-      <h5 style="font-size: 12px; font-weight: 700; color: #475569; margin: 10px 0 6px 0;">Top Collaborating Departments:</h5>
+      <h5 style="font-size: 0.75rem; font-weight: 700; color: #475569; margin: 10px 0 6px 0;">Top Collaborating Departments:</h5>
       <div style="max-height: 280px; overflow-y: auto;">
         ${partnersHtml}
       </div>
@@ -170,10 +170,10 @@ function resetDepartmentProfileBox() {
   if (!box) return;
   box.innerHTML = `
     <div style="text-align: center; color: var(--bhu-text-muted); padding: 40px 10px;">
-      <span style="font-size: 32px; display: block; margin-bottom: 8px;">🕸️</span>
+      <span style="font-size: 2rem; display: block; margin-bottom: 8px;">🕸️</span>
       <strong style="display: block; color: var(--bhu-navy); margin-bottom: 6px;">Department Profile</strong>
-      <p style="font-size: 12px; line-height: 1.4;">Click any department node in the network to inspect its collaboration partners and joint publication volumes.</p>
-      <div style="margin-top: 20px; text-align: left; background: #f8fafc; padding: 12px; border-radius: 6px; font-size: 11px;">
+      <p style="font-size: 0.75rem; line-height: 1.4;">Click any department node in the network to inspect its collaboration partners and joint publication volumes.</p>
+      <div style="margin-top: 20px; text-align: left; background: #f8fafc; padding: 12px; border-radius: 6px; font-size: 0.6875rem;">
         <strong style="color: var(--bhu-maroon); display: block; margin-bottom: 4px;">Interaction Tips:</strong>
         • <strong>Click Node:</strong> Highlight direct departmental links & load profile<br>
         • <strong>Click Edge:</strong> View joint publications & citations<br>
@@ -343,7 +343,7 @@ async function openEdgeCollaborationModal(dept1, dept2) {
           <td><strong>${p.Year}</strong></td>
           <td><span class="badge badge-maroon">${p.Citations.toLocaleString()}</span></td>
           <td><strong>${p.Title}</strong></td>
-          <td style="max-width: 260px; font-size: 12px;" title="${p.Authors || ''}">${p.Authors || '-'}</td>
+          <td style="max-width: 260px; font-size: 0.75rem;" title="${p.Authors || ''}">${p.Authors || '-'}</td>
           <td><em>${p.Journal || '-'}</em></td>
           <td>${doiLink}</td>
         `;
@@ -381,7 +381,7 @@ async function loadCollaborationPairs() {
         <td><strong>${p.Joint_Publications.toLocaleString()}</strong></td>
         <td>${p.Joint_Citations.toLocaleString()}</td>
         <td><span class="badge ${badgeClass}">${p.Cross_Institute_Collaboration}</span></td>
-        <td><button class="btn btn-outline" style="padding: 3px 8px; font-size: 11px;" onclick="openEdgeCollaborationModal('${p.Department_1.replace(/'/g, "\\'")}', '${p.Department_2.replace(/'/g, "\\'")}')">View Papers</button></td>
+        <td><button class="btn btn-outline" style="padding: 3px 8px; font-size: 0.6875rem;" onclick="openEdgeCollaborationModal('${p.Department_1.replace(/'/g, "\\'")}', '${p.Department_2.replace(/'/g, "\\'")}')">View Papers</button></td>
       `;
       tbody.appendChild(tr);
     });
@@ -640,7 +640,7 @@ function renderSubjectsTable(subjects) {
       <td><strong>${s.average_citations}</strong></td>
       <td><small>${topDept}</small></td>
       <td><small>${topInst}</small></td>
-      <td><button class="btn btn-outline" style="padding: 4px 8px; font-size: 11px;" onclick="openSubjectPublicationsModal('${s.subject_area.replace(/'/g, "\\'")}')">View Publications</button></td>
+      <td><button class="btn btn-outline" style="padding: 4px 8px; font-size: 0.6875rem;" onclick="openSubjectPublicationsModal('${s.subject_area.replace(/'/g, "\\'")}')">View Publications</button></td>
     `;
     tbody.appendChild(tr);
   });
@@ -895,15 +895,15 @@ function renderDomainKeywords() {
   const currentDomainName = sel.value;
   const domainObj = allDomainsData.find(d => d.domain === currentDomainName);
   if (!domainObj || !domainObj.top_keywords) {
-    container.innerHTML = '<p style="color: #94a3b8; font-size: 12px;">No keywords recorded.</p>';
+    container.innerHTML = '<p style="color: #94a3b8; font-size: 0.75rem;">No keywords recorded.</p>';
     return;
   }
 
   container.innerHTML = '';
   domainObj.top_keywords.forEach(k => {
     const pill = document.createElement('span');
-    pill.style.cssText = 'cursor: pointer; background: #e0f2fe; color: #0369a1; padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; transition: transform 0.15s ease;';
-    pill.innerHTML = `<span>${k.keyword}</span> <span style="background: #0284c7; color: #fff; border-radius: 10px; padding: 1px 6px; font-size: 10px;">${k.count.toLocaleString()}</span>`;
+    pill.style.cssText = 'cursor: pointer; background: #e0f2fe; color: #0369a1; padding: 6px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; transition: transform 0.15s ease;';
+    pill.innerHTML = `<span>${k.keyword}</span> <span style="background: #0284c7; color: #fff; border-radius: 10px; padding: 1px 6px; font-size: 0.625rem;">${k.count.toLocaleString()}</span>`;
     pill.onmouseover = () => { pill.style.transform = 'scale(1.05)'; };
     pill.onmouseout = () => { pill.style.transform = 'scale(1.0)'; };
     pill.onclick = () => searchPublicationsByKeyword(k.keyword);
@@ -930,7 +930,7 @@ function renderDomainsTable(domains) {
       <td><span style="color: ${d.growth_rate >= 0 ? '#16a34a' : '#ef4444'}; font-weight: 700;">${d.growth_rate >= 0 ? '+' : ''}${d.growth_rate}%</span></td>
       <td>${statusBadge}</td>
       <td><small>${topDept}</small></td>
-      <td><button class="btn btn-outline" style="padding: 4px 8px; font-size: 11px;" onclick="openDomainPublicationsModal('${d.domain.replace(/'/g, "\\'")}')">View Publications</button></td>
+      <td><button class="btn btn-outline" style="padding: 4px 8px; font-size: 0.6875rem;" onclick="openDomainPublicationsModal('${d.domain.replace(/'/g, "\\'")}')">View Publications</button></td>
     `;
     tbody.appendChild(tr);
   });
@@ -1008,7 +1008,7 @@ function populateDrilldownTable(publications) {
       <td><strong>${p.Year}</strong></td>
       <td><span class="badge badge-maroon">${p.Citations.toLocaleString()}</span></td>
       <td><strong>${p.Title}</strong></td>
-      <td style="max-width: 260px; font-size: 12px;" title="${p.Authors || ''}">${p.Authors || '-'}</td>
+      <td style="max-width: 260px; font-size: 0.75rem;" title="${p.Authors || ''}">${p.Authors || '-'}</td>
       <td><em>${p.Journal || '-'}</em></td>
       <td>${doiLink}</td>
     `;

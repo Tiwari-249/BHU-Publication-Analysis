@@ -24,8 +24,28 @@
   <!-- MAIN WRAPPER -->
   <div class="main-wrapper">
 
-    <!-- FIXED INSTITUTIONAL HEADER & NAVIGATION WRAPPER -->
+    <!-- INSTITUTIONAL HEADER & NAVIGATION WRAPPER -->
     <div class="gateway-fixed-top">
+
+      <!-- TOP BHU UTILITY BAR -->
+      <div class="gateway-utility-bar" role="region" aria-label="Institutional Utility Bar">
+        <div class="gateway-utility-inner">
+          <div class="gateway-utility-left">
+            <a href="mailto:clbhu@bhu.ac.in" class="gateway-utility-email">Email : clbhu@bhu.ac.in</a>
+          </div>
+          <div class="gateway-utility-right">
+            <span class="gateway-textsize-label" id="gateway-textsize-label">Textsize :</span>
+            <div class="gateway-textsize-controls" role="group" aria-labelledby="gateway-textsize-label">
+              <button type="button" class="gateway-textsize-btn" data-textsize="lg" aria-pressed="false"
+                title="Increase text size">A+</button>
+              <button type="button" class="gateway-textsize-btn active" data-textsize="md" aria-pressed="true"
+                title="Default text size">A</button>
+              <button type="button" class="gateway-textsize-btn" data-textsize="sm" aria-pressed="false"
+                title="Decrease text size">A-</button>
+            </div>
+          </div>
+        </div>
+      </div>
 
       <!-- INSTITUTIONAL WHITE HEADER -->
       <header class="gateway-header" id="gateway-header">
@@ -60,7 +80,6 @@
             Faculty</button>
           <button type="button" class="gateway-nav-item nav-item" data-pane="pane-researchers">Faculty &amp;
             Researchers</button>
-          <button type="button" class="gateway-nav-item nav-item" data-pane="pane-years">Year-Wise Analysis</button>
           <button type="button" class="gateway-nav-item nav-item" data-pane="pane-year-wise-analysis">Year-Wise
             Trends</button>
           <button type="button" class="gateway-nav-item nav-item" data-pane="pane-indian-universities">Indian
@@ -117,7 +136,7 @@
         <!-- Dedicated International Research Collaboration Indicators -->
         <div style="margin: 20px 0 10px 0;">
           <h3
-            style="font-size: 14px; font-weight: 700; color: var(--bhu-primary); display: flex; align-items: center; gap: 8px;">
+            style="font-size: 0.875rem; font-weight: 700; color: var(--bhu-primary); display: flex; align-items: center; gap: 8px;">
             <i class="bi bi-globe2" style="color: var(--bhu-primary);"></i> International Research Collaboration &
             Global Footprint Indicators
           </h3>
@@ -293,12 +312,12 @@
             </div>
             <div style="display: flex; gap: 8px;">
               <a href="/api/export/institutional_report_docx" class="btn btn-primary"
-                style="padding: 6px 14px; font-size: 12px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;"
+                style="padding: 6px 14px; font-size: 0.75rem; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;"
                 download>
                 <i class="bi bi-file-earmark-word"></i> Download Report Docx (.docx)
               </a>
               <a href="/api/export/institutional_report_excel" class="btn btn-gold"
-                style="padding: 6px 14px; font-size: 12px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;"
+                style="padding: 6px 14px; font-size: 0.75rem; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;"
                 download>
                 <i class="bi bi-file-earmark-excel"></i> Download Full Report Workbook (.xlsx)
               </a>
@@ -344,7 +363,7 @@
                 <h3>Institute Total Publications Ranking</h3>
                 <p>Scholarly publication output across BHU institutes & faculties</p>
               </div>
-              <button class="btn btn-outline" style="padding: 2px 8px; font-size: 11px;"
+              <button class="btn btn-outline" style="padding: 2px 8px; font-size: 0.6875rem;"
                 onclick="toggleChartFullscreen('chart-inst-pubs')">⛶ Expand</button>
             </div>
             <div class="chart-container"><canvas id="chart-inst-pubs"></canvas></div>
@@ -357,7 +376,7 @@
                 <p>Total Citations = Sum of citations received by publication records associated with each
                   institute/faculty</p>
               </div>
-              <button class="btn btn-outline" style="padding: 2px 8px; font-size: 11px;"
+              <button class="btn btn-outline" style="padding: 2px 8px; font-size: 0.6875rem;"
                 onclick="toggleChartFullscreen('chart-inst-cits')">⛶ Expand</button>
             </div>
             <div class="chart-container"><canvas id="chart-inst-cits"></canvas></div>
@@ -373,12 +392,12 @@
             </div>
             <div style="display: flex; gap: 8px;">
               <a href="/api/export/institutional_report_docx" class="btn btn-primary"
-                style="padding: 6px 14px; font-size: 12px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;"
+                style="padding: 6px 14px; font-size: 0.75rem; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;"
                 download>
                 <i class="bi bi-file-earmark-word"></i> Download Report Docx (.docx)
               </a>
               <a href="/api/export/institutional_report_excel" class="btn btn-gold"
-                style="padding: 6px 14px; font-size: 12px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;"
+                style="padding: 6px 14px; font-size: 0.75rem; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;"
                 download>
                 <i class="bi bi-file-earmark-excel"></i> Download Full Report Workbook (.xlsx)
               </a>
@@ -472,58 +491,7 @@
 
       <!--This is the repeated and this is the old one graph-->
 
-      <!-- PANE 6: YEAR-WISE ANALYSIS -->
-      <section id="pane-years" class="tab-pane">
-
-
-        <div class="chart-card">
-          <div class="chart-header">
-            <div>
-              <h3>Annual Research Productivity Matrix</h3>
-              <p>Detailed yearly records, unique publications, citations, and collaboration counts</p>
-            </div>
-          </div>
-          <div class="table-responsive standard-table-wrap">
-            <table class="data-table standard-data-table" id="table-annual">
-              <thead>
-                <tr>
-                  <th>Year</th>
-                  <th>Total Publications</th>
-                  <th>Unique Publications</th>
-                  <th>Total Citations</th>
-                  <th>Average Citations / Pub</th>
-                  <th>International Collab</th>
-                  <th>Interdepartmental Collab</th>
-                </tr>
-              </thead>
-              <tbody></tbody>
-            </table>
-          </div>
-          <div class="pagination standard-pagination" id="annual-pagination">
-            <div class="pagination-meta">
-              <span id="annual-page-info">Showing 1–10 records</span>
-              <label class="rows-per-page-label" for="annual-page-size">Rows per page:
-                <select id="annual-page-size" class="filter-select rows-per-page-select"
-                  onchange="onAnnualPageSizeChange()">
-                  <option value="10" selected>10</option>
-                  <option value="25">25</option>
-                  <option value="50">50</option>
-                  <option value="100">100</option>
-                </select>
-              </label>
-            </div>
-            <div class="pagination-controls">
-              <button type="button" class="btn btn-outline" id="annual-prev-btn"
-                onclick="goToAnnualPage(currentAnnualPage - 1)">Previous</button>
-              <div id="annual-page-numbers" class="pagination-numbers"></div>
-              <button type="button" class="btn btn-outline" id="annual-next-btn"
-                onclick="goToAnnualPage(currentAnnualPage + 1)">Next</button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- PANE 7: YEAR-WISE RESEARCH OUTPUT AND CITATION ANALYSIS -->
+      <!-- PANE: YEAR-WISE RESEARCH OUTPUT AND CITATION ANALYSIS -->
       <section id="pane-year-wise-analysis" class="tab-pane">
         <!-- Headline KPIs -->
         <div class="kpi-grid">
@@ -578,7 +546,7 @@
               <div class="yw-year-range">
                 <input type="number" id="yw-start-year" class="filter-input" value="1990" min="1903" max="2027"
                   onchange="applyYearWiseFilters()" title="From Year" aria-label="From Year">
-                <span style="color: var(--bhu-text-muted); font-size: 12px; font-weight: 600;">to</span>
+                <span style="color: var(--bhu-text-muted); font-size: 0.75rem; font-weight: 600;">to</span>
                 <input type="number" id="yw-end-year" class="filter-input" value="2026" min="1903" max="2027"
                   onchange="applyYearWiseFilters()" title="To Year" aria-label="To Year">
               </div>
@@ -621,7 +589,7 @@
                 <h3 id="title-yw-pubs-line">Annual Publication Trends by Academic Unit</h3>
                 <p>Longitudinal trajectory of yearly research publication volume</p>
               </div>
-              <button class="btn btn-outline" style="padding: 2px 8px; font-size: 11px;"
+              <button class="btn btn-outline" style="padding: 2px 8px; font-size: 0.6875rem;"
                 onclick="toggleChartFullscreen('chart-yw-pubs-line')">⛶</button>
             </div>
             <div class="chart-container"><canvas id="chart-yw-pubs-line"></canvas></div>
@@ -633,7 +601,7 @@
                 <h3 id="title-yw-cits-line">Annual Total Citation Trends by Academic Unit</h3>
                 <p>Longitudinal trajectory of total citations accumulated by publication year</p>
               </div>
-              <button class="btn btn-outline" style="padding: 2px 8px; font-size: 11px;"
+              <button class="btn btn-outline" style="padding: 2px 8px; font-size: 0.6875rem;"
                 onclick="toggleChartFullscreen('chart-yw-cits-line')">⛶</button>
             </div>
             <div class="chart-container"><canvas id="chart-yw-cits-line"></canvas></div>
@@ -668,7 +636,7 @@
                 aria-haspopup="listbox" aria-expanded="false" onclick="toggleYearWiseEntityMenu()"
                 style="display:flex;align-items:center;gap:6px;cursor:pointer;min-width:200px;justify-content:space-between;">
                 <span id="yw-entity-label">All Departments</span>
-                <i class="bi bi-chevron-down" style="font-size:11px;opacity:0.7;flex-shrink:0;"></i>
+                <i class="bi bi-chevron-down" style="font-size: 0.6875rem;opacity:0.7;flex-shrink:0;"></i>
               </button>
               <div id="yw-entity-menu" class="yw-entity-menu"
                 style="display:none;position:absolute;top:calc(100% + 4px);left:0;min-width:260px;z-index:999;background:#fff;border:1px solid #d0d7de;border-radius:8px;box-shadow:0 4px 16px rgba(0,0,0,0.12);padding:8px 0;">
@@ -717,6 +685,53 @@
             </div>
           </div>
         </div>
+
+        <!-- Annual Research Productivity Matrix -->
+        <div class="chart-card" style="margin-top: 24px;">
+          <div class="chart-header">
+            <div>
+              <h3>Annual Research Productivity Matrix</h3>
+              <p>Detailed yearly records, unique publications, citations, and collaboration counts</p>
+            </div>
+          </div>
+          <div class="table-responsive standard-table-wrap">
+            <table class="data-table standard-data-table" id="table-annual">
+              <thead>
+                <tr>
+                  <th>Year</th>
+                  <th>Total Publications</th>
+                  <th>Unique Publications</th>
+                  <th>Total Citations</th>
+                  <th>Average Citations / Pub</th>
+                  <th>International Collab</th>
+                  <th>Interdepartmental Collab</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div class="pagination standard-pagination" id="annual-pagination">
+            <div class="pagination-meta">
+              <span id="annual-page-info">Showing 1–10 records</span>
+              <label class="rows-per-page-label" for="annual-page-size">Rows per page:
+                <select id="annual-page-size" class="filter-select rows-per-page-select"
+                  onchange="onAnnualPageSizeChange()">
+                  <option value="10" selected>10</option>
+                  <option value="25">25</option>
+                  <option value="50">50</option>
+                  <option value="100">100</option>
+                </select>
+              </label>
+            </div>
+            <div class="pagination-controls">
+              <button type="button" class="btn btn-outline" id="annual-prev-btn"
+                onclick="goToAnnualPage(currentAnnualPage - 1)">Previous</button>
+              <div id="annual-page-numbers" class="pagination-numbers"></div>
+              <button type="button" class="btn btn-outline" id="annual-next-btn"
+                onclick="goToAnnualPage(currentAnnualPage + 1)">Next</button>
+            </div>
+          </div>
+        </div>
       </section>
 
       <!-- PANE: INTERNATIONAL RESEARCH COLLABORATION -->
@@ -739,7 +754,7 @@
           </div>
           <div class="kpi-card green">
             <div class="kpi-label">Leading Global Partner</div>
-            <div class="kpi-value" id="intl-top-partner" style="font-size: 20px;">United States</div>
+            <div class="kpi-value" id="intl-top-partner" style="font-size: 1.25rem;">United States</div>
             <div class="kpi-sub">2,910 Publications (125,548 Citations)</div>
           </div>
         </div>
@@ -757,7 +772,7 @@
               Network View</button>
           </div>
           <div id="intl-network-container"></div>
-          <div style="display: flex; gap: 15px; margin-top: 12px; font-size: 12px; flex-wrap: wrap;">
+          <div style="display: flex; gap: 15px; margin-top: 12px; font-size: 0.75rem; flex-wrap: wrap;">
             <span><span
                 style="display:inline-block;width:12px;height:12px;background:#172B4D;border-radius:2px;margin-right:4px;"></span>BHU
               Core</span>
@@ -907,12 +922,12 @@
           </div>
           <div class="kpi-card blue">
             <div class="kpi-label">Top Partner University</div>
-            <div class="kpi-value" style="font-size: 20px;">University of Delhi</div>
+            <div class="kpi-value" style="font-size: 1.25rem;">University of Delhi</div>
             <div class="kpi-sub">886 Joint Publications (20,147 Citations)</div>
           </div>
           <div class="kpi-card green">
             <div class="kpi-label">Leading Research Hub</div>
-            <div class="kpi-value" style="font-size: 20px;">Delhi NCR</div>
+            <div class="kpi-value" style="font-size: 1.25rem;">Delhi NCR</div>
             <div class="kpi-sub">7,966 Publications across 375 Institutions</div>
           </div>
         </div>
@@ -930,7 +945,7 @@
               Network View</button>
           </div>
           <div id="indian-network-container"></div>
-          <div style="display: flex; gap: 15px; margin-top: 12px; font-size: 12px; flex-wrap: wrap;">
+          <div style="display: flex; gap: 15px; margin-top: 12px; font-size: 0.75rem; flex-wrap: wrap;">
             <span><span
                 style="display:inline-block;width:12px;height:12px;background:#172B4D;border-radius:2px;margin-right:4px;"></span>BHU
               Hub</span>
@@ -1120,29 +1135,29 @@
       <div class="modal-header">
         <div>
           <h3 id="modal-res-name">Researcher Name</h3>
-          <p id="modal-res-dept" style="color: var(--bhu-text-muted); font-size: 13px;">Department</p>
+          <p id="modal-res-dept" style="color: var(--bhu-text-muted); font-size: 0.8125rem;">Department</p>
         </div>
         <button class="close-btn" onclick="closeResearcherModal()">&times;</button>
       </div>
       <div class="kpi-grid" style="margin-bottom: 16px;">
         <div class="kpi-card" style="padding: 10px;">
           <div class="kpi-label">Publications</div>
-          <div class="kpi-value" id="modal-res-pubs" style="font-size: 20px;">-</div>
+          <div class="kpi-value" id="modal-res-pubs" style="font-size: 1.25rem;">-</div>
         </div>
         <div class="kpi-card blue" style="padding: 10px;">
           <div class="kpi-label">Citations</div>
-          <div class="kpi-value" id="modal-res-cits" style="font-size: 20px;">-</div>
+          <div class="kpi-value" id="modal-res-cits" style="font-size: 1.25rem;">-</div>
         </div>
         <div class="kpi-card green" style="padding: 10px;">
           <div class="kpi-label">h-index</div>
-          <div class="kpi-value" id="modal-res-h" style="font-size: 20px;">-</div>
+          <div class="kpi-value" id="modal-res-h" style="font-size: 1.25rem;">-</div>
         </div>
         <div class="kpi-card gold" style="padding: 10px;">
           <div class="kpi-label">g-index</div>
-          <div class="kpi-value" id="modal-res-g" style="font-size: 20px;">-</div>
+          <div class="kpi-value" id="modal-res-g" style="font-size: 1.25rem;">-</div>
         </div>
       </div>
-      <h4 style="font-size: 14px; margin-bottom: 8px;">Top Publications in Dataset:</h4>
+      <h4 style="font-size: 0.875rem; margin-bottom: 8px;">Top Publications in Dataset:</h4>
       <div class="table-responsive">
         <table class="data-table" id="modal-res-pub-table">
           <thead>
@@ -1166,7 +1181,8 @@
       <div class="modal-header">
         <div>
           <h3 id="modal-collab-title">Collaborative Publications</h3>
-          <p id="modal-collab-sub" style="color: var(--bhu-text-muted); font-size: 13px;">Joint research publications
+          <p id="modal-collab-sub" style="color: var(--bhu-text-muted); font-size: 0.8125rem;">Joint research
+            publications
             with Banaras Hindu University</p>
         </div>
         <button class="close-btn" onclick="closeCollabModal()">&times;</button>
@@ -1174,11 +1190,11 @@
       <div class="kpi-grid" style="margin-bottom: 16px;">
         <div class="kpi-card" style="padding: 10px;">
           <div class="kpi-label">Collaborative Publications</div>
-          <div class="kpi-value" id="modal-collab-count" style="font-size: 20px;">-</div>
+          <div class="kpi-value" id="modal-collab-count" style="font-size: 1.25rem;">-</div>
         </div>
         <div class="kpi-card blue" style="padding: 10px;">
           <div class="kpi-label">Cumulative Citations</div>
-          <div class="kpi-value" id="modal-collab-citations" style="font-size: 20px;">-</div>
+          <div class="kpi-value" id="modal-collab-citations" style="font-size: 1.25rem;">-</div>
         </div>
       </div>
       <div class="table-responsive" style="max-height: 450px; overflow-y: auto;">

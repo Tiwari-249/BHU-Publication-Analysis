@@ -131,7 +131,7 @@ function renderInstitutes(insts) {
         <td>${intlPubs.toLocaleString()}</td>
         <td>${pctPubs}%</td>
         <td>${pctCits}%</td>
-        <td><button class="btn btn-outline" style="padding: 2px 8px; font-size: 11px;" onclick="viewInstituteDetails('${i.Institute.replace(/'/g, "\\'")}')">Details</button></td>
+        <td><button class="btn btn-outline" style="padding: 2px 8px; font-size: 0.6875rem;" onclick="viewInstituteDetails('${i.Institute.replace(/'/g, "\\'")}')">Details</button></td>
       `;
       tbody.appendChild(tr);
     });
@@ -299,7 +299,7 @@ async function loadResearchers(page = 1) {
         <td><strong>${r.Total_Publications.toLocaleString()}</strong></td>
         <td><strong style="color: #172B4D;">${r.Total_Citations.toLocaleString()}</strong></td>
         <td><span class="badge badge-maroon">${r.H_Index}</span></td>
-        <td><button class="btn btn-outline" style="padding: 3px 8px; font-size: 11px;" onclick="viewResearcherModal('${r.Author_ID}')">Profile</button></td>
+        <td><button class="btn btn-outline" style="padding: 3px 8px; font-size: 0.6875rem;" onclick="viewResearcherModal('${r.Author_ID}')">Profile</button></td>
       `;
       tbody.appendChild(tr);
     });
@@ -555,25 +555,25 @@ function renderYearWiseHeatmaps(level) {
     });
 
     let ths = '<th style="position: sticky; left: 0; background: #f8fafc; z-index: 2;">Academic Unit</th>';
-    years.forEach(y => { ths += `<th style="padding: 4px 6px; font-size: 10px;">'${String(y).slice(2)}</th>`; });
+    years.forEach(y => { ths += `<th style="padding: 4px 6px; font-size: 0.625rem;">'${String(y).slice(2)}</th>`; });
 
     let trs = '';
     matrixData.forEach(row => {
       const unitName = row.department || row.faculty || row.institute;
-      let tds = `<td style="position: sticky; left: 0; background: #ffffff; font-weight: 600; white-space: nowrap; font-size: 11px; z-index: 1;">${unitName}</td>`;
+      let tds = `<td style="position: sticky; left: 0; background: #ffffff; font-weight: 600; white-space: nowrap; font-size: 0.6875rem; z-index: 1;">${unitName}</td>`;
       row.values.forEach(v => {
         const ratio = v / maxVal;
         const bg = isCitations
           ? `rgba(128, 0, 0, ${Math.min(0.9, Math.max(0.04, ratio))})`
           : `rgba(37, 99, 235, ${Math.min(0.9, Math.max(0.04, ratio))})`;
         const textCol = ratio > 0.45 ? '#ffffff' : '#0f172a';
-        tds += `<td style="background-color: ${bg}; color: ${textCol}; text-align: center; padding: 4px 2px; font-size: 10px; font-weight: 500;" title="${unitName} (${v.toLocaleString()} ${isCitations ? 'cits' : 'pubs'})">${v ? v.toLocaleString() : '-'}</td>`;
+        tds += `<td style="background-color: ${bg}; color: ${textCol}; text-align: center; padding: 4px 2px; font-size: 0.625rem; font-weight: 500;" title="${unitName} (${v.toLocaleString()} ${isCitations ? 'cits' : 'pubs'})">${v ? v.toLocaleString() : '-'}</td>`;
       });
       trs += `<tr>${tds}</tr>`;
     });
 
     return `
-      <table class="data-table" style="font-size: 11px; border-collapse: collapse; min-width: 800px;">
+      <table class="data-table" style="font-size: 0.6875rem; border-collapse: collapse; min-width: 800px;">
         <thead><tr>${ths}</tr></thead>
         <tbody>${trs}</tbody>
       </table>
@@ -899,14 +899,14 @@ function renderYearWiseEntityOptions(filter) {
 
   const defaultLabel = getEntityDefaultLabel(tab);
   let html = `<div class="yw-entity-option" role="option" onclick="selectYearWiseEntity('')"
-    style="padding:7px 12px;cursor:pointer;font-size:13px;color:#555;border-radius:4px;${!selectedYearWiseEntity ? 'background:#f0f4fa;font-weight:600;' : ''}">
+    style="padding:7px 12px;cursor:pointer;font-size: 0.8125rem;color:#555;border-radius:4px;${!selectedYearWiseEntity ? 'background:#f0f4fa;font-weight:600;' : ''}">
     ${defaultLabel}
   </div>`;
   filtered.forEach(e => {
     const isActive = e === selectedYearWiseEntity;
     html += `<div class="yw-entity-option" role="option" onclick="selectYearWiseEntity('${e.replace(/'/g, "\\'")}')"
       title="${e}"
-      style="padding:7px 12px;cursor:pointer;font-size:13px;color:#172B4D;border-radius:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;${isActive ? 'background:#172B4D;color:#fff;font-weight:600;' : ''}
+      style="padding:7px 12px;cursor:pointer;font-size: 0.8125rem;color:#172B4D;border-radius:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;${isActive ? 'background:#172B4D;color:#fff;font-weight:600;' : ''}
       ">
       ${e}
     </div>`;
