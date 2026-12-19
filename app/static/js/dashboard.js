@@ -30,7 +30,9 @@ const countLabelsPlugin = {
         const val = dataset.data[index];
         if (val !== null && val !== undefined) {
           const formatted = Number(val).toLocaleString() + ' pubs';
-          ctx.font = 'bold 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+          const fontScale = parseFloat(document.documentElement.style.getPropertyValue('--bhu-font-scale') || '1') || 1;
+          const labelPx = Math.round(11 * fontScale * 10) / 10;
+          ctx.font = `bold ${labelPx}px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`;
           ctx.fillStyle = options.color || '#334155';
 
           if (chart.options.indexAxis === 'y') {
@@ -112,6 +114,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  initTextSizeControls();
   initNavigation();
   loadFilterOptions();
   loadDashboardData();
@@ -284,7 +287,6 @@ function activateDashboardPane(targetPaneId, { updateHistory = true } = {}) {
     'pane-departments': { title: 'Department-Wise Scientometric Performance', desc: 'Detailed Analytics across 110 Identified Academic Departments and Centers' },
     'pane-institutes': { title: 'Institute & Faculty Research Performance', desc: 'Comparative Analysis across 17 University Institutes, Faculties, and Schools' },
     'pane-researchers': { title: 'Faculty and Researcher Publications', desc: 'Individual Faculty & Researcher Publication Output, Total Citations, and Scholarly Performance' },
-    'pane-years': { title: 'Year-by-Year Research Productivity (1903–2027)', desc: '124 Years of Scholarly Contributions at Banaras Hindu University' },
     'pane-year-wise-analysis': { title: 'Year-Wise Research Output and Citation Analysis', desc: 'Annual Productivity Trends, Disciplinary Comparisons, and Total Citations across Departments, Faculties, and Institutes (1903–2027)' },
     'pane-international': { title: 'International Research Collaboration & Global Footprint', desc: 'Global Co-authorship Networks across 92 Countries, Continental Distributions, and Cross-Country Scientometric Impact' },
     'pane-indian-universities': { title: 'Indian University & National Institutional Collaboration', desc: 'Synergy with 8,003 Indian Institutions: Premier Central Universities, IITs, NITs, AIIMS, CSIR, and ICAR Labs' }
@@ -335,23 +337,83 @@ function activateDashboardPane(targetPaneId, { updateHistory = true } = {}) {
   }, 60);
 }
 
+const TEXT_SIZE_SCALES = {
+  sm: 0.9,
+  md: 1.0,
+  lg: 1.125
+};
+const TEXT_SIZE_STORAGE_KEY = 'bhu_text_size';
+const LEGACY_TEXT_SIZE_STORAGE_KEY = 'bhu_dashboard_text_size';
+
+function formatRootFontPct(scale) {
+  return `${parseFloat((scale * 100).toFixed(2))}%`;
+}
+
+function getStoredTextSizeMode() {
+  try {
+    const primary = localStorage.getItem(TEXT_SIZE_STORAGE_KEY);
+    if (primary && Object.prototype.hasOwnProperty.call(TEXT_SIZE_SCALES, primary)) {
+      return primary;
+    }
+    const legacy = localStorage.getItem(LEGACY_TEXT_SIZE_STORAGE_KEY);
+    if (legacy && Object.prototype.hasOwnProperty.call(TEXT_SIZE_SCALES, legacy)) {
+      return legacy;
+    }
+  } catch {}
+  return 'md';
+}
+
+function applyTextSizeScale(mode) {
+  const safeMode = Object.prototype.hasOwnProperty.call(TEXT_SIZE_SCALES, mode) ? mode : 'md';
+  const rawScale = TEXT_SIZE_SCALES[safeMode];
+  const clampedScale = Math.min(1.125, Math.max(0.9, rawScale));
+  const pct = formatRootFontPct(clampedScale);
+
+  document.documentElement.style.setProperty('--bhu-font-scale', String(clampedScale));
+  document.documentElement.style.fontSize = pct;
+
+  document.querySelectorAll('.gateway-textsize-btn').forEach(btn => {
+    const isActive = btn.getAttribute('data-textsize') === safeMode;
+    btn.classList.toggle('active', isActive);
+    btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+  });
+
+  if (window.Chart) {
+    Chart.defaults.font.size = Math.round(12 * clampedScale * 10) / 10;
+    Object.values(charts).forEach(chartInstance => {
+      if (chartInstance && typeof chartInstance.update === 'function') {
+        chartInstance.update('none');
+      }
+    });
+  }
+
+  try {
+    localStorage.setItem(TEXT_SIZE_STORAGE_KEY, safeMode);
+  } catch {}
+}
+
+function initTextSizeControls() {
+  applyTextSizeScale(getStoredTextSizeMode());
+
+  document.querySelectorAll('.gateway-textsize-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const targetMode = btn.getAttribute('data-textsize') || 'md';
+      applyTextSizeScale(targetMode);
+    });
+  });
+}
+
+// Apply saved text-size immediately to minimize layout shift before DOMContentLoaded
+try {
+  const earlyMode = getStoredTextSizeMode();
+  const earlyScale = TEXT_SIZE_SCALES[earlyMode];
+  document.documentElement.style.setProperty('--bhu-font-scale', String(earlyScale));
+  document.documentElement.style.fontSize = formatRootFontPct(earlyScale);
+} catch {}
+
 // Navigation Handling
 function initNavigation() {
   const navItems = document.querySelectorAll('.nav-item');
-  const fixedTop = document.querySelector('.gateway-fixed-top');
-
-  function syncFixedHeaderOffset() {
-    if (!fixedTop) return;
-    document.documentElement.style.setProperty('--bhu-fixed-header-h', `${fixedTop.offsetHeight}px`);
-  }
-
-  syncFixedHeaderOffset();
-  if (fixedTop && typeof ResizeObserver !== 'undefined') {
-    new ResizeObserver(syncFixedHeaderOffset).observe(fixedTop);
-  }
-  if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(syncFixedHeaderOffset);
-  }
 
   ['wheel', 'touchmove', 'keydown'].forEach(evtName => {
     window.addEventListener(evtName, (ev) => {
@@ -364,7 +426,6 @@ function initNavigation() {
 
   let resizeTimer;
   window.addEventListener('resize', () => {
-    syncFixedHeaderOffset();
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(() => {
       if (charts.annualPubs) {
@@ -1263,7 +1324,7 @@ function renderCitationAnalysis(data) {
       const tr = document.createElement('tr');
       const doiLink = p.DOI ? `<a href="https://doi.org/${p.DOI}" target="_blank" style="color: #172B4D; text-decoration: underline;">${p.DOI}</a>` : '-';
       tr.innerHTML = `
-        <td><strong style="color: #D97732; font-size: 14px;">${p.Citations.toLocaleString()}</strong></td>
+        <td><strong style="color: #D97732; font-size: 0.875rem;">${p.Citations.toLocaleString()}</strong></td>
         <td><strong>${p.Title}</strong></td>
         <td style="max-width: 200px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" title="${p.Authors}">${p.Authors}</td>
         <td><em>${p.Journal || '-'}</em></td>
@@ -1281,7 +1342,7 @@ function renderCitationAnalysis(data) {
       const tr = document.createElement('tr');
       const doiLink = p.DOI ? `<a href="https://doi.org/${p.DOI}" target="_blank" style="color: #172B4D; text-decoration: underline;">${p.DOI}</a>` : '-';
       tr.innerHTML = `
-        <td><strong style="color: #D97732; font-size: 14px;">${p.Citations.toLocaleString()}</strong></td>
+        <td><strong style="color: #D97732; font-size: 0.875rem;">${p.Citations.toLocaleString()}</strong></td>
         <td><strong>${p.Title}</strong></td>
         <td style="max-width: 200px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" title="${p.Authors}">${p.Authors}</td>
         <td><em>${p.Journal || '-'}</em></td>
@@ -1411,7 +1472,7 @@ async function showDepartmentCollaborationProfile(deptName) {
     const res = await fetch(`/api/department_collaboration_profile/${encodeURIComponent(deptName)}`);
     const data = await res.json();
     if (data.error) {
-      box.innerHTML = `<p style="color: #ef4444; font-size: 13px;">${data.error}</p>`;
+      box.innerHTML = `<p style="color: #ef4444; font-size: 0.8125rem;">${data.error}</p>`;
       return;
     }
 
@@ -1419,35 +1480,35 @@ async function showDepartmentCollaborationProfile(deptName) {
     if (data.collaborating_departments && data.collaborating_departments.length > 0) {
       data.collaborating_departments.slice(0, 10).forEach(p => {
         partnersHtml += `
-          <div style="display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid #f1f5f9; font-size: 12px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid #f1f5f9; font-size: 0.75rem;">
             <span style="color: #334155; font-weight: 500;">${p.department}</span>
             <span class="badge badge-maroon" style="cursor: pointer;" onclick="openEdgeCollaborationModal('${deptName}', '${p.department}')">${p.joint_publications} pubs</span>
           </div>
         `;
       });
     } else {
-      partnersHtml = '<p style="color: #94a3b8; font-size: 12px;">No joint internal collaborations found.</p>';
+      partnersHtml = '<p style="color: #94a3b8; font-size: 0.75rem;">No joint internal collaborations found.</p>';
     }
 
     box.innerHTML = `
       <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px;">
-        <h4 style="font-size: 14px; font-weight: 700; color: var(--bhu-navy); margin: 0;">${data.department}</h4>
-        <button class="btn btn-outline" style="padding: 2px 6px; font-size: 10px;" onclick="resetNetworkView()">Clear</button>
+        <h4 style="font-size: 0.875rem; font-weight: 700; color: var(--bhu-navy); margin: 0;">${data.department}</h4>
+        <button class="btn btn-outline" style="padding: 2px 6px; font-size: 0.625rem;" onclick="resetNetworkView()">Clear</button>
       </div>
-      <div style="font-size: 11px; color: var(--bhu-text-muted); margin-bottom: 12px;">
+      <div style="font-size: 0.6875rem; color: var(--bhu-text-muted); margin-bottom: 12px;">
         Institute: <strong style="color: #334155;">${data.institute}</strong>
       </div>
       <div class="kpi-grid" style="grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px;">
         <div class="kpi-card" style="padding: 8px;">
-          <div class="kpi-label" style="font-size: 10px;">Total Pubs</div>
-          <div class="kpi-value" style="font-size: 16px;">${data.total_publications.toLocaleString()}</div>
+          <div class="kpi-label" style="font-size: 0.625rem;">Total Pubs</div>
+          <div class="kpi-value" style="font-size: 1rem;">${data.total_publications.toLocaleString()}</div>
         </div>
         <div class="kpi-card gold" style="padding: 8px;">
-          <div class="kpi-label" style="font-size: 10px;">Partners</div>
-          <div class="kpi-value" style="font-size: 16px;">${data.collaborating_department_count}</div>
+          <div class="kpi-label" style="font-size: 0.625rem;">Partners</div>
+          <div class="kpi-value" style="font-size: 1rem;">${data.collaborating_department_count}</div>
         </div>
       </div>
-      <h5 style="font-size: 12px; font-weight: 700; color: #475569; margin: 10px 0 6px 0;">Top Collaborating Departments:</h5>
+      <h5 style="font-size: 0.75rem; font-weight: 700; color: #475569; margin: 10px 0 6px 0;">Top Collaborating Departments:</h5>
       <div style="max-height: 280px; overflow-y: auto;">
         ${partnersHtml}
       </div>
@@ -1462,10 +1523,10 @@ function resetDepartmentProfileBox() {
   if (!box) return;
   box.innerHTML = `
     <div style="text-align: center; color: var(--bhu-text-muted); padding: 40px 10px;">
-      <span style="font-size: 32px; display: block; margin-bottom: 8px;">🕸️</span>
+      <span style="font-size: 2rem; display: block; margin-bottom: 8px;">🕸️</span>
       <strong style="display: block; color: var(--bhu-navy); margin-bottom: 6px;">Department Profile</strong>
-      <p style="font-size: 12px; line-height: 1.4;">Click any department node in the network to inspect its collaboration partners and joint publication volumes.</p>
-      <div style="margin-top: 20px; text-align: left; background: #f8fafc; padding: 12px; border-radius: 6px; font-size: 11px;">
+      <p style="font-size: 0.75rem; line-height: 1.4;">Click any department node in the network to inspect its collaboration partners and joint publication volumes.</p>
+      <div style="margin-top: 20px; text-align: left; background: #f8fafc; padding: 12px; border-radius: 6px; font-size: 0.6875rem;">
         <strong style="color: var(--bhu-maroon); display: block; margin-bottom: 4px;">Interaction Tips:</strong>
         • <strong>Click Node:</strong> Highlight direct departmental links & load profile<br>
         • <strong>Click Edge:</strong> View joint publications & citations<br>
@@ -1631,7 +1692,7 @@ async function openEdgeCollaborationModal(dept1, dept2) {
           <td><strong>${p.Year}</strong></td>
           <td><span class="badge badge-maroon">${p.Citations.toLocaleString()}</span></td>
           <td><strong>${p.Title}</strong></td>
-          <td style="max-width: 260px; font-size: 12px;" title="${p.Authors || ''}">${p.Authors || '-'}</td>
+          <td style="max-width: 260px; font-size: 0.75rem;" title="${p.Authors || ''}">${p.Authors || '-'}</td>
           <td><em>${p.Journal || '-'}</em></td>
           <td>${doiLink}</td>
         `;
@@ -1669,7 +1730,7 @@ async function loadCollaborationPairs() {
         <td><strong>${p.Joint_Publications.toLocaleString()}</strong></td>
         <td>${p.Joint_Citations.toLocaleString()}</td>
         <td><span class="badge ${badgeClass}">${p.Cross_Institute_Collaboration}</span></td>
-        <td><button class="btn btn-outline" style="padding: 3px 8px; font-size: 11px;" onclick="openEdgeCollaborationModal('${p.Department_1.replace(/'/g, "\'")}', '${p.Department_2.replace(/'/g, "\'")}')">View Papers</button></td>
+        <td><button class="btn btn-outline" style="padding: 3px 8px; font-size: 0.6875rem;" onclick="openEdgeCollaborationModal('${p.Department_1.replace(/'/g, "\'")}', '${p.Department_2.replace(/'/g, "\'")}')">View Papers</button></td>
       `;
       tbody.appendChild(tr);
     });
@@ -1951,7 +2012,7 @@ function renderSubjectsTable(subjects) {
       <td><strong>${s.average_citations}</strong></td>
       <td><small>${topDept}</small></td>
       <td><small>${topInst}</small></td>
-      <td><button class="btn btn-outline" style="padding: 4px 8px; font-size: 11px;" onclick="openSubjectPublicationsModal('${s.subject_area.replace(/'/g, "\'")}')">View Publications</button></td>
+      <td><button class="btn btn-outline" style="padding: 4px 8px; font-size: 0.6875rem;" onclick="openSubjectPublicationsModal('${s.subject_area.replace(/'/g, "\'")}')">View Publications</button></td>
     `;
     tbody.appendChild(tr);
   });
@@ -2199,15 +2260,15 @@ function renderDomainKeywords() {
   const currentDomainName = sel.value;
   const domainObj = allDomainsData.find(d => d.domain === currentDomainName);
   if (!domainObj || !domainObj.top_keywords) {
-    container.innerHTML = '<p style="color: #94a3b8; font-size: 12px;">No keywords recorded.</p>';
+    container.innerHTML = '<p style="color: #94a3b8; font-size: 0.75rem;">No keywords recorded.</p>';
     return;
   }
 
   container.innerHTML = '';
   domainObj.top_keywords.forEach(k => {
     const pill = document.createElement('span');
-    pill.style.cssText = 'cursor: pointer; background: #e0f2fe; color: #0369a1; padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; transition: transform 0.15s ease;';
-    pill.innerHTML = `<span>${k.keyword}</span> <span style="background: #D97732; color: #fff; border-radius: 10px; padding: 1px 6px; font-size: 10px;">${k.count.toLocaleString()}</span>`;
+    pill.style.cssText = 'cursor: pointer; background: #e0f2fe; color: #0369a1; padding: 6px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; transition: transform 0.15s ease;';
+    pill.innerHTML = `<span>${k.keyword}</span> <span style="background: #D97732; color: #fff; border-radius: 10px; padding: 1px 6px; font-size: 0.625rem;">${k.count.toLocaleString()}</span>`;
     pill.onmouseover = () => { pill.style.transform = 'scale(1.05)'; };
     pill.onmouseout = () => { pill.style.transform = 'scale(1.0)'; };
     pill.onclick = () => searchPublicationsByKeyword(k.keyword);
@@ -2234,7 +2295,7 @@ function renderDomainsTable(domains) {
       <td><span style="color: ${d.growth_rate >= 0 ? '#16a34a' : '#ef4444'}; font-weight: 700;">${d.growth_rate >= 0 ? '+' : ''}${d.growth_rate}%</span></td>
       <td>${statusBadge}</td>
       <td><small>${topDept}</small></td>
-      <td><button class="btn btn-outline" style="padding: 4px 8px; font-size: 11px;" onclick="openDomainPublicationsModal('${d.domain.replace(/'/g, "\'")}')">View Publications</button></td>
+      <td><button class="btn btn-outline" style="padding: 4px 8px; font-size: 0.6875rem;" onclick="openDomainPublicationsModal('${d.domain.replace(/'/g, "\'")}')">View Publications</button></td>
     `;
     tbody.appendChild(tr);
   });
@@ -2312,7 +2373,7 @@ function populateDrilldownTable(publications) {
       <td><strong>${p.Year}</strong></td>
       <td><span class="badge badge-maroon">${p.Citations.toLocaleString()}</span></td>
       <td><strong>${p.Title}</strong></td>
-      <td style="max-width: 260px; font-size: 12px;" title="${p.Authors || ''}">${p.Authors || '-'}</td>
+      <td style="max-width: 260px; font-size: 0.75rem;" title="${p.Authors || ''}">${p.Authors || '-'}</td>
       <td><em>${p.Journal || '-'}</em></td>
       <td>${doiLink}</td>
     `;
@@ -2727,7 +2788,7 @@ function renderCountryTablePage() {
         <td>${escapeHtml(c.first_year || '-')}</td>
         <td>${escapeHtml(c.latest_year || '-')}</td>
         <td>
-          <button type="button" class="btn btn-outline" style="padding: 3px 8px; font-size: 11px;">View Pubs</button>
+          <button type="button" class="btn btn-outline" style="padding: 3px 8px; font-size: 0.6875rem;">View Pubs</button>
         </td>
       `;
       const btn = tr.querySelector('button');
@@ -3078,7 +3139,7 @@ async function filterIndianTable(page = 1) {
           <td>${escapeHtml(inst.first_year || '-')}</td>
           <td>${escapeHtml(inst.latest_year || '-')}</td>
           <td>
-            <button type="button" class="btn btn-outline" style="padding: 3px 8px; font-size: 11px;">View Pubs</button>
+            <button type="button" class="btn btn-outline" style="padding: 3px 8px; font-size: 0.6875rem;">View Pubs</button>
           </td>
         `;
         const btn = tr.querySelector('button');
@@ -3100,7 +3161,7 @@ async function filterIndianTable(page = 1) {
   } catch (err) {
     console.error('Error loading Indian institutions table:', err);
     if (tbody) {
-      tbody.innerHTML = `<tr><td colspan="10" style="text-align: center; padding: 20px; color: #b91c1c;">Unable to load Indian institutions (${escapeHtml(err.message || 'Network error')}). <button type="button" class="btn btn-outline" style="margin-left: 8px; padding: 3px 10px; font-size: 12px;" onclick="filterIndianTable(${currentIndianPage})">Retry</button></td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="10" style="text-align: center; padding: 20px; color: #b91c1c;">Unable to load Indian institutions (${escapeHtml(err.message || 'Network error')}). <button type="button" class="btn btn-outline" style="margin-left: 8px; padding: 3px 10px; font-size: 0.75rem;" onclick="filterIndianTable(${currentIndianPage})">Retry</button></td></tr>`;
     }
   }
 }
@@ -3379,7 +3440,7 @@ function renderInstitutes(insts) {
         <td>${intlPubs.toLocaleString()}</td>
         <td>${pctPubs}%</td>
         <td>${pctCits}%</td>
-        <td><button class="btn btn-outline" style="padding: 2px 8px; font-size: 11px;" onclick="viewInstituteDetails('${i.Institute.replace(/'/g, "\\'")}')">Details</button></td>
+        <td><button class="btn btn-outline" style="padding: 2px 8px; font-size: 0.6875rem;" onclick="viewInstituteDetails('${i.Institute.replace(/'/g, "\\'")}')">Details</button></td>
       `;
       tbody.appendChild(tr);
     });
@@ -3625,7 +3686,7 @@ async function loadResearchers(page = 1) {
           <td><strong>${(Number(r.Total_Publications) || 0).toLocaleString()}</strong></td>
           <td><strong style="color: #194C70;">${(Number(r.Total_Citations) || 0).toLocaleString()}</strong></td>
           <td><span class="badge badge-maroon">${escapeHtml(r.H_Index ?? 0)}</span></td>
-          <td><button type="button" class="btn btn-outline" style="padding: 3px 8px; font-size: 11px;">Profile</button></td>
+          <td><button type="button" class="btn btn-outline" style="padding: 3px 8px; font-size: 0.6875rem;">Profile</button></td>
         `;
         const profileBtn = tr.querySelector('button');
         if (profileBtn) {
@@ -3650,7 +3711,7 @@ async function loadResearchers(page = 1) {
     researchersLoadedOnce = false;
     console.error('Error loading researchers:', err);
     if (tbody) {
-      tbody.innerHTML = `<tr><td colspan="8" style="text-align: center; padding: 20px; color: #b91c1c;">Unable to load faculty and researcher records (${escapeHtml(err.message || 'Network error')}). <button type="button" class="btn btn-outline" style="margin-left: 8px; padding: 3px 10px; font-size: 12px;" onclick="loadResearchers(${currentResearcherPage})">Retry</button></td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="8" style="text-align: center; padding: 20px; color: #b91c1c;">Unable to load faculty and researcher records (${escapeHtml(err.message || 'Network error')}). <button type="button" class="btn btn-outline" style="margin-left: 8px; padding: 3px 10px; font-size: 0.75rem;" onclick="loadResearchers(${currentResearcherPage})">Retry</button></td></tr>`;
     }
     const infoEl = document.getElementById('res-page-info');
     if (infoEl) infoEl.textContent = 'Unable to load records';
@@ -3704,7 +3765,7 @@ async function loadYearWiseModule() {
     console.error('Error loading year-wise summary:', err);
     const tbody = document.getElementById('tbody-year-wise');
     if (tbody) {
-      tbody.innerHTML = `<tr><td colspan="9" style="text-align: center; padding: 20px; color: #b91c1c;">Unable to load year-wise performance data (${escapeHtml(err.message || 'Network error')}). <button type="button" class="btn btn-outline" style="margin-left: 8px; padding: 3px 10px; font-size: 12px;" onclick="loadYearWiseModule()">Retry</button></td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="9" style="text-align: center; padding: 20px; color: #b91c1c;">Unable to load year-wise performance data (${escapeHtml(err.message || 'Network error')}). <button type="button" class="btn btn-outline" style="margin-left: 8px; padding: 3px 10px; font-size: 0.75rem;" onclick="loadYearWiseModule()">Retry</button></td></tr>`;
     }
   }
 }
@@ -3936,25 +3997,25 @@ function renderYearWiseHeatmaps(level) {
     });
 
     let ths = '<th style="position: sticky; left: 0; background: #F5F6F8; z-index: 2;">Academic Unit</th>';
-    years.forEach(y => { ths += `<th style="padding: 4px 6px; font-size: 10px;">'${String(y).slice(2)}</th>`; });
+    years.forEach(y => { ths += `<th style="padding: 4px 6px; font-size: 0.625rem;">'${String(y).slice(2)}</th>`; });
 
     let trs = '';
     matrixData.forEach(row => {
       const unitName = row.department || row.faculty || row.institute;
-      let tds = `<td style="position: sticky; left: 0; background: #ffffff; font-weight: 600; white-space: nowrap; font-size: 11px; z-index: 1;">${unitName}</td>`;
+      let tds = `<td style="position: sticky; left: 0; background: #ffffff; font-weight: 600; white-space: nowrap; font-size: 0.6875rem; z-index: 1;">${unitName}</td>`;
       row.values.forEach(v => {
         const ratio = v / maxVal;
         const bg = isCitations
           ? `rgba(231, 198, 91, ${Math.min(0.9, Math.max(0.08, ratio))})`
           : `rgba(25, 76, 112, ${Math.min(0.92, Math.max(0.06, ratio))})`;
         const textCol = isCitations ? '#173F60' : (ratio > 0.45 ? '#FFFFFF' : '#263746');
-        tds += `<td style="background-color: ${bg}; color: ${textCol}; text-align: center; padding: 4px 2px; font-size: 10px; font-weight: 500;" title="${unitName} (${v.toLocaleString()} ${isCitations ? 'cits' : 'pubs'})">${v ? v.toLocaleString() : '-'}</td>`;
+        tds += `<td style="background-color: ${bg}; color: ${textCol}; text-align: center; padding: 4px 2px; font-size: 0.625rem; font-weight: 500;" title="${unitName} (${v.toLocaleString()} ${isCitations ? 'cits' : 'pubs'})">${v ? v.toLocaleString() : '-'}</td>`;
       });
       trs += `<tr>${tds}</tr>`;
     });
 
     return `
-      <table class="data-table" style="font-size: 11px; border-collapse: collapse; min-width: 800px;">
+      <table class="data-table" style="font-size: 0.6875rem; border-collapse: collapse; min-width: 800px;">
         <thead><tr>${ths}</tr></thead>
         <tbody>${trs}</tbody>
       </table>
@@ -4233,7 +4294,7 @@ async function loadYearWiseTable(page = 1) {
   } catch (err) {
     if (reqId !== ywTableRequestId) return;
     console.error('Error loading year-wise table:', err);
-    tbody.innerHTML = `<tr><td colspan="${colCount}" style="text-align: center; padding: 20px; color: #b91c1c;">Unable to load year-wise records (${escapeHtml(err.message || 'Network error')}). <button type="button" class="btn btn-outline" style="margin-left: 8px; padding: 3px 10px; font-size: 12px;" onclick="loadYearWiseTable(${currentYearWisePage})">Retry</button></td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="${colCount}" style="text-align: center; padding: 20px; color: #b91c1c;">Unable to load year-wise records (${escapeHtml(err.message || 'Network error')}). <button type="button" class="btn btn-outline" style="margin-left: 8px; padding: 3px 10px; font-size: 0.75rem;" onclick="loadYearWiseTable(${currentYearWisePage})">Retry</button></td></tr>`;
     const infoEl = document.getElementById('yw-page-info');
     if (infoEl) infoEl.textContent = 'Unable to load records';
   }
@@ -4389,7 +4450,7 @@ function ywRenderEntityOptions(tab, filter) {
 
   let html = `<div class="yw-entity-option" role="option"
     onclick="ywSelectEntity('')"
-    style="padding:7px 12px;cursor:pointer;font-size:13px;border-radius:4px;
+    style="padding:7px 12px;cursor:pointer;font-size: 0.8125rem;border-radius:4px;
            color:${isAllActive ? '#172B4D' : '#555'};
            background:${isAllActive ? '#e8edf5' : ''};
            font-weight:${isAllActive ? '700' : '400'};">
@@ -4402,7 +4463,7 @@ function ywRenderEntityOptions(tab, filter) {
     html += `<div class="yw-entity-option" role="option"
       onclick="ywSelectEntity('${escaped}')"
       title="${e.replace(/"/g, '&quot;')}"
-      style="padding:7px 12px;cursor:pointer;font-size:13px;border-radius:4px;
+      style="padding:7px 12px;cursor:pointer;font-size: 0.8125rem;border-radius:4px;
              white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
              color:${isActive ? '#fff' : '#172B4D'};
              background:${isActive ? '#172B4D' : ''};
@@ -4412,7 +4473,7 @@ function ywRenderEntityOptions(tab, filter) {
   });
 
   if (filtered.length === 0 && q) {
-    html += `<div style="padding:10px 12px;color:#999;font-size:12px;font-style:italic;">No matches found</div>`;
+    html += `<div style="padding:10px 12px;color:#999;font-size: 0.75rem;font-style:italic;">No matches found</div>`;
   }
 
   container.innerHTML = html;
