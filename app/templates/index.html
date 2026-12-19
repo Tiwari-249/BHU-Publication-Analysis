@@ -6,14 +6,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>BHU Institutional Research Analytics & Scientometric Intelligence Platform</title>
   <link rel="icon" type="image/png" href="/static/images/bhu_logo.png">
-  <!-- Google Fonts: Inter & Poppins for IIT Delhi academic typography -->
+  <!-- Google Fonts: Inter & Poppins -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-  <link rel="stylesheet" href="/static/css/style.css?v=20261217b">
+  <link rel="stylesheet" href="/static/css/style.css?v=20261219a">
   <!-- Chart.js and Vis.js from CDN with robust fallbacks -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
   <script src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
@@ -266,7 +266,10 @@
             <select id="select-dept-profile" class="filter-select" style="min-width: 280px;"
               onchange="loadDepartmentProfile()"></select>
           </div>
-          <button class="btn btn-primary" onclick="loadDepartmentProfile()">View Department Profile</button>
+          <button type="button" class="btn btn-primary" onclick="loadDepartmentProfile()">View Department
+            Profile</button>
+          <button type="button" id="btn-reset-dept-profile" class="btn btn-reset" onclick="resetDepartmentProfile()"><i
+              class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Reset</button>
         </div>
 
         <div id="dept-profile-box" style="display: none; margin-bottom: 24px;">
@@ -349,6 +352,9 @@
               <div id="dept-page-numbers" class="pagination-numbers"></div>
               <button type="button" class="btn btn-outline" id="dept-next-btn"
                 onclick="goToDepartmentPage(currentDepartmentPage + 1)">Next</button>
+              <button type="button" id="btn-reset-dept-table" class="btn btn-reset btn-reset-sm"
+                onclick="resetDepartmentTable()" title="Reset table pagination to page 1"><i
+                  class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Reset</button>
             </div>
           </div>
         </div>
@@ -447,7 +453,9 @@
               <option value="name">Alphabetical (A–Z)</option>
             </select>
           </div>
-          <button class="btn btn-primary" onclick="loadResearchers(1)">Apply Filter</button>
+          <button type="button" class="btn btn-primary" onclick="loadResearchers(1)">Apply Filter</button>
+          <button type="button" id="btn-reset-researchers" class="btn btn-reset" onclick="resetResearcherFilters()"><i
+              class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Reset Filters</button>
         </div>
 
         <div class="chart-card">
@@ -551,26 +559,26 @@
                   onchange="applyYearWiseFilters()" title="To Year" aria-label="To Year">
               </div>
             </div>
-
-            <div class="filter-group">
-              <label for="yw-year-select">Single Year:</label>
-              <select id="yw-year-select" class="filter-select" style="min-width: 125px;"
-                onchange="applyYearWiseFilters()">
-                <option value="">All Years (1903–2027)</option>
-                <!-- Populated dynamically -->
-              </select>
-            </div>
           </div>
 
-          <!-- Row 2: Filter Actions & Data Export / Report Downloads -->
+          <!-- Row 2: Single Year, Filter Actions & Data Export / Report Downloads -->
           <div class="yw-action-row">
             <div class="yw-action-left">
-              <button class="btn btn-primary" onclick="applyYearWiseFilters()"><i class="bi bi-funnel-fill"></i>
-                Apply</button>
-              <button class="btn btn-outline" onclick="resetYearWiseFilters()"><i
-                  class="bi bi-arrow-counterclockwise"></i> Reset</button>
+              <div class="filter-group">
+                <label for="yw-year-select">Single Year:</label>
+                <select id="yw-year-select" class="filter-select" style="min-width: 155px;"
+                  onchange="applyYearWiseFilters()">
+                  <option value="">All Years (1990–2026)</option>
+                  <!-- Populated dynamically -->
+                </select>
+              </div>
             </div>
             <div class="yw-action-right">
+              <button type="button" class="btn btn-primary" onclick="applyYearWiseFilters()"><i
+                  class="bi bi-funnel-fill"></i>
+                Apply</button>
+              <button type="button" id="btn-reset-yw-filters" class="btn btn-reset" onclick="resetYearWiseFilters()"><i
+                  class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Reset Filters</button>
               <button class="btn btn-gold" id="btn-export-yw-csv" onclick="exportYearWiseCSV()"><i
                   class="bi bi-file-earmark-spreadsheet"></i> Export CSV</button>
               <a href="/api/export/institutional_report_docx" class="btn btn-primary" style="text-decoration: none;"
@@ -649,6 +657,9 @@
                   style="max-height:220px;overflow-y:auto;padding:0 4px;"></div>
               </div>
             </div>
+            <button type="button" id="btn-reset-yw-table" class="btn btn-reset" onclick="resetYearWiseTableFilters()">
+              <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Reset Filters
+            </button>
             <button type="button" id="btn-export-yw-table-csv" class="btn btn-gold" onclick="exportYearWiseTableCSV()">
               <i class="bi bi-download"></i> Export
             </button>
@@ -729,6 +740,9 @@
               <div id="annual-page-numbers" class="pagination-numbers"></div>
               <button type="button" class="btn btn-outline" id="annual-next-btn"
                 onclick="goToAnnualPage(currentAnnualPage + 1)">Next</button>
+              <button type="button" id="btn-reset-annual-table" class="btn btn-reset btn-reset-sm"
+                onclick="resetAnnualTable()" title="Reset rows per page and pagination"><i
+                  class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Reset</button>
             </div>
           </div>
         </div>
@@ -768,7 +782,8 @@
                 reflects publication volume; edge thickness indicates co-authorship frequency; node colors indicate
                 geographical continents. Drag, zoom, and click nodes to explore.</p>
             </div>
-            <button type="button" class="btn btn-outline network-reset-button" onclick="fitIntlNetwork()">Reset
+            <button type="button" id="btn-reset-intl-network" class="btn btn-reset network-reset-button"
+              onclick="fitIntlNetwork()"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Reset
               Network View</button>
           </div>
           <div id="intl-network-container"></div>
@@ -872,7 +887,9 @@
                 <option value="institutions">Most Institutions</option>
               </select>
             </div>
-            <button class="btn btn-primary" onclick="resetCountryFilters()">Reset Filters</button>
+            <button type="button" id="btn-reset-country-filters" class="btn btn-reset"
+              onclick="resetCountryFilters()"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Reset
+              Filters</button>
           </div>
           <div class="table-responsive collab-directory-wrap">
             <table class="data-table collab-directory-table collab-countries-table" id="table-intl-countries">
@@ -941,7 +958,8 @@
                 IITs, AIIMS, CSIR, and ICAR institutions. Node colors represent institutional sectors; edge width is
                 proportional to joint publication volume. Drag, zoom, and click nodes to explore.</p>
             </div>
-            <button type="button" class="btn btn-outline network-reset-button" onclick="fitIndianNetwork()">Reset
+            <button type="button" id="btn-reset-indian-network" class="btn btn-reset network-reset-button"
+              onclick="fitIndianNetwork()"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Reset
               Network View</button>
           </div>
           <div id="indian-network-container"></div>
@@ -1052,7 +1070,8 @@
                 <option value="avg_citations">Highest Avg Citations</option>
               </select>
             </div>
-            <button class="btn btn-primary" onclick="resetIndianFilters()">Reset Filters</button>
+            <button type="button" id="btn-reset-indian-filters" class="btn btn-reset" onclick="resetIndianFilters()"><i
+                class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Reset Filters</button>
           </div>
           <div class="table-responsive collab-directory-wrap">
             <table class="data-table collab-directory-table collab-institutions-table" id="table-ind-institutions">
@@ -1215,7 +1234,7 @@
     </div>
   </div>
 
-  <script src="/static/js/dashboard.js?v=20261217b"></script>
+  <script src="/static/js/dashboard.js?v=20261219a"></script>
 </body>
 
 </html>
