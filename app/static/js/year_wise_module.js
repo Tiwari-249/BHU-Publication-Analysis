@@ -346,11 +346,17 @@ async function loadYearWiseModule() {
 function populateYearWiseControls() {
   if (!yearWiseSummary) return;
 
-  // Populate Single Year Dropdown
+  // Populate Single Year Dropdown (1990–2026)
   const yearSelect = document.getElementById('yw-year-select');
   if (yearSelect) {
-    yearSelect.innerHTML = '<option value="">All Years (1903–2027)</option>';
-    const reversedYears = [...(yearWiseSummary.years || [])].reverse();
+    yearSelect.innerHTML = '<option value="">All Years (1990–2026)</option>';
+    const yearsInRange = (yearWiseSummary.years || [])
+      .map(y => Number(y))
+      .filter(y => Number.isFinite(y) && y >= 1990 && y <= 2026)
+      .sort((a, b) => b - a);
+    const reversedYears = yearsInRange.length
+      ? yearsInRange
+      : Array.from({ length: 2026 - 1990 + 1 }, (_, i) => 2026 - i);
     reversedYears.forEach(y => {
       const opt = document.createElement('option');
       opt.value = y;

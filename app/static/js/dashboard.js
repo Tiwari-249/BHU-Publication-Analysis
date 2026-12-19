@@ -359,7 +359,7 @@ function getStoredTextSizeMode() {
     if (legacy && Object.prototype.hasOwnProperty.call(TEXT_SIZE_SCALES, legacy)) {
       return legacy;
     }
-  } catch {}
+  } catch { }
   return 'md';
 }
 
@@ -389,7 +389,7 @@ function applyTextSizeScale(mode) {
 
   try {
     localStorage.setItem(TEXT_SIZE_STORAGE_KEY, safeMode);
-  } catch {}
+  } catch { }
 }
 
 function initTextSizeControls() {
@@ -409,7 +409,7 @@ try {
   const earlyScale = TEXT_SIZE_SCALES[earlyMode];
   document.documentElement.style.setProperty('--bhu-font-scale', String(earlyScale));
   document.documentElement.style.fontSize = formatRootFontPct(earlyScale);
-} catch {}
+} catch { }
 
 // Navigation Handling
 function initNavigation() {
@@ -850,6 +850,14 @@ function goToAnnualPage(page) {
   renderAnnualTablePage();
 }
 
+function resetAnnualTable() {
+  const sel = document.getElementById('annual-page-size');
+  if (sel) sel.value = '10';
+  annualPageSize = 10;
+  currentAnnualPage = 1;
+  renderAnnualTablePage();
+}
+
 function renderTablePagination({ infoId, numbersId, prevBtnId, nextBtnId, page, total, limit, onPageChange }) {
   const totalPages = Math.max(1, Math.ceil((total || 0) / limit));
   const safePage = Math.min(Math.max(1, page || 1), totalPages);
@@ -1056,6 +1064,10 @@ function goToDepartmentPage(page) {
   renderDepartmentTablePage();
 }
 
+function resetDepartmentTable() {
+  goToDepartmentPage(1);
+}
+
 function renderDepartmentTablePage() {
   const tbody = document.querySelector('#table-departments tbody');
   if (!tbody) return;
@@ -1139,6 +1151,12 @@ async function loadDepartmentProfile() {
   } catch (err) {
     console.error('Error loading dept profile:', err);
   }
+}
+
+function resetDepartmentProfile() {
+  const sel = document.getElementById('select-dept-profile');
+  if (sel) sel.value = '';
+  loadDepartmentProfile();
 }
 
 // renderInstitutes replaced by year_wise_module
@@ -2833,7 +2851,7 @@ function resetCountryFilters() {
   if (document.getElementById('intl-search')) document.getElementById('intl-search').value = '';
   if (document.getElementById('intl-region-filter')) document.getElementById('intl-region-filter').value = '';
   if (document.getElementById('intl-sort')) document.getElementById('intl-sort').value = 'publications';
-  renderCountryTable(allCountriesData);
+  filterCountryTable();
 }
 
 async function loadInternationalNetwork() {
@@ -2891,7 +2909,13 @@ async function loadInternationalNetwork() {
 }
 
 function fitIntlNetwork() {
-  if (intlNetworkInstance) intlNetworkInstance.fit();
+  if (!intlNetworkInstance) return;
+  if (typeof intlNetworkInstance.unselectAll === 'function') {
+    intlNetworkInstance.unselectAll();
+  }
+  intlNetworkInstance.fit({
+    animation: { duration: 300, easingFunction: 'easeInOutQuad' }
+  });
 }
 
 
@@ -3236,7 +3260,13 @@ async function loadIndianNetwork() {
 }
 
 function fitIndianNetwork() {
-  if (indNetworkInstance) indNetworkInstance.fit();
+  if (!indNetworkInstance) return;
+  if (typeof indNetworkInstance.unselectAll === 'function') {
+    indNetworkInstance.unselectAll();
+  }
+  indNetworkInstance.fit({
+    animation: { duration: 300, easingFunction: 'easeInOutQuad' }
+  });
 }
 
 
@@ -3718,6 +3748,16 @@ async function loadResearchers(page = 1) {
   }
 }
 
+function resetResearcherFilters() {
+  const searchEl = document.getElementById('res-search');
+  const deptEl = document.getElementById('res-dept-filter');
+  const sortEl = document.getElementById('res-sort');
+  if (searchEl) searchEl.value = '';
+  if (deptEl) deptEl.value = '';
+  if (sortEl) sortEl.value = 'publications';
+  loadResearchers(1);
+}
+
 // ==========================================
 // YEAR-WISE RESEARCH OUTPUT & CITATION ANALYSIS
 // ==========================================
@@ -3773,11 +3813,17 @@ async function loadYearWiseModule() {
 function populateYearWiseControls() {
   if (!yearWiseSummary) return;
 
-  // Populate Single Year Dropdown
+  // Populate Single Year Dropdown (1990–2026)
   const yearSelect = document.getElementById('yw-year-select');
   if (yearSelect) {
-    yearSelect.innerHTML = '<option value="">All Years (1903–2027)</option>';
-    const reversedYears = [...(yearWiseSummary.years || [])].reverse();
+    yearSelect.innerHTML = '<option value="">All Years (1990–2026)</option>';
+    const yearsInRange = (yearWiseSummary.years || [])
+      .map(y => Number(y))
+      .filter(y => Number.isFinite(y) && y >= 1990 && y <= 2026)
+      .sort((a, b) => b - a);
+    const reversedYears = yearsInRange.length
+      ? yearsInRange
+      : Array.from({ length: 2026 - 1990 + 1 }, (_, i) => 2026 - i);
     reversedYears.forEach(y => {
       const opt = document.createElement('option');
       opt.value = y;
@@ -4386,6 +4432,7 @@ async function exportYearWiseTableCSV() {
 
 function resetYearWiseFilters() {
   const levelSel = document.getElementById('yw-level-select');
+  const prevLevel = levelSel ? levelSel.value : 'department';
   if (levelSel) levelSel.value = 'department';
   const yrSel = document.getElementById('yw-year-select');
   if (yrSel) yrSel.value = '';
@@ -4398,7 +4445,26 @@ function resetYearWiseFilters() {
   const metricSel = document.getElementById('yw-metric-select');
   if (metricSel) metricSel.value = 'both';
 
-  onYearWiseLevelChange();
+  populateYearWiseUnits();
+  if (prevLevel !== 'department') {
+    // Sync level tab UI back to department only when top level selector had changed
+    activeYearWiseTab = 'department';
+    ['dept', 'fac', 'inst'].forEach(t => {
+      const btn = document.getElementById(`btn-tab-${t}`);
+      if (btn) btn.className = t === 'dept' ? 'btn btn-primary' : 'btn btn-outline';
+    });
+    populateYearWiseEntityDropdown('department');
+  }
+  applyYearWiseFilters();
+}
+
+function resetYearWiseTableFilters() {
+  const searchEl = document.getElementById('yw-table-search');
+  if (searchEl) searchEl.value = '';
+  const sizeSel = document.getElementById('yw-page-size');
+  if (sizeSel) sizeSel.value = '10';
+  yearWisePageSize = 10;
+  switchYearWiseTableTab('department');
 }
 
 
